@@ -1,0 +1,144 @@
+==============================================================
+Guild: wafer.space Community
+Channel: ℹ️ - Information / general / @Leo Moser (mole99) Should I open an
+After: 2026-10-31 11:59 p.m.
+Before: 2026-12-01 12:00 a.m.
+==============================================================
+
+[2026-11-30 10:13 a.m.] mole99
+
+
+
+[2026-11-30 10:13 a.m.] mole99
+Yes, please open an issue for the updated LibreLane version. Btw. are you using the same stripe values as from the project template? https://github.com/wafer-space/gf180mcu-project-template/blob/main/librelane/pdn/pdn_3v3_sram.tcl
+
+
+[2026-11-30 10:14 a.m.] tholin
+I tried those and that also didn’t work
+
+
+[2026-11-30 10:15 a.m.] tholin
+I’ll try to get a reproducible ready, but its probably gonna be quite large
+
+
+[2026-11-30 10:16 a.m.] tholin
+I did try an ugly workaround of editing the TCL scripts to remove the call to `check_placement` so it never hits that Blocked layers error, and then the thing with antenna repair getting stuck happened.
+
+
+[2026-11-30 10:17 a.m.] tholin
+Not sure how to report that one since it requires messing with the script files to even reach antenna repair.
+
+
+[2026-11-30 10:18 a.m.] mole99
+The second error is probably related to the first one, so let's not worry about that just yet.
+
+
+[2026-11-30 10:33 a.m.] tholin
+I do apologize for the barrage of bug reports coming from me. I have no idea what I’m doing differently that I keep stressing LibreLane to its limits.
+
+
+[2026-11-30 12:11 p.m.] mole99
+No worries! Getting these bug reports is important, after all others may face the same issues.
+
+
+[2026-11-30 12:11 p.m.] mole99
+Updating OpenROAD in LibreLane often comes with regressions that need to be reported upstream or patched in LibreLane. Most of these get caught by the LibreLane CI, but some slip through.
+
+
+[2026-11-30 12:12 p.m.] mole99
+Please let me know once you've opened the issue.
+
+
+[2026-11-30 1:03 p.m.] rebelmike
+Hmm, looks like one of my builds has hit this issue too: https://github.com/MichaelBell/ws03-tinyqv-bio/actions/runs/46393234195/job/141760684566
+
+{Embed}
+https://github.com/MichaelBell/ws03-tinyqv-bio/actions/runs/46393234195/job/141760684566
+Fix GL sim · MichaelBell/ws03-tinyqv-bio@7361918
+TinyQV with Femto BIO for Wafer Space. Contribute to MichaelBell/ws03-tinyqv-bio development by creating an account on GitHub.
+2026-11_media/ws03-tinyqv-bio-6132F
+
+
+[2026-11-30 1:03 p.m.] rebelmike
+I'll dig into it more this evening and add to the issue
+
+
+[2026-11-30 1:09 p.m.] tholin
+It seems to occur later in the flow for you
+
+
+[2026-11-30 1:42 p.m.] mole99
+I am able to reproduce the issue. Noteworthy:
+
+- The resizer cannot fix all setup violations: `WARNING  [RSZ-0062] Unable to repair all setup violations.`. Maybe try to reduce `CLOCK_PERIOD` and see if that changes anything?
+- It inserts a lot of hold buffers: `[INFO RSZ-0032] Inserted 3956 hold buffers`
+- The `NegotiationLegalizer` talks something about cells with different row heights?
+
+```
+[INFO DPL-0392] Negotiation cell height distribution (6 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 77865 cells
+[INFO DPL-0393]   height 16 row(s): 2 cells
+[INFO DPL-0393]   height 37 row(s): 2 cells
+[INFO DPL-0393]   height 63 row(s): 1 cells
+[INFO DPL-0393]   height 83 row(s): 1 cells
+[INFO DPL-0393]   height 132 row(s): 6 cells
+```
+
+- It ends with: `WARNING  [DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 268`
+- And finally: `WARNING  [DPL-0005] Overlap check failed (133).`
+
+
+[2026-11-30 1:44 p.m.] mole99
+Are you using fences here, or is it just a blockage?
+
+
+[2026-11-30 1:44 p.m.] mole99
+
+
+{Attachments}
+2026-11_media/image-FBA62.png
+
+
+[2026-11-30 1:45 p.m.] mole99
+The clock tree at least looks quite balanced.
+
+
+[2026-11-30 1:46 p.m.] rebelmike
+Hmm, that is weird.  I have not intentionally done anything to block placement there
+
+
+[2026-11-30 1:47 p.m.] rebelmike
+Judging by the density it looks a lot like initially cells were put there and then something decided to push them all out
+
+
+[2026-11-30 1:50 p.m.] rebelmike
+I imagine the cells of different heights must be related to the RAM macros?
+
+
+[2026-11-30 1:51 p.m.] mole99
+Yes, and/or to the I/O cells. Since they should be fixed, that should be fine.
+
+
+[2026-11-30 1:51 p.m.] rebelmike
+I think adding that number of hold buffers is normal - we're trying to have a fairly large hold margin as the timing of the 3v3 cell library has some uncertainty (though actually my values are slightly less than the template)
+
+{Reactions}
+👍
+
+[2026-11-30 1:52 p.m.] rebelmike
+On setup, I do want to reach 48MHz for USB to work, but could tweak it for an experiment.  But it looks like you've found a smoking gun there already!
+
+
+[2026-11-30 1:56 p.m.] mole99
+Yes, that empty area is strange indeed. Maybe you could open OpenROAD GUI after certain steps of interest (floorplan, GPL, DPL etc) and see if there's a blockage where there should not be.
+
+
+[2026-11-30 1:58 p.m.] rebelmike
+Yeah, I'll have a look tonight.  And it might be worth trying to intentionally block placement between the RAMs there and see if that fixes it.
+
+{Reactions}
+👍
+
+==============================================================
+Exported 26 message(s)
+==============================================================
