@@ -12,204 +12,110 @@ Topic: **Packaging at home**: bench-top ways to package bare wafer.space GF180MC
 • [top-metal-solder-balls](https://github.com/mithro/top-metal-solder-balls)
 
 Test die from [Run 2](https://wafer.space/ws-run2) are available for experiments: ask here.
-After: 2026-10-31 11:59 p.m.
-Before: 2026-12-01 12:00 a.m.
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
 ==============================================================
 
-[2026-11-20 4:10 a.m.] mithro_
-Here is what I said on the SiliconPrawn discord:
-
-> I'm looking for people who are interested in playing with chemicals to help explore "at home" a somewhat reliable way of doing "metal bumping" of wafer.space individual chips at home (which will also probably involves some pretty typical BGA balling steps after a few chemical ones).
-> 
-> I've started to try and understand what might be possible (using AI) in the docs @ https://top-metal-solder-balls.readthedocs.io/en/latest/ and we have a bunch of die from the recently returned [Run #2](https://wafer.space/ws-run2) that can be used for testing. I'm happy to send people some chips (and potentially a small amount of cash to pay for chemical resources).
-> 
-> The main "challenge" seems to be how to "cut through" the oxide layer that forms on the top of the aluminum (Al) pads without also destroying the rest of the fairly think metal contact.
-> 
-> If you know anyone who might be interested (or where to find people who might be interested), please do forward them my way (email me@mith.ro / tim@wafer.space) or chat with people on the [wafer.space Discord server](https://wafer.space/discord).
-
-{Embed}
-https://wafer.space/ws-run2
-wafer.space Run 2 — wafer.space
-Designs, density statistics and layout renders from wafer.space GF180MCU Run 2.
-2026-11_media/reticle-81EC2.webp
-
-{Embed}
-https://wafer.space/discord
-Join the wafer.space Community Discord Server!
-Discord community for the https://wafer.space -- Service providing budget silicon manufacturing. | 647 members
+[2026-12-01 12:55 a.m.] namibj
+What do I need for your RepRapMicron, actually?
+And notably, how am I supposed to calibrate it?
 
 
-[2026-11-22 3:54 p.m.] fossify_37988
-I think spinning and patterning is relatively accessible. It doesnt need nanometer level precision or vacuum equipment. I'm trying some experiments with a chemist friend on aluminum foil pulled from a capacitor before we try on a die.
+[2026-12-01 12:57 a.m.] fossify_37988
+should be able to use servo mechanisms for this kind of packaging work
 
 
-[2026-11-23 12:58 a.m.] thatreprapguy
-Gallium nitrate is an interesting alternative material for breaking the aluminium oxide layer.
+[2026-12-01 1:00 a.m.] namibj
+?
+Like, I'm expecting to trial with the manual (non-stepper) micro manipulator from DiffractionLimited and the soldering microscope at the hackerspace.
+
+
+[2026-12-01 1:01 a.m.] namibj
+See-through the FPC.
+
+
+[2026-12-01 1:01 a.m.] fossify_37988
+ah
+
+
+[2026-12-01 1:01 a.m.] fossify_37988
+so you're the servo mechanism 😁
+
+
+[2026-12-01 1:01 a.m.] namibj
+I guess 😄
+
+
+[2026-12-01 1:02 a.m.] namibj
+Not sure how to best hold down the FPC tbh.
+
+
+[2026-12-01 1:04 a.m.] namibj
+The ACF should support tacking down a'la pressure sensitive adhesive to move it from the micro manipulator optical microscope workbench to the probably best "modified/automated arbor press running 3D printer firmware".
+
+
+[2026-12-01 1:07 a.m.] fossify_37988
+there are apparently nano tapes (van der waals force) that work up to soldering temps
+
+
+[2026-12-01 1:09 a.m.] namibj
+Like I'm looking forward to put a simple load cell on the level of "20k counts digital scale" (the kind that gets you recommended to buy ziplock baggies 😉 ) just ofc with a different scale to match the forces involved, and with a 3D printer hot end style of heating anvil (the hot end just re-shaped to target an anvil stamp for the dies), and probably ideally a simple 2DOF-rotation-flexture to even out minor non-square-ness of the cheap arbor press and still get the die the even force it deserves.
+
+
+[2026-12-01 1:10 a.m.] namibj
+Yeah I've thought about those a while ago already; might have been for aligning WLCSP FPGAs to the same kind of Flex for soldering it
 
 {Reactions}
 👍
 
-[2026-11-23 3:48 a.m.] mithro_
+[2026-12-01 1:23 a.m.] namibj
+But the plan for scaling the flip chip packaging was to use the micro manipulator in it's 6DOF hexapod/Stewart-platform evolution that's currently under construction, to receive the die from the PnP-style nozzle into a pocket rotated appropriately (they'd have to be placed into the tape all the same orientation with only the minor variations remaining undefined/varying), then the platform moving the pocket to the ACF-tape-dispenser, then to the FPC-to-die alignment spot.
+
+It's actually not too trivial to think through, but I hope that fairly cheap USB microscopes would suffice enough to closed-loop the movements.
+
+Perhaps a fixture would be involved that holds dies down as they get moved from one station to the next (PnP tape feeder to die fixture nozzle; ACF tape cutting/dispensing to fixture'd-die-alignment and tacking down; FPC to fixtured-die-alignment and tacking down; transfer to arbor press (perhaps aligning itself on the die borders or piggybacking on the FPC being temporarily attached (vacuum?) to a fixture that can index to the arbor press mechanism; note this can steal the optical alignment of the die to the FPC right there)).
+
+
+[2026-12-01 1:25 a.m.] namibj
+It's just way more expensive to build a MicroManipulatorStepper than it's manual predecessor and I don't need this automated yet.
+
+
+[2026-12-01 1:26 a.m.] namibj
 
 
 
-[2026-11-27 8:37 p.m.] fossify_37988
-Does anyone have suggestions for common objects that might contain high purity zinc?
+[2026-12-01 1:29 a.m.] namibj
+@Christopher can you help drawing up a test FPC for more/other of the pads than just this one? 
+
+It'd let them get shipped with the COB test boards (for the FlexMem SRAM compiler dies) from China to me.
 
 
-[2026-11-27 8:37 p.m.] fossify_37988
-I'm thinking batteries
+[2026-12-01 1:42 a.m.] fossify_37988
+Yeah, what's it attaching to?
 
 
-[2026-11-27 8:39 p.m.] namibj
-Maybe?
-Is that hard to buy?
+[2026-12-01 1:46 a.m.] thatreprapguy
+A set of 3D printed parts off Printables or Github and your choice of CNC controller with 3x 0.9deg/step NEMA17's. I calibrated with a 10μm/div glass calibration slide. Happy to help and do additional tutorial vids for anything unclear.  Can point you at wiki, and existing build vids for very latest version parts.
 
 
-[2026-11-27 8:42 p.m.] namibj
-> https://share.google/aimode/oQRr8aTE4TVScpFyi
-
-It'd be great to know the specific alloy of the bond pads we have.
-
-{Embed}
-https://share.google/aimode/oQRr8aTE4TVScpFyi
-AI Mode · Zincate ENIG Plating Process
-What's that alkaline zincate bath?
-2026-11_media/AER2KUofydPsfxIaHOrHYIqgwQbgrrtbPQuwsre_va-6145D
+[2026-12-01 1:46 a.m.] thatreprapguy
+Ohyeah, and a bunch of M3 fasteners!
 
 
-[2026-11-27 8:42 p.m.] 246tnt
-@Christopher pennies ?
+[2026-12-01 1:47 a.m.] namibj
+Any estimate how long it's gonna print on the Prusa MK4S w/ MMU3 I have access to?
 
 
-[2026-11-27 8:42 p.m.] fossify_37988
-Pennies are no longer available in canada unfortunately, but I'll check other coins 👀
-
-
-[2026-11-27 8:43 p.m.] fossify_37988
-I can't have it at my house today, I don't need much and shipping is sufficiently expensive that I'd rather just scavenge
-
-
-[2026-11-27 8:44 p.m.] namibj
-Zinc-carbon battery might work, yeah.
-
-
-[2026-11-27 8:45 p.m.] namibj
-Ask the LLM about the purity needs?
-
-
-[2026-11-27 8:50 p.m.] fossify_37988
-Zinc air is pretty much pure zinc IIRC
-
-
-[2026-11-27 8:53 p.m.] namibj
-Ohh right yeah
-
-
-[2026-11-27 8:53 p.m.] namibj
-Probably can use discharged ones of those, for the zinc oxide?
-
-
-[2026-11-27 9:06 p.m.] fossify_37988
-Yeh. Chemist friend thinks the casing from AA cells has enough zinc and he knows how to purify it
-
-{Reactions}
-ferristhumbsup
-
-[2026-11-28 4:10 a.m.] fossify_37988
-hm the reactions are taking a long time at room temp. Fume hood territory is no bueno imo
-
-
-[2026-11-28 6:35 a.m.] namibj
-For the zincate conversion of the aluminium?
-
-
-[2026-11-28 6:35 a.m.] fossify_37988
-just working on making zincate atm
-
-
-[2026-11-28 6:35 a.m.] namibj
-It should be fairly quick with decently concentrated NaOH.
-
-
-[2026-11-28 6:36 a.m.] namibj
-Ohhh, yeah maybe.
-What ya doing there?
-
-
-[2026-11-28 6:36 a.m.] fossify_37988
-starting with zinc oxide is probably the way to go
-
-
-[2026-11-28 6:36 a.m.] fossify_37988
-trying to make it from zinc metal just takes forever
-
-
-[2026-11-28 10:45 p.m.] thatreprapguy
-Or warm it up a bit. Does tend to thermal runaway, but it'll speed up at 60C 🙂
-
-
-[2026-11-29 12:25 a.m.] fossify_37988
-It's wise to wear a mask too, the fume were worse than I thought they'd be even at room temp. I just used eye pro and gloves
-
-
-[2026-11-29 2:01 a.m.] thatreprapguy
-Always a good idea when doing anythign with NaOH!
-
-
-[2026-11-29 3:26 a.m.] fossify_37988
-@namibj have you tried building that micropositioner yet
-
-
-[2026-11-29 4:04 a.m.] thatreprapguy
-Just wondering what positional accuracy and range of motion you're looking for?
-
-
-[2026-11-29 4:13 a.m.] fossify_37988
-There's an open source one with ~50nm accuracy and excellent repeatability, I don't remember the range of motion. https://www.youtube.com/watch?v=MgQbPdiuUTw
-
-{Embed}
-Diffraction Limited
-https://www.youtube.com/watch?v=MgQbPdiuUTw
-An Open Source Motorized XYZ Micro-Manipulator - Affordable sub µm...
-A low-cost and easy to build 3-Axis motion plattform is presented. It can achieve step sizes down to 50nm while supporting arbitrary acceleration limited motion paths in a working volume of 23x23x23mm³. The simple G-Coder interface allows easy control from printer-hosts or custom software. The device can be used in applications, like automated ...
-2026-11_media/maxresdefault-65CB5.jpg
-
-
-[2026-11-29 4:13 a.m.] fossify_37988
-way overkill for this project  but it might be the cheapest option
-
-
-[2026-11-29 6:30 a.m.] namibj
-The manual one I just gotta visit the local hardware store for a couple more screws and print the parts; should be about middle of the week.
+[2026-12-01 1:49 a.m.] namibj
+`FC01` die of Run2 to just a simple 90° 2-row 1.27mm pitch male header, and on the flex wired to provide essentially kelvin connections to near the bond pads.
 
 {Reactions}
 👍
 
-[2026-11-29 6:31 a.m.] namibj
-It's planned but I won't manage that this year I think.
-
-
-[2026-11-29 8:35 a.m.] thatreprapguy
-It's got a range of ~20mm and it's quite fast. Needs custom boards and a lot of rare electronics. The reason I did the RepRapMicron using a print-in-place XY Table (which also draws little benchies with a fibre optic cable from Prusaslicer).  https://ko-fi.com/viksworkshop/gallery has a few pics
-
-{Embed}
-https://ko-fi.com/viksworkshop/gallery
-Support Vik's Workshop
-Support Vik's Workshop
-2026-11_media/2026-08-29_rest-40c5bf369f730b58dd63377bdf-58E9B.jpg
-
-
-[2026-11-29 8:36 a.m.] thatreprapguy
-Sorry, can't stop it displaying that. Wanted it to show the gallery pics.
-
-{Reactions}
-👍
-
-[2026-11-29 8:46 p.m.] namibj
-The electronics aren't really rare, standard hall sensor motor encoders, stepper drivers that let themselves be ran with insane microstepping, and a row of small disc magnets along an arc on the axles for the sensor to pick up to get more steps out of it than in the normal configuration.
+[2026-12-01 2:11 a.m.] thatreprapguy
+Started a thread.
 
 
 ==============================================================
-Exported 36 message(s)
+Exported 22 message(s)
 ==============================================================

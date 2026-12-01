@@ -1,0 +1,121 @@
+==============================================================
+Guild: wafer.space Community
+Channel: 𐦂𖨆𐀪𖠋 - Friends / 💼-packaging-at-home
+Topic: **Packaging at home**: bench-top ways to package bare wafer.space GF180MCU die, starting with putting solder balls directly on the aluminium top metal pads.
+
+**Docs**: [Solder balls on wafer.space top metal](https://top-metal-solder-balls.readthedocs.io/en/latest/)
+• [Summary](https://top-metal-solder-balls.readthedocs.io/en/latest/summary.html): ranking of home methods
+• [Home methods](https://top-metal-solder-balls.readthedocs.io/en/latest/methods/index.html): one page per method
+• [Comparison](https://top-metal-solder-balls.readthedocs.io/en/latest/comparison.html) of the methods
+• [Next steps and open questions](https://top-metal-solder-balls.readthedocs.io/en/latest/next-steps.html)
+**Source**
+• [top-metal-solder-balls](https://github.com/mithro/top-metal-solder-balls)
+
+Test die from [Run 2](https://wafer.space/ws-run2) are available for experiments: ask here.
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
+==============================================================
+
+[2026-12-01 12:55 a.m.] namibj
+What do I need for your RepRapMicron, actually?
+And notably, how am I supposed to calibrate it?
+
+
+[2026-12-01 12:57 a.m.] fossify_37988
+should be able to use servo mechanisms for this kind of packaging work
+
+
+[2026-12-01 1:00 a.m.] namibj
+?
+Like, I'm expecting to trial with the manual (non-stepper) micro manipulator from DiffractionLimited and the soldering microscope at the hackerspace.
+
+
+[2026-12-01 1:01 a.m.] namibj
+See-through the FPC.
+
+
+[2026-12-01 1:01 a.m.] fossify_37988
+ah
+
+
+[2026-12-01 1:01 a.m.] fossify_37988
+so you're the servo mechanism 😁
+
+
+[2026-12-01 1:01 a.m.] namibj
+I guess 😄
+
+
+[2026-12-01 1:02 a.m.] namibj
+Not sure how to best hold down the FPC tbh.
+
+
+[2026-12-01 1:04 a.m.] namibj
+The ACF should support tacking down a'la pressure sensitive adhesive to move it from the micro manipulator optical microscope workbench to the probably best "modified/automated arbor press running 3D printer firmware".
+
+
+[2026-12-01 1:07 a.m.] fossify_37988
+there are apparently nano tapes (van der waals force) that work up to soldering temps
+
+
+[2026-12-01 1:09 a.m.] namibj
+Like I'm looking forward to put a simple load cell on the level of "20k counts digital scale" (the kind that gets you recommended to buy ziplock baggies 😉 ) just ofc with a different scale to match the forces involved, and with a 3D printer hot end style of heating anvil (the hot end just re-shaped to target an anvil stamp for the dies), and probably ideally a simple 2DOF-rotation-flexture to even out minor non-square-ness of the cheap arbor press and still get the die the even force it deserves.
+
+
+[2026-12-01 1:10 a.m.] namibj
+Yeah I've thought about those a while ago already; might have been for aligning WLCSP FPGAs to the same kind of Flex for soldering it
+
+{Reactions}
+👍
+
+[2026-12-01 1:23 a.m.] namibj
+But the plan for scaling the flip chip packaging was to use the micro manipulator in it's 6DOF hexapod/Stewart-platform evolution that's currently under construction, to receive the die from the PnP-style nozzle into a pocket rotated appropriately (they'd have to be placed into the tape all the same orientation with only the minor variations remaining undefined/varying), then the platform moving the pocket to the ACF-tape-dispenser, then to the FPC-to-die alignment spot.
+
+It's actually not too trivial to think through, but I hope that fairly cheap USB microscopes would suffice enough to closed-loop the movements.
+
+Perhaps a fixture would be involved that holds dies down as they get moved from one station to the next (PnP tape feeder to die fixture nozzle; ACF tape cutting/dispensing to fixture'd-die-alignment and tacking down; FPC to fixtured-die-alignment and tacking down; transfer to arbor press (perhaps aligning itself on the die borders or piggybacking on the FPC being temporarily attached (vacuum?) to a fixture that can index to the arbor press mechanism; note this can steal the optical alignment of the die to the FPC right there)).
+
+
+[2026-12-01 1:25 a.m.] namibj
+It's just way more expensive to build a MicroManipulatorStepper than it's manual predecessor and I don't need this automated yet.
+
+
+[2026-12-01 1:26 a.m.] namibj
+
+
+
+[2026-12-01 1:29 a.m.] namibj
+@Christopher can you help drawing up a test FPC for more/other of the pads than just this one? 
+
+It'd let them get shipped with the COB test boards (for the FlexMem SRAM compiler dies) from China to me.
+
+
+[2026-12-01 1:42 a.m.] fossify_37988
+Yeah, what's it attaching to?
+
+
+[2026-12-01 1:46 a.m.] thatreprapguy
+A set of 3D printed parts off Printables or Github and your choice of CNC controller with 3x 0.9deg/step NEMA17's. I calibrated with a 10μm/div glass calibration slide. Happy to help and do additional tutorial vids for anything unclear.  Can point you at wiki, and existing build vids for very latest version parts.
+
+
+[2026-12-01 1:46 a.m.] thatreprapguy
+Ohyeah, and a bunch of M3 fasteners!
+
+
+[2026-12-01 1:47 a.m.] namibj
+Any estimate how long it's gonna print on the Prusa MK4S w/ MMU3 I have access to?
+
+
+[2026-12-01 1:49 a.m.] namibj
+`FC01` die of Run2 to just a simple 90° 2-row 1.27mm pitch male header, and on the flex wired to provide essentially kelvin connections to near the bond pads.
+
+{Reactions}
+👍
+
+[2026-12-01 2:11 a.m.] thatreprapguy
+Started a thread.
+
+
+==============================================================
+Exported 22 message(s)
+==============================================================
