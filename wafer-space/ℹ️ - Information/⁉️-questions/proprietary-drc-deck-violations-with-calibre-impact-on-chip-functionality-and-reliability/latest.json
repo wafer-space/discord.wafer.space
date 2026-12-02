@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-01T06:24:37.6880652+00:00",
+  "exportedAt": "2026-12-02T02:19:50.7874168+00:00",
   "messages": [
     {
       "id": "1577154310322655275",
@@ -70,7 +70,294 @@
         }
       ],
       "inlineEmojis": []
+    },
+    {
+      "id": "1577235205771501744",
+      "type": "Default",
+      "timestamp": "2026-12-01T08:09:36.669+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Edmund The reason for the DCF.5 violations is rules [DM.4 and DM.5](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_13_3.html). They were seemingly written with only analog designs in mind because almost every digital design would violate the metal density rules if it followed them. For exmaple, consider the standard cell rows on Metal1: they mean that you cannot insert any dummy Metal2 at all, and you won't be able to meet the density limit.\n\nOur workaround for DM.4 and DM.5 is to move the dummy metal layers to \"normal\" metal layers. This circumvents those DRC rules, but leads to DCF.5 violations, as you have noticed. We consider this the lesser of two evils.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "972892843964268564",
+          "name": "edmund1371",
+          "discriminator": "0000",
+          "nickname": "Edmund",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/43ef615eb86fbaae934f63112ea9454f-1C805.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577235247840370739",
+      "type": "Default",
+      "timestamp": "2026-12-01T08:09:46.699+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Why can't we move dummy comp to normal comp, too? Because of DF.12. We would need to cover our \"dummy comp\" with either nplus/pplus. The question is whether doing this on a global scale would lead to a mismatch of some kind.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577246398158606357",
+      "type": "Default",
+      "timestamp": "2026-12-01T08:54:05.142+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks for detailed explaination! but as far as i know, DCF.5 is related to poly2 and dummy COMP, is there any reason also convert dummy poly2 into normal poly2?",
+      "author": {
+        "id": "972892843964268564",
+        "name": "edmund1371",
+        "discriminator": "0000",
+        "nickname": "Edmund",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/43ef615eb86fbaae934f63112ea9454f-1C805.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577246814049144953",
+      "type": "Default",
+      "timestamp": "2026-12-01T08:55:44.298+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is the Poly2 remap needed for the DM.4/DM.5 workaround, or is it required by other reason?",
+      "author": {
+        "id": "972892843964268564",
+        "name": "edmund1371",
+        "discriminator": "0000",
+        "nickname": "Edmund",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/43ef615eb86fbaae934f63112ea9454f-1C805.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577249722601570356",
+      "type": "Reply",
+      "timestamp": "2026-12-01T09:07:17.751+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@BreakingTaps found the option for undoped STI holes?",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "384390069412429834",
+          "name": "polyfractal",
+          "discriminator": "0000",
+          "nickname": "BreakingTaps",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/8d8c1d8b8ad51d6cdb1a47512c39b297-42908.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1577235247840370739",
+        "channelId": "1572155685934997504",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577253947293569067",
+      "type": "Reply",
+      "timestamp": "2026-12-01T09:24:04.996+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, the poly2 remap is required due to DPF.12 (and DPF.13): \n\n> Space of dummy poly2 fill to active circuit metal1 (2)\n\nDummy poly2 with \"normal\" Metal1 above it would be a violation.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "972892843964268564",
+          "name": "edmund1371",
+          "discriminator": "0000",
+          "nickname": "Edmund",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/43ef615eb86fbaae934f63112ea9454f-1C805.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1577246814049144953",
+        "channelId": "1572155685934997504",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577254121474367622",
+      "type": "Reply",
+      "timestamp": "2026-12-01T09:24:46.524+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, all dummy comp is undoped STI holes.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1577249722601570356",
+        "channelId": "1572155685934997504",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577401643383652520",
+      "type": "Default",
+      "timestamp": "2026-12-01T19:10:58.488+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "ooooh interesting!",
+      "author": {
+        "id": "384390069412429834",
+        "name": "polyfractal",
+        "discriminator": "0000",
+        "nickname": "BreakingTaps",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/8d8c1d8b8ad51d6cdb1a47512c39b297-42908.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 1
+  "messageCount": 9
 }

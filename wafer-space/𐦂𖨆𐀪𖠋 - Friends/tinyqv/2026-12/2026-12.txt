@@ -20,6 +20,46 @@ After: 2026-11-30 11:59 p.m.
 Before: 2027-01-01 12:00 a.m.
 ==============================================================
 
+[2026-12-01 7:05 p.m.] rebelmike
+New TinyQV host board works!
+
+{Attachments}
+2026-12_media/IMG_7159-49B07.jpg
+2026-12_media/IMG_7157-59455.jpg
+
+{Reactions}
+blobclap (3) 🎉
+
+[2026-12-01 7:07 p.m.] rebelmike
+This has flash and RAM on the board, so there's no need for a QSPI PMOD.  And an oscillator on board, so no need for an external clock source - it can run straight from USB power.
+
+
+[2026-12-01 7:08 p.m.] rebelmike
+The wiring to the Pico is just for programming the flash, and to provide a UART
+
+
+[2026-12-01 7:09 p.m.] rebelmike
+Couple of small issues: I should have gone for a 25MHz oscillator not 24.  My monitor doesn't detect the 640x480 properly at 24MHz (it thinks it's 848x480 for some reason) and squashes the picture slightly.  And the reset doesn't work on power on so you have to press the reset button to wake it up (I guess it is faster than the crystal start time, haven't checked that yet)
+
+
+[2026-12-01 7:11 p.m.] rebelmike
+I also haven't checked the audio yet, but it's just a copy of the audio PMOD circuit so hopefully it'll be fine 🤞
+
+
+[2026-12-01 8:41 p.m.] rebelmike
+Audio works!  Or at least the PWL synth test in micropython makes some noises - and I think they are probably the right ones 🙂
+
+
+[2026-12-01 8:47 p.m.] 246tnt
+Congrats !
+
+{Reactions}
+💜
+
+[2026-12-01 9:34 p.m.] rebelmike
+Thank you!  Sorry it took a couple of days for me to get to looking at it - it looks good!  I've suggested some small tweaks in a PR.
+
+
 ==============================================================
-Exported 0 message(s)
+Exported 8 message(s)
 ==============================================================

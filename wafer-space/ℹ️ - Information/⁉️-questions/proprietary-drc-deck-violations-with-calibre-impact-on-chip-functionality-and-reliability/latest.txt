@@ -9,6 +9,44 @@ Before: 2027-01-01 12:00 a.m.
 @Edmund - @Leo Moser (mole99) is our DRC expert and is probably the best person to answer any questions about DRC. Neither of us have easy and quick access to Calibre or the proprietary DRC decks.
 
 
+[2026-12-01 8:09 a.m.] mole99
+@Edmund The reason for the DCF.5 violations is rules [DM.4 and DM.5](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_13_3.html). They were seemingly written with only analog designs in mind because almost every digital design would violate the metal density rules if it followed them. For exmaple, consider the standard cell rows on Metal1: they mean that you cannot insert any dummy Metal2 at all, and you won't be able to meet the density limit.
+
+Our workaround for DM.4 and DM.5 is to move the dummy metal layers to "normal" metal layers. This circumvents those DRC rules, but leads to DCF.5 violations, as you have noticed. We consider this the lesser of two evils.
+
+
+[2026-12-01 8:09 a.m.] mole99
+Why can't we move dummy comp to normal comp, too? Because of DF.12. We would need to cover our "dummy comp" with either nplus/pplus. The question is whether doing this on a global scale would lead to a mismatch of some kind.
+
+
+[2026-12-01 8:54 a.m.] edmund1371
+Thanks for detailed explaination! but as far as i know, DCF.5 is related to poly2 and dummy COMP, is there any reason also convert dummy poly2 into normal poly2?
+
+
+[2026-12-01 8:55 a.m.] edmund1371
+Is the Poly2 remap needed for the DM.4/DM.5 workaround, or is it required by other reason?
+
+
+[2026-12-01 9:07 a.m.] namibj
+@BreakingTaps found the option for undoped STI holes?
+
+
+[2026-12-01 9:24 a.m.] mole99
+Yes, the poly2 remap is required due to DPF.12 (and DPF.13): 
+
+> Space of dummy poly2 fill to active circuit metal1 (2)
+
+Dummy poly2 with "normal" Metal1 above it would be a violation.
+
+
+[2026-12-01 9:24 a.m.] mole99
+Yes, all dummy comp is undoped STI holes.
+
+
+[2026-12-01 7:10 p.m.] polyfractal
+ooooh interesting!
+
+
 ==============================================================
-Exported 1 message(s)
+Exported 9 message(s)
 ==============================================================

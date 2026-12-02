@@ -5,6 +5,34 @@ After: 2026-11-30 11:59 p.m.
 Before: 2027-01-01 12:00 a.m.
 ==============================================================
 
+[2026-12-01 5:59 a.m.] .dmv
+Yeah, clock rates are another issue. BBD typically encourage an 8kHz high pass filter so that the 10kHz clock (or whatever) can get filtered out... plus that signature analog delay sound of "slightly darker". 256 stages isn't generally commercially interesting -- the first new BBD in decades, the Sound Semi SSI2100 -- is 512 stages, fixes some of the classic BBD usage issues, and still hasn't seen much adoption yet. 512 @ 10kHz is 25.6 ms, which is solid chorus/doubler range, but 10kHz is still on the noisy slow rate for such things. SSI2100 data sheet is definitely worth the read.
+
+
+[2026-12-01 6:23 a.m.] namibj
+Pretty sure you mean 8 kHz low pass filter?
+
+
+[2026-12-01 2:52 p.m.] archit3ch
+mine is 2x 256 (aka one splittable 512). at least in simulations, THD is _lower_ at lower clocks. insertion loss is _higher_ at lower clocks (but never too bad @ 1kHz, within +-2dB)
+
+
+[2026-12-01 2:54 p.m.] archit3ch
+I'm testing with clocks at [20kHz, 60kHz, 200kHz]
+
+
+[2026-12-01 8:59 p.m.] brookieoz
+makes me wonder, with a clock at 10kHz, does that cause any sampling modulation effects like say 9kHz / 11kHz getting modulated to 1kHz
+
+
+[2026-12-01 8:59 p.m.] brookieoz
+so you'd probably need to filter it before you input into the BBD?
+
+
+[2026-12-01 9:25 p.m.] archit3ch
+a 10kHz dual-phase clock places Nyqyist @ 5kHz. realistically even less once you account for non-ideal reconstruction filters. even for "dark sound", that seems excessive
+
+
 ==============================================================
-Exported 0 message(s)
+Exported 7 message(s)
 ==============================================================

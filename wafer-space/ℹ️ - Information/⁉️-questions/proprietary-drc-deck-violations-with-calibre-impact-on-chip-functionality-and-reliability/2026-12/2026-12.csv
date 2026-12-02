@@ -1,2 +1,16 @@
 AuthorID,Author,Date,Content,Attachments,Reactions
 "169786952432746498","mithro_","2026-12-01T02:48:09.6910000+00:00","@Edmund - @Leo Moser (mole99) is our DRC expert and is probably the best person to answer any questions about DRC. Neither of us have easy and quick access to Calibre or the proprietary DRC decks.","",""
+"323371864074485771","mole99","2026-12-01T08:09:36.6690000+00:00","@Edmund The reason for the DCF.5 violations is rules [DM.4 and DM.5](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_13_3.html). They were seemingly written with only analog designs in mind because almost every digital design would violate the metal density rules if it followed them. For exmaple, consider the standard cell rows on Metal1: they mean that you cannot insert any dummy Metal2 at all, and you won't be able to meet the density limit.
+
+Our workaround for DM.4 and DM.5 is to move the dummy metal layers to ""normal"" metal layers. This circumvents those DRC rules, but leads to DCF.5 violations, as you have noticed. We consider this the lesser of two evils.","",""
+"323371864074485771","mole99","2026-12-01T08:09:46.6990000+00:00","Why can't we move dummy comp to normal comp, too? Because of DF.12. We would need to cover our ""dummy comp"" with either nplus/pplus. The question is whether doing this on a global scale would lead to a mismatch of some kind.","",""
+"972892843964268564","edmund1371","2026-12-01T08:54:05.1420000+00:00","Thanks for detailed explaination! but as far as i know, DCF.5 is related to poly2 and dummy COMP, is there any reason also convert dummy poly2 into normal poly2?","",""
+"972892843964268564","edmund1371","2026-12-01T08:55:44.2980000+00:00","Is the Poly2 remap needed for the DM.4/DM.5 workaround, or is it required by other reason?","",""
+"262706220073222144","namibj","2026-12-01T09:07:17.7510000+00:00","@BreakingTaps found the option for undoped STI holes?","",""
+"323371864074485771","mole99","2026-12-01T09:24:04.9960000+00:00","Yes, the poly2 remap is required due to DPF.12 (and DPF.13): 
+
+> Space of dummy poly2 fill to active circuit metal1 (2)
+
+Dummy poly2 with ""normal"" Metal1 above it would be a violation.","",""
+"323371864074485771","mole99","2026-12-01T09:24:46.5240000+00:00","Yes, all dummy comp is undoped STI holes.","",""
+"384390069412429834","polyfractal","2026-12-01T19:10:58.4880000+00:00","ooooh interesting!","",""
