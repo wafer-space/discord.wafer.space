@@ -60,6 +60,34 @@ Very interesting. let's have a shot.
 {Reactions}
 💜
 
+[2026-12-02 6:49 a.m.] 0xaef
+Hey, I'm on Run 3 with a quarter slot and have a few questions before I upload.
+
+I'd like to leave the four north analog pads (analog[0..3]) as bare openings with no IO cell behind them, still at the default positions. Is it OK to mark those NC in the bond and test maps? Looks like TQVA did something similar with its unused fingers on Run 1. Everything else stays standard, including DVSS[2] and DVDD[2].
+
+Has anyone tested gf180mcu_ocd_ip_sram on Run 1 or Run 2 silicon? I'm looking at the 512x8 and 1024x8. Even rough results would help: did reads and writes work, how many dies, what voltage. Or if you know who tested it, point me their way.
+
+Less important: could DVSS[2] or DVDD[2] be a bare pad tied straight to its rail, with no clamp cell? If that's a bad idea I'll keep the normal cells.
+
+Thanks!
+
+
+[2026-12-02 7:13 a.m.] 0xaef
+also, is the Run 3 quarter slot still 1,936 × 2,531 µm, or does the smaller scribe I've seen mentioned for later runs apply to Run 3 too?
+
+
+[2026-12-02 1:32 p.m.] mole99
+The slot sizes haven't changed for Run 3.
+
+{Reactions}
+🙏
+
+[2026-12-03 2:08 a.m.] namibj
+For standard COB you just need to match the `PAD` layer location and be DRC-clean to get the COB wire bond standard treatment offer.
+What you do electrically with the `PAD` metal is your choice.
+(At least it should; there had been some talks about mandating ESD diodes that are testable for continuity and ground bonds where those are expected.)
+
+
 ==============================================================
-Exported 3 message(s)
+Exported 7 message(s)
 ==============================================================

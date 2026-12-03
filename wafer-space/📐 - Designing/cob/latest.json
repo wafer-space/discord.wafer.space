@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-02T03:50:04.3358685+00:00",
+  "exportedAt": "2026-12-03T02:14:54.5914844+00:00",
   "messages": [
     {
       "id": "1577156197855789058",
@@ -251,7 +251,168 @@
       ],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1577577342455390338",
+      "type": "Default",
+      "timestamp": "2026-12-02T06:49:08.411+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hey, I'm on Run 3 with a quarter slot and have a few questions before I upload.\n\nI'd like to leave the four north analog pads (analog[0..3]) as bare openings with no IO cell behind them, still at the default positions. Is it OK to mark those NC in the bond and test maps? Looks like TQVA did something similar with its unused fingers on Run 1. Everything else stays standard, including DVSS[2] and DVDD[2].\n\nHas anyone tested gf180mcu_ocd_ip_sram on Run 1 or Run 2 silicon? I'm looking at the 512x8 and 1024x8. Even rough results would help: did reads and writes work, how many dies, what voltage. Or if you know who tested it, point me their way.\n\nLess important: could DVSS[2] or DVDD[2] be a bare pad tied straight to its rail, with no clamp cell? If that's a bad idea I'll keep the normal cells.\n\nThanks!",
+      "author": {
+        "id": "1557575379156213927",
+        "name": "0xaef",
+        "discriminator": "0000",
+        "nickname": "Agenxy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3d02d2c1593ba363a502a1e673af460b-E9B0A.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577583363961913384",
+      "type": "Default",
+      "timestamp": "2026-12-02T07:13:04.05+00:00",
+      "timestampEdited": "2026-12-02T07:13:12.083+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "also, is the Run 3 quarter slot still 1,936 × 2,531 µm, or does the smaller scribe I've seen mentioned for later runs apply to Run 3 too?",
+      "author": {
+        "id": "1557575379156213927",
+        "name": "0xaef",
+        "discriminator": "0000",
+        "nickname": "Agenxy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3d02d2c1593ba363a502a1e673af460b-E9B0A.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577678883120226456",
+      "type": "Reply",
+      "timestamp": "2026-12-02T13:32:37.592+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The slot sizes haven't changed for Run 3.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDE4F",
+            "code": "pray",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f64f-22B8D.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1557575379156213927",
+              "name": "0xaef",
+              "discriminator": "0000",
+              "nickname": "Agenxy",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3d02d2c1593ba363a502a1e673af460b-E9B0A.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "1557575379156213927",
+          "name": "0xaef",
+          "discriminator": "0000",
+          "nickname": "Agenxy",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3d02d2c1593ba363a502a1e673af460b-E9B0A.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1577583363961913384",
+        "channelId": "1408134567491145728",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1577869121410957443",
+      "type": "Reply",
+      "timestamp": "2026-12-03T02:08:33.935+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "For standard COB you just need to match the `PAD` layer location and be DRC-clean to get the COB wire bond standard treatment offer.\nWhat you do electrically with the `PAD` metal is your choice.\n(At least it should; there had been some talks about mandating ESD diodes that are testable for continuity and ground bonds where those are expected.)",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1557575379156213927",
+          "name": "0xaef",
+          "discriminator": "0000",
+          "nickname": "Agenxy",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3d02d2c1593ba363a502a1e673af460b-E9B0A.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1577577342455390338",
+        "channelId": "1408134567491145728",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 3
+  "messageCount": 7
 }

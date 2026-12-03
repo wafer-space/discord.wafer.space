@@ -1,0 +1,29 @@
+==============================================================
+Guild: wafer.space Community
+Channel: ℹ️ - Information / ⁉️-questions / Can a powered neighbor back-power an unpowered die through the pad clamps?
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
+==============================================================
+
+[2026-12-02 4:08 a.m.] archit3ch
+Let's say I daisy-chain a few of my chips. Then the pad’s ESD protection diode could conceivably conduct current from the link into B’s unpowered supply rail, partly powering B through its signal pin.
+
+How is this typically solved?
+
+
+[2026-12-02 12:49 p.m.] chips4makers
+In general people try to not have chips of which signals are connected be unpowered.
+
+
+[2026-12-02 3:40 p.m.] archit3ch
+So a good power sequence would be:
+1) Power all the chips, confirm at the PCB level (e.g. with a Power Good wire/command).
+2) Activate inter-chip links.
+3) Normal operation.
+4) Stop inter-chip links.
+5) Power off safely.
+
+
+==============================================================
+Exported 3 message(s)
+==============================================================
