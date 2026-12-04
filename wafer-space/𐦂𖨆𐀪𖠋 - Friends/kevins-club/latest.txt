@@ -77,6 +77,8 @@ Carleton has a relatively modest fab, and they can afford to keep it operating b
 [2026-12-01 6:52 a.m.] fossify_37988
 Chemical handling sucks too,  and they have admin staff to deal with those headaches
 
+{Reactions}
+🥺
 
 [2026-12-01 7:45 a.m.] namibj
 IMO look at IHP if you want to see what a minimum viable silicon fab might look like....
@@ -143,10 +145,131 @@ How’s everyone doing with their chips?
 @Robb tokens Brring?
 
 
-[2026-12-02 5:06 p.m.] velvetundergroundandy
+[2026-12-02 5:06 p.m.] velvetundergroundandy (pinned)
 Our Crowd supply order number is 345195
 
 
+[2026-12-03 4:39 a.m.] rjwalters
+An update:
+
+[gf180-cryo-char](https://github.com/2AMLogic/gf180-cryo-char)
+- The precheck on the first full-die GDS came back with 418 DRC errors and 12 antenna errors. The DRC errors are mostly via and metal spacing where the pad-finger straps and tie-bank stacks land.
+- The layout fix is merged and clears 404 of the 418 at routing level. A die rebuild and a fresh precheck are next.
+- The nine-analog-pad frame passed precheck. The oscillator supply window is decided.
+- The routed analog selection path is DRC-clean as a block.
+- Still to do: die-level LVS, which is rerunning on a tool fix, and the remaining analog structures.
+
+[gf180-antifuse ](https://github.com/2AMLogic/gf180-charge-pump) (3 × 3 bit SPI demo)
+- The floorplan is fixed at about 0.37 mm². That is larger than the 0.25 mm² I quoted last time.
+- Every block is placed. The bit cell and array match LVS, and the digital block is DRC-clean.
+- Next: routing the top level, then die-level DRC and LVS.
+- The nfet_10v0_asym question (gf180-antifuse#338) no longer blocks us. The public precheck doesn't flag anything we've drawn, so we'll come back to it after this run, though guidance is still welcome.
+
+[gf180-charge-pump](https://github.com/2AMLogic/gf180-antifuse)
+- The bots still don't want to try more than 5 V despite encouragment
+- Each of the four tiles is wired internally, block DRC is clean, and every sub-cell matches LVS on its own.
+- Routing between the tiles and to the pads, plus well taps and guard rings, is in progress.
+- Still the most at risk.
+
+
+[2026-12-03 4:40 a.m.] rjwalters
+At some point if we actually want to try to include one of these I should probably have a call with the responsible party and/or start looking at the actual available space/integration problem
+
+
+[2026-12-03 4:53 a.m.] ncucuk
+We had to put the USB-Peripheral in a hard macro to close timing, and now our whole design is DRC, LVS, Antenna and timing clean. That said, this is run locally, we would like to run what we have now, through W.S checks and submit the generated GDSII. The rest of the time will be focused on verification and emulation as well.
+
+{Attachments}
+2026-12_media/image-3085D.png
+
+{Reactions}
+👍
+
+[2026-12-03 7:18 a.m.] baragonaru
+is there anyone working on an analog characterization chip? i may take this one if no takers
+
+
+[2026-12-03 7:27 a.m.] ncucuk
+I am guessing W.S did not enable checking of GDSII files yet. EDIT: It is working and processing, I just had to refresh after few MIN.
+
+{Attachments}
+2026-12_media/image-12AF1.png
+
+
+[2026-12-03 7:34 a.m.] namibj
+Can you share some of the encouragement phrasing used to try and get them to aim above 5V?
+
+{Reactions}
+❤️
+
+[2026-12-03 7:34 a.m.] namibj
+Please if you can take care of it, then do!
+
+
+[2026-12-03 8:50 a.m.] anfroholic
+Not necessarily throwing my hat in the ring, but figured I'd share a thing I made. 
+https://github.com/anfroholic/gf803_charz
+It's made to be tested with an fpga board (design sort of also in repo)
+
+This goes to *is it better to have a few precise measurements* **or** *10k-100k less precise measurements*
+
+Interested to hear your thoughts.
+
+{Attachments}
+2026-12_media/chip_full_v3-A1A77.png
+2026-12_media/xband_v3_full-1F124.png
+2026-12_media/chip_site_lane_zoom_v3-859B8.png
+
+{Embed}
+https://github.com/anfroholic/gf803_charz
+GitHub - anfroholic/gf803_charz
+Contribute to anfroholic/gf803_charz development by creating an account on GitHub.
+
+
+[2026-12-03 1:07 p.m.] namibj
+Thanks for managing to get what looks to be about the muxed e-test I talked about!
+
+{Reactions}
+💜 (2)
+
+[2026-12-03 1:09 p.m.] namibj
+(Can you see to get some thin oxide NVT devices tested (just use normal NVT pcells and delete the dual gate layer) so we can fit a spice model to it?
+I don't want to ask for anything more.)
+
+
+[2026-12-03 1:12 p.m.] anfroholic
+I don't have a ton of time at the moment. 
+I think I'll let it cook for a few days and see what @baragonaru thinks. I may push it forward pending his thoughts. 
+-# I think most people now realize I just like making a lot of things before I even know if it's useful (probably just testing/playing with tangential ideas) We'll see
+
+{Reactions}
+❤️
+
+[2026-12-03 5:03 p.m.] rjwalters
+The issue is that we need 10V transistors and the bots didn't want to open upstream PRs without me.
+- PCell fix (CO.4): fd_pr#59, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pr/pull/59
+- Deck bug report: fd_pv#54, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/issues/54
+- Deck fix: fd_pv#55, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/pull/55
+
+
+[2026-12-04 1:25 a.m.] velvetundergroundandy
+Pinned a message.
+
+
+[2026-12-04 1:25 a.m.] velvetundergroundandy
+the crowd supply number if you want to check your submissions @J-Lo is pinned message
+
+{Reactions}
+🙏 👍
+
+[2026-12-04 1:26 a.m.] crockpotveggies
+@Nikola
+
+
+[2026-12-04 1:50 a.m.] ncucuk
+I came here last night and found the number above and already used the number and successfully turned in GDSII. Next we will focus on  emulation and verification
+
+
 ==============================================================
-Exported 31 message(s)
+Exported 47 message(s)
 ==============================================================

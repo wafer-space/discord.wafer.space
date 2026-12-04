@@ -21,7 +21,7 @@ Because I think the end result is a lot of performance being left on the table a
 "656862288099409940","baragonaru","2026-12-01T06:48:17.4450000+00:00","i wouldn't say never, there are some discussions around trying to raise enough to buy a fab and basically open source it","",""
 "1170784850874220707","fossify_37988","2026-12-01T06:48:45.2910000+00:00","The problem is that you need the money to also run said fab","","ferristhumbsup (1)"
 "1170784850874220707","fossify_37988","2026-12-01T06:51:27.2630000+00:00","Carleton has a relatively modest fab, and they can afford to keep it operating because its for research, but its still millions of dollars of equipment, a few salaries (helps that they have very cheap student labour) and their yields are nowhere near acceptable for making anything commercially really","",""
-"1170784850874220707","fossify_37988","2026-12-01T06:52:11.3960000+00:00","Chemical handling sucks too,  and they have admin staff to deal with those headaches","",""
+"1170784850874220707","fossify_37988","2026-12-01T06:52:11.3960000+00:00","Chemical handling sucks too,  and they have admin staff to deal with those headaches","","🥺 (1)"
 "262706220073222144","namibj","2026-12-01T07:45:05.6450000+00:00","IMO look at IHP if you want to see what a minimum viable silicon fab might look like....","","👍 (1)"
 "774148827828453397","thatreprapguy","2026-12-01T10:01:52.1490000+00:00","If you want a minimum viable lab. you don't build it like a mass production lab. Ball Semiconductors established that some decades ago. Unfortunately for them, a minimum viable lab and a minimum commercially viable lab are different things. My interest at the time was a minimum viable lab for lunar use by the Artemis Project, where self-sufficiency was more important than any dollar cost. Funny how things come around again, innit? Might be worth seeing how the new Artemis (and Elon, Bezos etc.) are planning to do it.","",""
 "262706220073222144","namibj","2026-12-01T10:32:52.9650000+00:00","IHP isn't mass production.","",""
@@ -39,3 +39,50 @@ RF metrology isn't what you do quantities for anyways","",""
 "1232935707782152264","velvetundergroundandy","2026-12-02T13:17:38.3130000+00:00","How’s everyone doing with their chips?","",""
 "1232935707782152264","velvetundergroundandy","2026-12-02T13:18:00.0290000+00:00","@Robb tokens Brring?","",""
 "1232935707782152264","velvetundergroundandy","2026-12-02T17:06:31.0830000+00:00","Our Crowd supply order number is 345195","",""
+"928368481601208320","rjwalters","2026-12-03T04:39:29.8140000+00:00","An update:
+
+[gf180-cryo-char](https://github.com/2AMLogic/gf180-cryo-char)
+- The precheck on the first full-die GDS came back with 418 DRC errors and 12 antenna errors. The DRC errors are mostly via and metal spacing where the pad-finger straps and tie-bank stacks land.
+- The layout fix is merged and clears 404 of the 418 at routing level. A die rebuild and a fresh precheck are next.
+- The nine-analog-pad frame passed precheck. The oscillator supply window is decided.
+- The routed analog selection path is DRC-clean as a block.
+- Still to do: die-level LVS, which is rerunning on a tool fix, and the remaining analog structures.
+
+[gf180-antifuse ](https://github.com/2AMLogic/gf180-charge-pump) (3 × 3 bit SPI demo)
+- The floorplan is fixed at about 0.37 mm². That is larger than the 0.25 mm² I quoted last time.
+- Every block is placed. The bit cell and array match LVS, and the digital block is DRC-clean.
+- Next: routing the top level, then die-level DRC and LVS.
+- The nfet_10v0_asym question (gf180-antifuse#338) no longer blocks us. The public precheck doesn't flag anything we've drawn, so we'll come back to it after this run, though guidance is still welcome.
+
+[gf180-charge-pump](https://github.com/2AMLogic/gf180-antifuse)
+- The bots still don't want to try more than 5 V despite encouragment
+- Each of the four tiles is wired internally, block DRC is clean, and every sub-cell matches LVS on its own.
+- Routing between the tiles and to the pads, plus well taps and guard rings, is in progress.
+- Still the most at risk.","",""
+"928368481601208320","rjwalters","2026-12-03T04:40:59.6040000+00:00","At some point if we actually want to try to include one of these I should probably have a call with the responsible party and/or start looking at the actual available space/integration problem","",""
+"1460520643706486927","ncucuk","2026-12-03T04:53:54.6040000+00:00","We had to put the USB-Peripheral in a hard macro to close timing, and now our whole design is DRC, LVS, Antenna and timing clean. That said, this is run locally, we would like to run what we have now, through W.S checks and submit the generated GDSII. The rest of the time will be focused on verification and emulation as well.","2026-12_media/image-3085D.png","👍 (1)"
+"656862288099409940","baragonaru","2026-12-03T07:18:28.2750000+00:00","is there anyone working on an analog characterization chip? i may take this one if no takers","",""
+"1460520643706486927","ncucuk","2026-12-03T07:27:18.0130000+00:00","I am guessing W.S did not enable checking of GDSII files yet. EDIT: It is working and processing, I just had to refresh after few MIN.","2026-12_media/image-12AF1.png",""
+"262706220073222144","namibj","2026-12-03T07:34:02.8290000+00:00","Can you share some of the encouragement phrasing used to try and get them to aim above 5V?","","❤️ (1)"
+"262706220073222144","namibj","2026-12-03T07:34:27.8440000+00:00","Please if you can take care of it, then do!","",""
+"756011607603019777","anfroholic","2026-12-03T08:50:31.3600000+00:00","Not necessarily throwing my hat in the ring, but figured I'd share a thing I made. 
+https://github.com/anfroholic/gf803_charz
+It's made to be tested with an fpga board (design sort of also in repo)
+
+This goes to *is it better to have a few precise measurements* **or** *10k-100k less precise measurements*
+
+Interested to hear your thoughts.","2026-12_media/chip_full_v3-A1A77.png,2026-12_media/xband_v3_full-1F124.png,2026-12_media/chip_site_lane_zoom_v3-859B8.png",""
+"262706220073222144","namibj","2026-12-03T13:07:00.8830000+00:00","Thanks for managing to get what looks to be about the muxed e-test I talked about!","","💜 (2)"
+"262706220073222144","namibj","2026-12-03T13:09:32.0310000+00:00","(Can you see to get some thin oxide NVT devices tested (just use normal NVT pcells and delete the dual gate layer) so we can fit a spice model to it?
+I don't want to ask for anything more.)","",""
+"756011607603019777","anfroholic","2026-12-03T13:12:05.7780000+00:00","I don't have a ton of time at the moment. 
+I think I'll let it cook for a few days and see what @baragonaru thinks. I may push it forward pending his thoughts. 
+-# I think most people now realize I just like making a lot of things before I even know if it's useful (probably just testing/playing with tangential ideas) We'll see","","❤️ (1)"
+"928368481601208320","rjwalters","2026-12-03T17:03:01.1300000+00:00","The issue is that we need 10V transistors and the bots didn't want to open upstream PRs without me.
+- PCell fix (CO.4): fd_pr#59, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pr/pull/59
+- Deck bug report: fd_pv#54, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/issues/54
+- Deck fix: fd_pv#55, https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/pull/55","",""
+"1232935707782152264","velvetundergroundandy","2026-12-04T01:25:29.0890000+00:00","Pinned a message.","",""
+"1232935707782152264","velvetundergroundandy","2026-12-04T01:25:51.6160000+00:00","the crowd supply number if you want to check your submissions @J-Lo is pinned message","","🙏 (1),👍 (1)"
+"591049455499739147","crockpotveggies","2026-12-04T01:26:24.7890000+00:00","@Nikola","",""
+"1460520643706486927","ncucuk","2026-12-04T01:50:42.7920000+00:00","I came here last night and found the number above and already used the number and successfully turned in GDSII. Next we will focus on  emulation and verification","",""

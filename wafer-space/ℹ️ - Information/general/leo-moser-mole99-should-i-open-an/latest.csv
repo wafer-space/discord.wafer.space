@@ -5,3 +5,40 @@ Any chance we could use the Foundry cell library with the same extractor stack t
 "323371864074485771","mole99","2026-12-01T19:27:17.4440000+00:00","Donn kindly backported the fix, which has been confirmed fixing your issue. The patch should land in LibreLane dev hopefully by tomorrow.","",""
 "323371864074485771","mole99","2026-12-01T19:28:09.8300000+00:00","As for your issue, @Tholin, it appears to be unrelated. This will need some more investigation from our side.","",""
 "691780627338625077","rebelmike","2026-12-01T19:31:59.2530000+00:00","Brilliant, thank you. I got the build to work by moving the RAMs further apart, but it’ll be much better to have the blockage in the right place! Should let me add a bit more logic","","👌 (1)"
+"323371864074485771","mole99","2026-12-03T13:27:00.6050000+00:00","@RebelMike If you have time later in the evening, could you please try out this PR: https://github.com/wafer-space/gf180mcu-project-template/pull/87","",""
+"691780627338625077","rebelmike","2026-12-03T13:39:35.5760000+00:00","Thanks!  I've quickly done the rebase so the github action kicks off: https://github.com/MichaelBell/ws03-tinyqv-bio/actions/runs/47117689897 although note that was already passing since I moved the RAMs further apart.  I'll check in more detail this evening","",""
+"691780627338625077","rebelmike","2026-12-03T13:54:56.2660000+00:00","Ah I get an error but looks like the template build did too:
+```
+ [13:29:33] [W] [OpenROAD.Floorplan] [ODB-0219] Error: ERROR          flow.py:694
+               (LEFPARS-1): Lef parser has encountered an error in              
+               file                                                             
+               /home/runner/work/gf180mcu-project-template/gf180mcu-            
+               project-template/gf180mcu/gf180mcuD/libs.ref/gf180mcu            
+               _ocd_io/lef/gf180mcu_ocd_io.lef at line 3236, on                 
+               token GROUND.                                                    
+[13:29:33] [E] The following error was encountered while running __main__.py:189
+               the flow:                                                        
+               OpenROAD.Floorplan failed with the following                     
+               errors:                                                          
+               [ODB-0292] LEF data from                                         
+               /home/runner/work/gf180mcu-project-template/gf180                
+               mcu-project-template/gf180mcu/gf180mcuD/libs.ref/                
+               gf180mcu_ocd_io/lef/gf180mcu_ocd_io.lef is                       
+               discarded due to errors
+```","",""
+"323371864074485771","mole99","2026-12-03T13:56:04.4150000+00:00","Ah, yes! Seems like the updated OCD pads have a faulty lef - will investigate.","","👍 (1)"
+"220639106915368960","tholin","2026-12-03T13:56:55.4710000+00:00","Unrelated, but do you know if the maze routing memory errors have been fixed yet in the newer LibreLane version? I’m still encountering them on the previous version the template was on.","",""
+"323371864074485771","mole99","2026-12-03T15:07:00.2540000+00:00","I don't recall what error that was? OOM?","",""
+"323371864074485771","mole99","2026-12-03T15:07:03.7790000+00:00","But, no I'm not aware of a specific fix for that.","",""
+"323371864074485771","mole99","2026-12-03T15:07:08.1750000+00:00","Could you share some output of where it happened?","",""
+"220639106915368960","tholin","2026-12-03T15:12:15.3970000+00:00","I reported it to you last shuttle, if you remember","",""
+"220639106915368960","tholin","2026-12-03T15:12:16.3340000+00:00","https://cdn.discordapp.com/attachments/1494385670150684702/1520568415310581952/image.png?ex=6b12a0f1&is=6b114f71&hm=ef12073ca0ae1cdb5388e548cbc9a55d7416b770dab49043c4b04687945f8785","",""
+"323371864074485771","mole99","2026-12-03T15:13:13.8860000+00:00","Oh, that one! I was expecting a segfault or OOM.","",""
+"220639106915368960","tholin","2026-12-03T15:13:24.3030000+00:00","The issue has been closed on GitHub, but I was still encountering it recently.","",""
+"323371864074485771","mole99","2026-12-03T15:17:53.7220000+00:00","Yes, this error should have been fixed as part of: https://github.com/The-OpenROAD-Project/OpenROAD/issues/10273
+I just forgot to re-check my initial issue report and so it was closed as stale. But as far as I can recall, I did not encounter it since then.","",""
+"323371864074485771","mole99","2026-12-03T15:18:18.2710000+00:00","This should be in the latest project template as part of the updated OpenROAD version.","",""
+"323371864074485771","mole99","2026-12-03T18:17:41.1210000+00:00","You can try again, now :)","","👍 (1)"
+"691780627338625077","rebelmike","2026-12-03T18:48:27.9080000+00:00","Is the change to the IO pads important?  If so we may need to update the USB IO pad to match.","",""
+"323371864074485771","mole99","2026-12-03T21:23:28.3250000+00:00","As far as I know, the existing pads haven't been changed. Tim added a number of options for analog pads with no and partial ESD protection.","","👍 (1)"
+"691780627338625077","rebelmike","2026-12-03T22:35:29.5670000+00:00","Looks like it's working correctly now, no more weird blockages around the RAMs","",""
