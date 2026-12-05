@@ -97,3 +97,23 @@ I think I'll let it cook for a few days and see what @baragonaru thinks. I may p
 "928368481601208320","rjwalters","2026-12-04T21:38:32.0810000+00:00","https://github.com/2AMLogic/gf180-antifuse/releases/tag/layout-latest the layouts are starting to look a lot better...","",""
 "928368481601208320","rjwalters","2026-12-04T21:39:16.1420000+00:00","https://github.com/2AMLogic/gf180-cryo-char/releases/tag/layout-latest this one is missing some capacitors","",""
 "928368481601208320","rjwalters","2026-12-04T21:40:02.6590000+00:00","https://github.com/2AMLogic/gf180-charge-pump/releases/tag/layout-latest charge pump assuming 90deg transistors are ok","",""
+"262706220073222144","namibj","2026-12-05T03:55:48.3220000+00:00","Huh?
+Other than that you can't do the exact distance for 45° rotations, all 8 rotations and their 4 mirrored forms are technically legal for almost all structures. 
+The few it's not legal for are called out explicitly.","",""
+"262706220073222144","namibj","2026-12-05T03:56:49.7390000+00:00","If this 90° is just having the horizontal and the vertical swapped in the PCell, then it's fine.","",""
+"928368481601208320","rjwalters","2026-12-05T04:03:40.7720000+00:00","That's the idea. It's not allowed by the pdk","",""
+"928368481601208320","rjwalters","2026-12-05T04:03:57.3350000+00:00","I will open a pr","",""
+"928368481601208320","rjwalters","2026-12-05T04:04:10.8220000+00:00","Thanks 🙂","",""
+"262706220073222144","namibj","2026-12-05T05:19:23.8360000+00:00","huh?","",""
+"262706220073222144","namibj","2026-12-05T05:21:22.1900000+00:00","https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_10.html this is AFAIK the only orientation-restricted gate","",""
+"928368481601208320","rjwalters","2026-12-05T05:32:43.8460000+00:00","Sorry - ""pdk"" was unclear - I also think  the rules should allow it. The problem is the KLayout deck: MDN.10d in ldnmos.rb sizes the field poly in x only, so a 10 V LDNMOS rotated 90° gets flagged while the same cell unrotated passes. I opened a PR https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/pull/59","",""
+"262706220073222144","namibj","2026-12-05T05:33:54.3350000+00:00","That's a bug.","","👍 (1)"
+"262706220073222144","namibj","2026-12-05T05:34:47.9620000+00:00","Tell your AI to ignore that for now, show it the docs https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html maybe and mention it was a coding error along with a bunch of other minor errors of similar nature?","",""
+"262706220073222144","namibj","2026-12-05T05:36:09.1010000+00:00","Also Robb if you may integrate @Andrew Wingate 's HALL sensor somewhere fitting just by the AI that'd be awesome to characterize hall effect on Run3 silicon.","",""
+"928368481601208320","rjwalters","2026-12-05T05:38:41.3890000+00:00","yeah I am happy to try - but I'm not sure sure where there is space or who is in charge of that. For the moment the bots are just designing small area blocks that I would hope could be plugged in somewhere...","",""
+"756011607603019777","anfroholic","2026-12-05T05:39:47.9660000+00:00","Thanks @namibj and @Robb 
+
+That would be wonderful if possible. 
+Here's the commit that held the code and extras if possible. 
+Thanks","",""
+"756011607603019777","anfroholic","2026-12-05T05:39:51.9400000+00:00","https://github.com/AvalonSemiconductors/ws-as06/pull/1/changes/d317981fdbc7f81d9384b74a87e388c576782f29","",""

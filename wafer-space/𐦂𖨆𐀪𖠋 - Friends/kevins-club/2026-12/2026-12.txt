@@ -314,6 +314,77 @@ https://github.com/2AMLogic/gf180-cryo-char/releases/tag/layout-latest this one 
 https://github.com/2AMLogic/gf180-charge-pump/releases/tag/layout-latest charge pump assuming 90deg transistors are ok
 
 
+[2026-12-05 3:55 a.m.] namibj
+Huh?
+Other than that you can't do the exact distance for 45° rotations, all 8 rotations and their 4 mirrored forms are technically legal for almost all structures. 
+The few it's not legal for are called out explicitly.
+
+
+[2026-12-05 3:56 a.m.] namibj
+If this 90° is just having the horizontal and the vertical swapped in the PCell, then it's fine.
+
+
+[2026-12-05 4:03 a.m.] rjwalters
+That's the idea. It's not allowed by the pdk
+
+
+[2026-12-05 4:03 a.m.] rjwalters
+I will open a pr
+
+
+[2026-12-05 4:04 a.m.] rjwalters
+Thanks 🙂
+
+
+[2026-12-05 5:19 a.m.] namibj
+huh?
+
+
+[2026-12-05 5:21 a.m.] namibj
+https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_10.html this is AFAIK the only orientation-restricted gate
+
+
+[2026-12-05 5:32 a.m.] rjwalters
+Sorry - "pdk" was unclear - I also think  the rules should allow it. The problem is the KLayout deck: MDN.10d in ldnmos.rb sizes the field poly in x only, so a 10 V LDNMOS rotated 90° gets flagged while the same cell unrotated passes. I opened a PR https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/pull/59
+
+
+[2026-12-05 5:33 a.m.] namibj
+That's a bug.
+
+{Reactions}
+👍
+
+[2026-12-05 5:34 a.m.] namibj
+Tell your AI to ignore that for now, show it the docs https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html maybe and mention it was a coding error along with a bunch of other minor errors of similar nature?
+
+
+[2026-12-05 5:36 a.m.] namibj
+Also Robb if you may integrate @Andrew Wingate 's HALL sensor somewhere fitting just by the AI that'd be awesome to characterize hall effect on Run3 silicon.
+
+
+[2026-12-05 5:38 a.m.] rjwalters
+yeah I am happy to try - but I'm not sure sure where there is space or who is in charge of that. For the moment the bots are just designing small area blocks that I would hope could be plugged in somewhere...
+
+
+[2026-12-05 5:39 a.m.] anfroholic
+Thanks @namibj and @Robb 
+
+That would be wonderful if possible. 
+Here's the commit that held the code and extras if possible. 
+Thanks
+
+
+[2026-12-05 5:39 a.m.] anfroholic
+https://github.com/AvalonSemiconductors/ws-as06/pull/1/changes/d317981fdbc7f81d9384b74a87e388c576782f29
+
+{Embed}
+https://github.com/AvalonSemiconductors/ws-as06/pull/1/changes/d317981fdbc7f81d9384b74a87e388c576782f29
+hall sensor block by anfroholic · Pull Request #1 · AvalonSemicon...
+Hi Tholin,
+Thank you so much! Please let me know if there's anything I need to change/do.
+2026-12_media/1464801-3611F
+
+
 ==============================================================
-Exported 58 message(s)
+Exported 72 message(s)
 ==============================================================
