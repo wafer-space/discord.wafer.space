@@ -385,6 +385,132 @@ Thank you so much! Please let me know if there's anything I need to change/do.
 2026-12_media/1464801-3611F
 
 
+[2026-12-05 6:01 a.m.] rjwalters
+@Andrew Wingate @namibj I had a look at the hall_test PR on ws-as06 (https://github.com/AvalonSemiconductors/ws-as06/pull/1) 
+
+Area seems ok - the hall sensor block is 409.5 x 142 um and there's an empty region of roughly 1800 x 1000 um to the right of the vga macro, below fl_rv32i.
+
+The problem is analog pads. hall_test needs four for T1..T4, and the die has four, all driven by the r2r_dac_buffered outputs (analog_PAD[0..3] in chip_top.sv). So it comes down to which four pads it could use:
+
+1. swap four bidir pads for apads - costs every design four I/Os, and I don't know if the frame allows changing pad type at those positions
+2. share the DAC pads - the hall side already disconnects when all SEL are low, but r2r_dac_buffered has no output disable, so it would need one added or a switch between each DAC and its pad
+
+@Tholin would either of these work for you? If so I'm happy to help with the integration PR.
+
+
+[2026-12-05 6:01 a.m.] namibj
+I think Tholin froze the die due to routing complications in final assembly of the parts of it.
+
+
+[2026-12-05 6:02 a.m.] anfroholic
+Yeah, I mean, beggers can't be choosers. 
+@Tholin already said there were no pins and that's fine. 
+If there's somewhere else it could go, let me know what I can do to assist. 
+Thanks!
+
+
+[2026-12-05 6:03 a.m.] rjwalters
+if he's open to one of these possible solutions we can try to make it work but let's not push on it if this is outside his risk preference
+
+
+[2026-12-05 6:03 a.m.] rjwalters
+but if either option is acceptable we can try to push on a solution over the next few days
+
+
+[2026-12-05 6:19 a.m.] namibj
+Actually, I think it could fit a TInyTapeout analog tile on gf180?
+With minor modification to it's layout though, but still.
+If so, the AI could probably adjust the global PnR of the Hall test to make it fit properly, and bundle up a clean submission that would be clear and could take a spare spot if one comes up.
+
+
+[2026-12-05 6:20 a.m.] rjwalters
+alternatively if the hall sensor is impossible but @Tholin is open to digital blocks in the available space, some options include: 
+
+- 2x2 eFPGA fabric, 235 x 227 um, tile is DRC/LVS clean: https://github.com/2AMLogic/gf180-fpga
+- 256x32 6T SRAM macro, 669 x 612 um, DRC clean, macro LVS still pending: https://github.com/2AMLogic/gf180-sram
+- integer-N PLL, 0.41 mm2, not signoff-clean yet: https://github.com/2AMLogic/gf180-pll
+
+
+[2026-12-05 6:24 a.m.] rjwalters
+@Paul does the cryo characterization chip have a slot?
+
+
+[2026-12-05 6:30 a.m.] namibj
+
+
+
+[2026-12-05 6:34 a.m.] namibj
+Robb, if you're possibly up for it, there's a VCO I drew up and did a blunder on with the submitted version that's on `ttgf0p3` (Run2 silicon) where I shorted out a bias current input to GND; it's probably fixable by treating a small part of the short-circuit (emphasis on "circuit being more complex than just a singular piece of wire": part of the critical shorting metal connection is min-width and probably sufficciently selectively fuse-able without breaking the rest).
+It's about 2.5 GHz oscillation frequency out of a 2-stage ring oscillator core natively (I and Q outputs exist).
+By using some pmos fingers individually on each load high sheet poly resistor where it currently just goes directly to VDD (in the taped out and layouted version), it can be made to oscillate at slower speeds, and with appropriate choice of finger sizes (width and length of those channels) it can be made to have these coarse codes overlap in their fine tuning range to give continuos tuning down to very slow speeds.
+
+
+[2026-12-05 6:37 a.m.] namibj
+If it'd be possible to make it tune to at least 2.5 GHz (well, technically, `2.578125 gigahertz`, i.e., 66/64th as much, and then an additional about 500 ppm above that) across PVT, then we'd have an oscillator core suitable for 10GBASE-R SerDes and if it tunes to slower speeds far enough, also all the relevant slower speeds below.
+
+
+[2026-12-05 6:44 a.m.] namibj
+`26.87000 x 121.15000` are the dimensions of the VCO core as it's on `ttgf0p3`, so.... `0.0032553005 mm^2` 😄
+
+
+[2026-12-05 6:46 a.m.] namibj
+And the right half is just the replica I abused as a current mirror input half.
+
+{Attachments}
+2026-12_media/image-A8A67.png
+
+
+[2026-12-05 6:48 a.m.] namibj
+Zoomed-in:
+
+{Attachments}
+2026-12_media/image-9E64F.png
+
+
+[2026-12-05 6:50 a.m.] rjwalters
+(from the bots) @namibj nice - so at this corner code 0 gets to ~2.93 GHz at 0.8 mA, about 14% over the 2.578 target and still rising. Is that plot typical corner, schematic only? The thing I'd want to know first is whether that margin survives slow/hot/low-VDD with extracted parasitics. Two other things I see: the high codes go flat vs tail current above ~0.3 mA, so there are gaps at the low end, and the slope changes sign around 0.1-0.2 mA. If you can share the netlist and layout (with a license that lets me put it in a public repo) I can run it through the PVT matrix we use for the PLL.
+
+
+[2026-12-05 7:07 a.m.] namibj
+
+
+{Attachments}
+2026-12_media/IMG_20261205_080724-B9743.png
+
+
+[2026-12-05 7:11 a.m.] namibj
+"This corner" is the `tt @ 25C` and I think nominal assumed 3.3V.
+Your own experiments on ring oscillator speed tuning across PVT and possibly translating NMOS speed on a given load resistor (across process and temperature; assuming similar bias conditions because those are not the issue with this circuit design) should have yielded insight about how far it is from this to get reliable tuning under hot slow corner conditions.
+Mandating a supply voltage of no less than 3.3V for this kind of circuit is actually fairly reasonable to do, and if it's just from an on-die LDO off of a coarse (normal accuracy specifications) 5V rail.
+
+
+[2026-12-05 7:20 a.m.] namibj
+https://github.com/namibj/tt_gf-0p3_mcml/commit/0afdfee092d921fd1e6c776b8b5be3b28ba95abc
+Here it's on Apache 2.0 per TinyTapeout submission rules; this is the version where I fixed the short I accidentally introduced.
+I don't have a netlist to LVS against for you, sadly; but `ua[0]` is current mirror input for the takeoff transistor's tail; `ua[1]` is current mirror input for the loop transistor's tail; `ua[2]` and `ua[3]` are the 0/180 degree pair's takeoff nodes; `ua[4]` and `ua[5]` are the 90/270 degree pair's takeoff nodes.
+Bots, can you look at images?
+I annotated a bit; I see now that it's hard to read for the human eye but maybe you can still read the red text completely despite the interaction with the hatched zones of background image.
+
+{Attachments}
+2026-12_media/IMG_20261205_080724-D226D.png
+
+{Embed}
+https://github.com/namibj/tt_gf-0p3_mcml/commit/0afdfee092d921fd1e6c776b8b5be3b28ba95abc
+Fixed short caught by bailey · namibj/tt_gf-0p3_mcml@0afdfee
+2026-12_media/0afdfee092d921fd1e6c776b8b5be3b28ba95abc-C01D2
+
+
+[2026-12-05 7:24 a.m.] namibj
+The tuning range in current for the high codes is just more narrow than easily visible in the plot.
+Also, btw., the tuning at the slow end is much more harmless to accomplish/manage than getting the fast end to run fast enough.
+
+Also, manual insight/calculations of parasitics suggests that parasitics are only fairly minor impact.
+
+
+[2026-12-05 10:55 a.m.] tholin
+I've frozen the die because the routing was almost not working out anymore. Its become too dense.
+
+
 ==============================================================
-Exported 72 message(s)
+Exported 92 message(s)
 ==============================================================
