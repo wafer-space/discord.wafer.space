@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-08T04:20:51.9771758+00:00",
+  "exportedAt": "2026-12-08T16:38:23.5992303+00:00",
   "messages": [
     {
       "id": "1579604343873740904",
@@ -42,7 +42,187 @@
       "reactions": [],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1579720005216509975",
+      "type": "Default",
+      "timestamp": "2026-12-08T04:43:19.022+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The packaging service doesn't care about the electrical situation you have connected to your `PAD` metal. Currently it might demand a similar ESD diode to GND (clamping negative voltages by a diode junction forward biased to GND/substrate ties) as the standard IO ring, but this is of very minor impact to the packaging process (kinda could block the bond tester from working so yield might be less as bond failures might not be caught until you receive the dies... But getting custom tester firmware/configuration running should be far less involved than custom setup for the wire bond machine.)",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "898676414688145449",
+              "name": "28add11",
+              "discriminator": "0000",
+              "nickname": "28+11",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/0d6c8c2a9d5f5aa93335b059f0bc57f8-B847B.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579720502350717029",
+      "type": "Reply",
+      "timestamp": "2026-12-08T04:45:17.548+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I think TNT measured some GPIO outputs on gf180 from Run1 to be so fast they cause substantial ringing/signal integrity issues unless the PCB is decently fancy designed to cope (the mezzanine notably isn't good enough to make it nice, but it's still usable).",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "898676414688145449",
+          "name": "28add11",
+          "discriminator": "0000",
+          "nickname": "28+11",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/0d6c8c2a9d5f5aa93335b059f0bc57f8-B847B.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1579604343873740904",
+        "channelId": "1513432126190522469",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579729794524782635",
+      "type": "Default",
+      "timestamp": "2026-12-08T05:22:12.975+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks! Good to know too. Just as a cursory estimate, would you say the PCB is good enough to cope w/ around 50 MHz for the hyperram signalling?",
+      "author": {
+        "id": "898676414688145449",
+        "name": "28add11",
+        "discriminator": "0000",
+        "nickname": "28+11",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/0d6c8c2a9d5f5aa93335b059f0bc57f8-B847B.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579795440553959454",
+      "type": "Reply",
+      "timestamp": "2026-12-08T09:43:04.208+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yeah, I'm assuming you're targeting Run4?\nIf so, there's enough time for you to run some simulations, https://news.ycombinator.com/item?id=50698780 might help; the mezzanine connector's EM field behaviors/relevant-geometry would need to be modeled to get it covered by this tooling.\n\nIMO we should get something reasonable in the not too distant future, though, as far as \"reference model for SPICE simulations of the EM behavior of the mezzanine COB incl. wire bonds and mezzanine socket to the carrier PCB\" goes.\n\nI'm not worried about 50 MHz clock though, even if it's a DDR clock; worst case you might need to set up a mechanism for adjusting/tuning/compensating PVT-variability of clock-to-data edge delay (positive or negative shouldn't _really_ differ here, IMO, even if one of those could entail you to put adjustable delay buffers between the data input's pin/sense/comparator and the flip-flop/latch that lifts the asynchronous input into your comfy synchronous digital clock domain of the sea of standard cells).\n\nA mild DLL (delay locked loop) thankfully isn't _too_ involved, especially if targeting only one specific operating frequency and just wanting it to get a \"clock buffer\" with a few nanoseconds of \"negative propagation delay\".\nAnd that's if you'd even need to go as far; gf180mcuD should be fast enough to let you build an adjustable tap position CMOS digital delay line (adjustable delay buffer) from digital standard logic cell gates, especially if the signals in question are only 50 MHz/MBaud/ Mbit/s (even as DDR it's not bad, though that starts to get slightly less trivial to PnR nicely I think).\n\nTL;DR: I'm not worried about 50 MHz clock even if DDR for talking to some HyperRAM... especially if you use HyperRAM with `DCARS`...",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [
+        {
+          "id": "1579795440012890122",
+          "url": "2026-12_media/infineon-s27kl0641-s27ks0641-s70kl1281-s70-C289A.pdf",
+          "fileName": "infineon-s27kl0641-s27ks0641-s70kl1281-s70ks1281-3.0-v-1.8-v-64-mb-8-mb-128-mb-16-mb-hyperram-self-refresh-dram-datasheet-en.pdf",
+          "fileSizeBytes": 1948886
+        }
+      ],
+      "embeds": [
+        {
+          "title": "Open-source, GPU-first EM simulation and automated meshing for KiCad",
+          "url": "https://news.ycombinator.com/item?id=50698780",
+          "timestamp": "2026-11-30T12:05:44+00:00",
+          "description": "",
+          "color": "#FF6600",
+          "author": {
+            "name": "binyu",
+            "url": null
+          },
+          "footer": {
+            "text": "Hacker News",
+            "iconUrl": "2026-12_media/hn-4C504.webp"
+          },
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "898676414688145449",
+          "name": "28add11",
+          "discriminator": "0000",
+          "nickname": "28+11",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/0d6c8c2a9d5f5aa93335b059f0bc57f8-B847B.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1579729794524782635",
+        "channelId": "1513432126190522469",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 1
+  "messageCount": 5
 }

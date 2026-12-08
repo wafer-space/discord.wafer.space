@@ -4,3 +4,17 @@ AuthorID,Author,Date,Content,Attachments,Reactions
 First, we're trying to use hyperram which needs 2.06 V/ns under a 15 pF load, is this doable on either of the cell libraries?
 
 Also, I presume it's a-ok to use the default pad ring (and therefore the packaging service) with either cell type?","",""
+"262706220073222144","namibj","2026-12-08T04:43:19.0220000+00:00","The packaging service doesn't care about the electrical situation you have connected to your `PAD` metal. Currently it might demand a similar ESD diode to GND (clamping negative voltages by a diode junction forward biased to GND/substrate ties) as the standard IO ring, but this is of very minor impact to the packaging process (kinda could block the bond tester from working so yield might be less as bond failures might not be caught until you receive the dies... But getting custom tester firmware/configuration running should be far less involved than custom setup for the wire bond machine.)","","👍 (1)"
+"262706220073222144","namibj","2026-12-08T04:45:17.5480000+00:00","I think TNT measured some GPIO outputs on gf180 from Run1 to be so fast they cause substantial ringing/signal integrity issues unless the PCB is decently fancy designed to cope (the mezzanine notably isn't good enough to make it nice, but it's still usable).","",""
+"898676414688145449","28add11","2026-12-08T05:22:12.9750000+00:00","Thanks! Good to know too. Just as a cursory estimate, would you say the PCB is good enough to cope w/ around 50 MHz for the hyperram signalling?","",""
+"262706220073222144","namibj","2026-12-08T09:43:04.2080000+00:00","Yeah, I'm assuming you're targeting Run4?
+If so, there's enough time for you to run some simulations, https://news.ycombinator.com/item?id=50698780 might help; the mezzanine connector's EM field behaviors/relevant-geometry would need to be modeled to get it covered by this tooling.
+
+IMO we should get something reasonable in the not too distant future, though, as far as ""reference model for SPICE simulations of the EM behavior of the mezzanine COB incl. wire bonds and mezzanine socket to the carrier PCB"" goes.
+
+I'm not worried about 50 MHz clock though, even if it's a DDR clock; worst case you might need to set up a mechanism for adjusting/tuning/compensating PVT-variability of clock-to-data edge delay (positive or negative shouldn't _really_ differ here, IMO, even if one of those could entail you to put adjustable delay buffers between the data input's pin/sense/comparator and the flip-flop/latch that lifts the asynchronous input into your comfy synchronous digital clock domain of the sea of standard cells).
+
+A mild DLL (delay locked loop) thankfully isn't _too_ involved, especially if targeting only one specific operating frequency and just wanting it to get a ""clock buffer"" with a few nanoseconds of ""negative propagation delay"".
+And that's if you'd even need to go as far; gf180mcuD should be fast enough to let you build an adjustable tap position CMOS digital delay line (adjustable delay buffer) from digital standard logic cell gates, especially if the signals in question are only 50 MHz/MBaud/ Mbit/s (even as DDR it's not bad, though that starts to get slightly less trivial to PnR nicely I think).
+
+TL;DR: I'm not worried about 50 MHz clock even if DDR for talking to some HyperRAM... especially if you use HyperRAM with `DCARS`...","2026-12_media/infineon-s27kl0641-s27ks0641-s70kl1281-s70-C289A.pdf",""
