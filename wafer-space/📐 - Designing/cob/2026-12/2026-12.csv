@@ -49,7 +49,7 @@ The caps listed come populated as does the mezzanine connector.
 For any of the specialized packaging I will defer to @stuart and outerfab to what you want to do there as it would be outside waferspace's standard offerings. 
 
 > Our analog supplies sit on asig_5p0 pads, with no guard ring or DNWELL. Is a shared substrate OK for that, and do we need a power-up order against the 3.3 V ring?
-I don't understand this question completely maybe some others can help more for that one.","",""
+I don't understand this question completely maybe some others can help more for that one.","","🫶 (1)"
 "596068704471482370","246tnt","2026-12-07T22:36:13.2070000+00:00","Anyone got FS01/FS02/FS03 chips yet ?","",""
 "756011607603019777","anfroholic","2026-12-08T03:28:17.5280000+00:00","@stuart or @geonzee would be the ones I would ask. I'm not sure who got shipped what, but am fairly confident (??almost everyone??) who should be getting something, it has shipped (or will be in the next few days. Afaiu many shipments have made it to the forwarders.","",""
 "756011607603019777","anfroholic","2026-12-08T03:32:23.1860000+00:00","Hmm... Now I'm even less sure. Sorry, can't help with this one","2026-12_media/image-25099.png",""
@@ -74,3 +74,6 @@ They're all listed there","",""
 "262706220073222144","namibj","2026-12-08T14:58:33.4290000+00:00","but probably less _severe_ in how hard it could be expected to literally do the near-instant metal trace overcurrent ""fusing""? Hmmm.....","",""
 "596068704471482370","246tnt","2026-12-08T15:14:45.7810000+00:00","It's shorting out an inverter to its output, it has very little current drive.","",""
 "262706220073222144","namibj","2026-12-08T16:00:02.0150000+00:00","nice","",""
+"728516105680846892","chips4makers","2026-12-09T09:00:41.0100000+00:00","Did some checking myself. The bug is still there in latest dev version of my generator. It only affects 128x8 for GF. It does not affect Sky130 or IHPSG13G2 128x8 blocks nor does it affect bigger blocks.
+This bug could get through because up to a month ago main development has been on IHP and also main verification has been happening there. I'm now in other project where I put plan to come to a public release of the generator on PyPI. Getting verification on Sky130 and GF180MCU on par with IHP is part of that plan.
+Work around is to fix a[5] to 1 and use the block as a 64x8 one with some static leakage power consumption. @tnt reported to me it does not seem to work for 5V though.","","👍 (1)"

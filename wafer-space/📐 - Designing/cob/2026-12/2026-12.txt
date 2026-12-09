@@ -128,6 +128,8 @@ chip-on-board-wire-bonded-pcbs/run-2/0p5x0p5-cob at main · wafer-s...
 Wire bonded chip on board PCB designs. Contribute to wafer-space/chip-on-board-wire-bonded-pcbs development by creating an account on GitHub.
 2026-12_media/chip-on-board-wire-bonded-pcbs-96BE3
 
+{Reactions}
+🫶
 
 [2026-12-07 10:36 p.m.] 246tnt
 Anyone got FS01/FS02/FS03 chips yet ?
@@ -234,6 +236,14 @@ It's shorting out an inverter to its output, it has very little current drive.
 nice
 
 
+[2026-12-09 9:00 a.m.] chips4makers
+Did some checking myself. The bug is still there in latest dev version of my generator. It only affects 128x8 for GF. It does not affect Sky130 or IHPSG13G2 128x8 blocks nor does it affect bigger blocks.
+This bug could get through because up to a month ago main development has been on IHP and also main verification has been happening there. I'm now in other project where I put plan to come to a public release of the generator on PyPI. Getting verification on Sky130 and GF180MCU on par with IHP is part of that plan.
+Work around is to fix a[5] to 1 and use the block as a 64x8 one with some static leakage power consumption. @tnt reported to me it does not seem to work for 5V though.
+
+{Reactions}
+👍
+
 ==============================================================
-Exported 32 message(s)
+Exported 33 message(s)
 ==============================================================

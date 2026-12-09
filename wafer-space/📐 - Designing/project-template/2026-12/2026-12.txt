@@ -55,6 +55,62 @@ Thanks! If you could file an issue in the repo, I'll fix it with the next update
 When is the last update before the Run 3 deadline expected? Want to prepare my GDS on top of that update
 
 
+[2026-12-09 7:37 a.m.] mole99
+That is difficult to say, if we notice an issue it will be fixed before then.
+However, if you are using LibreLane to implement your design, I don't expect any major changes from now on.
+
+I still have some DRC updates in the pipeline, which allow the use of the `fet_10v0_asym` device, but this is only relevant if you make an analog design with it.
+
+
+[2026-12-09 8:04 a.m.] 246tnt
+You also don't have to update ... if you get a GDS out of the current version you can keep it. Just need to run through the latest pre-checks but it's very likely it would clear, most DRC update recently have been fixing false positives rather than the other way around.
+
+{Reactions}
+👌 (2)
+
+[2026-12-09 9:06 a.m.] glaxus_
+@Leo Moser (mole99) @Tim Edwards mind taking a quick at these 2 PRs?
+
+https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0/pull/4
+https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu9t5v0/pull/6
+
+I run into antenna violations with the 3.3V SRAM occasionally, think this might help?
+
+
+[2026-12-09 9:09 a.m.] glaxus_
+Seems like `gf180mcu_xxx_io__in_c rst_n_pad is also missing it, did that affect you?
+
+
+[2026-12-09 1:02 p.m.] mole99
+Hi @glaxius, thanks for the PR. However, this would mean that for 3.3V-only designs more antenna diodes would be inserted than necessary. I'm wondering why you are not using the gf180mcu_as_sc_mcu7t3v3 standard cell library?
+
+As there does not seem to be enough information in the LEF for OpenROAD to fix the antenna violations in this case, I suggest manually inserting antenna diodes on the macro pins:
+
+```
+INSERT_ECO_DIODES:
+- target: i_chip_core.my_macro/my_pin
+...
+```
+
+
+[2026-12-09 1:04 p.m.] glaxus_
+I was under the impression gf180mcu_as_sc_mcu7t3v3 wasn’t as tested as the 5V foundry libraries. Ah that’s a good idea as well!
+
+
+[2026-12-09 1:05 p.m.] 246tnt
+Yeah changing the LEF for everyone is not a good idea 😅
+
+
+[2026-12-09 1:05 p.m.] mole99
+Well, that is indeed true :) But people are actually receiving their Run 2 silicon at this moment, so we should see in the following days if the SCL can be used safely and you can reevaluate.
+
+
+[2026-12-09 1:06 p.m.] glaxus_
+Yes indeed! My impression is both area and timing should be better with the 3.3V SCL so eager to use that if a few folks can vouch for it
+
+{Reactions}
+👍
+
 ==============================================================
-Exported 6 message(s)
+Exported 15 message(s)
 ==============================================================

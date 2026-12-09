@@ -28,3 +28,28 @@ Please let me know if there are any questions.","","waferspace (9),❤️ (3),�
 "323371864074485771","mole99","2026-12-08T16:44:04.4210000+00:00","Thanks! If you could file an issue in the repo, I'll fix it with the next update.","",""
 "1537695219812663387","baal86","2026-12-08T16:51:44.4170000+00:00","> Done!","",""
 "442884160105742336","glaxus_","2026-12-08T17:28:39.0440000+00:00","When is the last update before the Run 3 deadline expected? Want to prepare my GDS on top of that update","",""
+"323371864074485771","mole99","2026-12-09T07:37:55.4780000+00:00","That is difficult to say, if we notice an issue it will be fixed before then.
+However, if you are using LibreLane to implement your design, I don't expect any major changes from now on.
+
+I still have some DRC updates in the pipeline, which allow the use of the `fet_10v0_asym` device, but this is only relevant if you make an analog design with it.","",""
+"596068704471482370","246tnt","2026-12-09T08:04:29.7930000+00:00","You also don't have to update ... if you get a GDS out of the current version you can keep it. Just need to run through the latest pre-checks but it's very likely it would clear, most DRC update recently have been fixing false positives rather than the other way around.","","👌 (2)"
+"442884160105742336","glaxus_","2026-12-09T09:06:59.5440000+00:00","@Leo Moser (mole99) @Tim Edwards mind taking a quick at these 2 PRs?
+
+https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0/pull/4
+https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu9t5v0/pull/6
+
+I run into antenna violations with the 3.3V SRAM occasionally, think this might help?","",""
+"442884160105742336","glaxus_","2026-12-09T09:09:21.6790000+00:00","Seems like `gf180mcu_xxx_io__in_c rst_n_pad is also missing it, did that affect you?","",""
+"323371864074485771","mole99","2026-12-09T13:02:23.3260000+00:00","Hi @glaxius, thanks for the PR. However, this would mean that for 3.3V-only designs more antenna diodes would be inserted than necessary. I'm wondering why you are not using the gf180mcu_as_sc_mcu7t3v3 standard cell library?
+
+As there does not seem to be enough information in the LEF for OpenROAD to fix the antenna violations in this case, I suggest manually inserting antenna diodes on the macro pins:
+
+```
+INSERT_ECO_DIODES:
+- target: i_chip_core.my_macro/my_pin
+...
+```","",""
+"442884160105742336","glaxus_","2026-12-09T13:04:39.7270000+00:00","I was under the impression gf180mcu_as_sc_mcu7t3v3 wasn’t as tested as the 5V foundry libraries. Ah that’s a good idea as well!","",""
+"596068704471482370","246tnt","2026-12-09T13:05:47.9310000+00:00","Yeah changing the LEF for everyone is not a good idea 😅","",""
+"323371864074485771","mole99","2026-12-09T13:05:53.2600000+00:00","Well, that is indeed true :) But people are actually receiving their Run 2 silicon at this moment, so we should see in the following days if the SCL can be used safely and you can reevaluate.","",""
+"442884160105742336","glaxus_","2026-12-09T13:06:57.5940000+00:00","Yes indeed! My impression is both area and timing should be better with the 3.3V SCL so eager to use that if a few folks can vouch for it","","👍 (1)"
