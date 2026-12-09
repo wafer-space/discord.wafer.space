@@ -570,7 +570,7 @@ https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/c
 
 {Embed}
 https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/chip_top.png?ex=6b177a1e&is=6b16289e&hm=2b02f94a99fca7ab8d0656b563c4032ba2926d02d94f345a1377b3e7e88dcd28
-2026-12_media/chip_top-E5173.png
+2026-12_media/chip_top-42F81.png
 
 {Reactions}
 💜 (5) apartyblob
@@ -660,6 +660,91 @@ Shared wafer.space GF180MCU Run 3 die (full 1x1 slot): antifuse experiment, devi
 2026-12_media/gf180-ws-run3-60030
 
 
+[2026-12-08 7:45 p.m.] rjwalters
+## Pre-Tapeout Silicon Bugs Caught So Far
+
+**1. Slot B `yield_mismatch` 510/511 → 254/255 cal alias**
+- **Origin:** New GF180 Python macro generator (`(31>>2)&3 == 3`)
+- **Why LVS/DRC/cocotb missed it:** Same script emitted .gds + .spice; cocotb used `*_behav.v`
+- **Caught by:** Lean 4 + Z3 gate-to-spec equivalence *(already fixed in B.0)*
+
+**2. Slot A `cryo_char` sw_bank_26: 22 floating switch gates + 511 open star**
+- **Origin:** Stale pre-#380 top-level net table in gf180-cryo-char `build_v2.py` (not SKY130)
+- **Why LVS/DRC/cocotb missed it:** LVS reference .spice was extracted from .gds (`layout/netlist.py` tautology)
+- **Caught by:** Track 1 GDS-extracted SPICE vs. `bus-interface.json` *(fix routed, in final LVS)*
+
+**3. Slot A & B `rf_char` /2 divider D=Q (0 Hz) + SS DC bias starvation**
+- **Origin:** New GF180 Python RF cell generator (`build_div2_stage_cell`)
+- **Why LVS/DRC/cocotb missed it:** Same script emitted .gds + .spice; digital sim used `*_behav.v`
+- **Caught by:** Track 4 ngspice transient MOSFET loop sim *(fix in final LVS)*
+
+**4. Slot A & B VPROG: 259–275 Ω, 0.28 µm 1-via eFuse trace**
+- **Origin:** Top-level OpenROAD PnR defaulted hv_PAD to SIGNAL rule
+- **Why LVS/DRC/cocotb missed it:** Geometrically DRC-clean & logically connected; PSM checks VDD/VSS only
+- **Caught by:** Track 3 KLayout physical EM/resistance trace *(16-cut 21–23 Ω NDR verified)*
+
+
+[2026-12-08 7:46 p.m.] rjwalters
+what else do people do for tree-shaking?
+
+
+[2026-12-08 8:36 p.m.] tholin
+@Paul I have a DRC-clean GDS for the multi-project die. How do you wanna do this? Send you the GDSII or I create the project and you give me the crowd supply order number?
+
+
+[2026-12-08 8:43 p.m.] velvetundergroundandy
+oh you can submit it the crowd supply number is a pinned comment
+
+
+[2026-12-08 8:45 p.m.] tholin
+Okay
+
+
+[2026-12-08 9:04 p.m.] rjwalters
+I'm going to bug hunt for another day or two before submitting
+
+
+[2026-12-08 9:04 p.m.] rjwalters
+@Tholin if it is of interest I can point some bots at your design?
+
+
+[2026-12-08 9:04 p.m.] rjwalters
+if you want another set of eyes on it
+
+
+[2026-12-08 9:06 p.m.] tholin
+I’m good
+
+{Reactions}
+👍
+
+[2026-12-08 9:06 p.m.] rjwalters
+awesome 🙂
+
+
+[2026-12-08 9:06 p.m.] tholin
+Every macro is self-contained so if any one of them fails, it won’t affect the rest
+
+
+[2026-12-08 9:06 p.m.] rjwalters
+I also imagine it's nice to just be done at some point
+
+
+[2026-12-08 9:07 p.m.] rjwalters
+now we just have to wait 8 months!
+
+
+[2026-12-08 10:35 p.m.] tholin
+https://platform.wafer.space/projects/G803AS06/
+
+{Embed}
+https://platform.wafer.space/projects/G803AS06/
+…
+Platform for wafer.space low cost silicon manufacturing.
+
+{Reactions}
+autism
+
 ==============================================================
-Exported 121 message(s)
+Exported 135 message(s)
 ==============================================================

@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-08T18:58:31.1986893+00:00",
+  "exportedAt": "2026-12-09T04:58:13.582405+00:00",
   "messages": [
     {
       "id": "1577113757069348967",
@@ -3821,7 +3821,7 @@
           "timestamp": null,
           "description": "",
           "thumbnail": {
-            "url": "2026-12_media/chip_top-E5173.png",
+            "url": "2026-12_media/chip_top-42F81.png",
             "width": 8192,
             "height": 10671
           },
@@ -4515,7 +4515,441 @@
       "reactions": [],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1579947106985320591",
+      "type": "Default",
+      "timestamp": "2026-12-08T19:45:44.303+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## Pre-Tapeout Silicon Bugs Caught So Far\n\n**1. Slot B `yield_mismatch` 510/511 → 254/255 cal alias**\n- **Origin:** New GF180 Python macro generator (`(31>>2)&3 == 3`)\n- **Why LVS/DRC/cocotb missed it:** Same script emitted .gds + .spice; cocotb used `*_behav.v`\n- **Caught by:** Lean 4 + Z3 gate-to-spec equivalence *(already fixed in B.0)*\n\n**2. Slot A `cryo_char` sw_bank_26: 22 floating switch gates + 511 open star**\n- **Origin:** Stale pre-#380 top-level net table in gf180-cryo-char `build_v2.py` (not SKY130)\n- **Why LVS/DRC/cocotb missed it:** LVS reference .spice was extracted from .gds (`layout/netlist.py` tautology)\n- **Caught by:** Track 1 GDS-extracted SPICE vs. `bus-interface.json` *(fix routed, in final LVS)*\n\n**3. Slot A & B `rf_char` /2 divider D=Q (0 Hz) + SS DC bias starvation**\n- **Origin:** New GF180 Python RF cell generator (`build_div2_stage_cell`)\n- **Why LVS/DRC/cocotb missed it:** Same script emitted .gds + .spice; digital sim used `*_behav.v`\n- **Caught by:** Track 4 ngspice transient MOSFET loop sim *(fix in final LVS)*\n\n**4. Slot A & B VPROG: 259–275 Ω, 0.28 µm 1-via eFuse trace**\n- **Origin:** Top-level OpenROAD PnR defaulted hv_PAD to SIGNAL rule\n- **Why LVS/DRC/cocotb missed it:** Geometrically DRC-clean & logically connected; PSM checks VDD/VSS only\n- **Caught by:** Track 3 KLayout physical EM/resistance trace *(16-cut 21–23 Ω NDR verified)*",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579947377601683547",
+      "type": "Default",
+      "timestamp": "2026-12-08T19:46:48.823+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "what else do people do for tree-shaking?",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579959955472126003",
+      "type": "Default",
+      "timestamp": "2026-12-08T20:36:47.621+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Paul I have a DRC-clean GDS for the multi-project die. How do you wanna do this? Send you the GDSII or I create the project and you give me the crowd supply order number?",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1232935707782152264",
+          "name": "velvetundergroundandy",
+          "discriminator": "0000",
+          "nickname": "Paul",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/af7941bca04910bc145e64e81bef0c16-B19E1.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579961535890194504",
+      "type": "Default",
+      "timestamp": "2026-12-08T20:43:04.422+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "oh you can submit it the crowd supply number is a pinned comment",
+      "author": {
+        "id": "1232935707782152264",
+        "name": "velvetundergroundandy",
+        "discriminator": "0000",
+        "nickname": "Paul",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/af7941bca04910bc145e64e81bef0c16-B19E1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579962271570858105",
+      "type": "Default",
+      "timestamp": "2026-12-08T20:45:59.822+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Okay",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579966896273494027",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:04:22.437+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I'm going to bug hunt for another day or two before submitting",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579966981921312909",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:04:42.857+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Tholin if it is of interest I can point some bots at your design?",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "220639106915368960",
+          "name": "tholin",
+          "discriminator": "0000",
+          "nickname": "Tholin",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579967037248110644",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:04:56.048+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "if you want another set of eyes on it",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579967382888390717",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:06:18.455+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I’m good",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "928368481601208320",
+              "name": "rjwalters",
+              "discriminator": "0000",
+              "nickname": "Robb",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/2-ADBB4.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579967419836010709",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:06:27.264+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "awesome \uD83D\uDE42",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE42",
+          "code": "slight_smile",
+          "isAnimated": false,
+          "imageUrl": "2026-12_media/1f642-83E8A.svg"
+        }
+      ]
+    },
+    {
+      "id": "1579967438592811191",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:06:31.736+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Every macro is self-contained so if any one of them fails, it won’t affect the rest",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579967495475961929",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:06:45.298+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I also imagine it's nice to just be done at some point",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579967568276496585",
+      "type": "Default",
+      "timestamp": "2026-12-08T21:07:02.655+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "now we just have to wait 8 months!",
+      "author": {
+        "id": "928368481601208320",
+        "name": "rjwalters",
+        "discriminator": "0000",
+        "nickname": "Robb",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/2-ADBB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1579989798502797365",
+      "type": "Default",
+      "timestamp": "2026-12-08T22:35:22.754+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "https://platform.wafer.space/projects/G803AS06/",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "…",
+          "url": "https://platform.wafer.space/projects/G803AS06/",
+          "timestamp": null,
+          "description": "Platform for wafer.space low cost silicon manufacturing.",
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "1157968206556823562",
+            "name": "autism",
+            "code": "autism",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1157968206556823562-3E2A3.png"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "928368481601208320",
+              "name": "rjwalters",
+              "discriminator": "0000",
+              "nickname": "Robb",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/2-ADBB4.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 121
+  "messageCount": 135
 }
