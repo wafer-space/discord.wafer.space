@@ -1,0 +1,78 @@
+==============================================================
+Guild: wafer.space Community
+Channel: ℹ️ - Information / ⁉️-questions / gf180mcu_as_sc_mcu7t3v3 excluded cells for synthesis but not for PnR
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
+==============================================================
+
+[2026-12-09 8:37 p.m.] martiii11
+Hi, I was working on my design and realized there were some `dyn_dfxtp_2` cells in the final netlist. I was under the impression that those were excluded by default, and sure enough they are listed in `synth_exclude.cells`, but not in `pnr_exclude.cells`. 
+I'm guessing OpenROAD is replacing some of the regular FFs for those dynamic FFs during place and route (most likely during the resizer step), since they are not excluded for those steps.
+I have a clock gate in my design so I'll have to add this cell to the `EXTRA_EXCLUDED_CELLS`, just wanted to make sure if we are aware of this or if it's not intended. CC: @Tholin
+
+{Reactions}
+👀
+
+[2026-12-09 8:44 p.m.] rebelmike
+Yes I see I have some of these in my netlists, I hadn't spotted that.  It sounds like the intention was not to allow them
+
+
+[2026-12-09 9:11 p.m.] rebelmike
+Looking at the final netlists for my run 2 designs, they do not have any, so it may be a recent librelane change that started to swap regular flops to them for some reason?
+
+
+[2026-12-09 9:17 p.m.] tholin
+It started happening to me too just now
+
+
+[2026-12-09 9:17 p.m.] tholin
+Good catch
+
+
+[2026-12-09 9:22 p.m.] rebelmike
+What's the minimum clock speed for the dynamic flops?
+
+
+[2026-12-09 9:25 p.m.] rebelmike
+And is it the case that providing you're planning to clock the affected flops sufficiently fast then using them is fine, or would you consider them experimental?
+
+
+[2026-12-09 9:30 p.m.] tholin
+VERY experimental
+
+{Reactions}
+💀
+
+[2026-12-09 9:30 p.m.] tholin
+SPICE sim does not model them properly
+
+
+[2026-12-09 9:30 p.m.] tholin
+I have no idea what the minimum clock speed is
+
+
+[2026-12-09 9:39 p.m.] rebelmike
+OK, I'll exclude them for my design!
+
+
+[2026-12-09 9:43 p.m.] tholin
+I actually checked my run 2 submission layout in a panic, but its fine. No unwanted dyn_dfxtp_2.
+
+
+[2026-12-09 9:44 p.m.] tholin
+Testing a fix rn
+
+{Reactions}
+👍
+
+[2026-12-09 10:14 p.m.] tholin
+Committed the fix to the SCL repo
+
+
+[2026-12-09 10:14 p.m.] tholin
+So there will probably be a project template update
+
+
+==============================================================
+Exported 15 message(s)
+==============================================================
