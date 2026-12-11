@@ -1,14 +1,14 @@
 AuthorID,Author,Date,Content,Attachments,Reactions
 "255366822226821122","martiii11","2026-12-09T20:37:35.3840000+00:00","Hi, I was working on my design and realized there were some `dyn_dfxtp_2` cells in the final netlist. I was under the impression that those were excluded by default, and sure enough they are listed in `synth_exclude.cells`, but not in `pnr_exclude.cells`. 
 I'm guessing OpenROAD is replacing some of the regular FFs for those dynamic FFs during place and route (most likely during the resizer step), since they are not excluded for those steps.
-I have a clock gate in my design so I'll have to add this cell to the `EXTRA_EXCLUDED_CELLS`, just wanted to make sure if we are aware of this or if it's not intended. CC: @Tholin","","👀 (1)"
+I have a clock gate in my design so I'll have to add this cell to the `EXTRA_EXCLUDED_CELLS`, just wanted to make sure if we are aware of this or if it's not intended. CC: @Tholin","","👀 (2)"
 "691780627338625077","rebelmike","2026-12-09T20:44:13.3230000+00:00","Yes I see I have some of these in my netlists, I hadn't spotted that.  It sounds like the intention was not to allow them","",""
 "691780627338625077","rebelmike","2026-12-09T21:11:02.0910000+00:00","Looking at the final netlists for my run 2 designs, they do not have any, so it may be a recent librelane change that started to swap regular flops to them for some reason?","",""
 "220639106915368960","tholin","2026-12-09T21:17:52.8220000+00:00","It started happening to me too just now","",""
 "220639106915368960","tholin","2026-12-09T21:17:54.5780000+00:00","Good catch","",""
 "691780627338625077","rebelmike","2026-12-09T21:22:09.9820000+00:00","What's the minimum clock speed for the dynamic flops?","",""
 "691780627338625077","rebelmike","2026-12-09T21:25:28.8050000+00:00","And is it the case that providing you're planning to clock the affected flops sufficiently fast then using them is fine, or would you consider them experimental?","",""
-"220639106915368960","tholin","2026-12-09T21:30:13.7580000+00:00","VERY experimental","","💀 (1)"
+"220639106915368960","tholin","2026-12-09T21:30:13.7580000+00:00","VERY experimental","","💀 (2)"
 "220639106915368960","tholin","2026-12-09T21:30:21.4130000+00:00","SPICE sim does not model them properly","",""
 "220639106915368960","tholin","2026-12-09T21:30:27.8330000+00:00","I have no idea what the minimum clock speed is","",""
 "691780627338625077","rebelmike","2026-12-09T21:39:07.9560000+00:00","OK, I'll exclude them for my design!","",""
@@ -16,3 +16,4 @@ I have a clock gate in my design so I'll have to add this cell to the `EXTRA_EXC
 "220639106915368960","tholin","2026-12-09T21:44:00.6660000+00:00","Testing a fix rn","","👍 (1)"
 "220639106915368960","tholin","2026-12-09T22:14:11.2480000+00:00","Committed the fix to the SCL repo","",""
 "220639106915368960","tholin","2026-12-09T22:14:51.1780000+00:00","So there will probably be a project template update","",""
+"323371864074485771","mole99","2026-12-10T07:53:16.5710000+00:00","I will push the update soon. Thanks for finding the issue!","","👍🏼 (2)"

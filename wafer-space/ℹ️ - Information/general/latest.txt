@@ -300,7 +300,7 @@ Shared wafer.space GF180MCU Run 3 die (full 1x1 slot): antifuse experiment, devi
 2026-12_media/gf180-ws-run3-60030
 
 {Reactions}
-😂
+😂 🦾
 
 [2026-12-10 6:23 a.m.] mithro_
 https://www.righto.com/2017/08/inside-fake-ram-chip-i-found-something.html
@@ -322,6 +322,426 @@ A die photo of a vintage 64-bit TTL RAM chip came up on Twitter recently, but th
 I've received a notification from UPS about a shipment that might be our run 2 boards supposedly from "OVELAPS PACIFIC LIMITED * SALES" in Hong Kong which I wasn't expecting. I have to pay c. £200 import duty. @bunnie ie had a similar experience but they were labelled from "UCHOICE ENERGY CO. LIMITED". @geonzee explained about the logistic partner- so perhaps that's still the same?
 
 
+[2026-12-10 7:43 a.m.] anfroholic
+Mine just says "PARCEL FROM HK " as the shipper. 
+I feel these obscurities will be common this round.
+
+
+[2026-12-10 7:49 a.m.] bunnievorpal
+Fascinating they are rotating UPS accounts. Sounds like someone is bidding for excess capacity on fix-capacity accounts - i.e. a customer is buying a full ULD pod and they aren't filling it and so they are reselling the capacity on the spot market to recover cost.
+
+{Reactions}
+👍
+
+[2026-12-10 7:50 a.m.] bunnievorpal
+There are brokers that specialize in selling the excess capacity, the trade-off is your stuff waits at the airport until an empty ULD pod comes up, and so you don't know when it gets there.
+
+
+[2026-12-10 7:55 a.m.] bunnievorpal
+These packages are tiny and very light but high value so actually they're pretty ideal for all kinds of load-balancing scenarios, wouldn't be surprised if they are popping these into some containers to allow for under-declaration of other goods so that the "net value" of the container "looks right" and escapes a customs inspection. The world of logistics today is crazy.
+
+
+[2026-12-10 12:55 p.m.] tholin
+This is just to satisfy my personal curiosity, but do we know what the metal layers on gf180mcu are made out of?
+
+
+[2026-12-10 1:11 p.m.] mole99
+They are made of alumin(i)um. For example, it's noted here: https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_17.html
+
+
+[2026-12-10 1:11 p.m.] tholin
+Oh
+
+
+[2026-12-10 1:13 p.m.] tholin
+I would not have expected it to be plain Aluminum. Isn’t the impedance of that not the best?
+
+
+[2026-12-10 1:18 p.m.] mole99
+Copper is better, but harder to work with. IHP's SG13G2/CMOS5L also use aluminum, but they have a different (proprietary) process with copper.
+
+
+[2026-12-10 1:20 p.m.] tholin
+I also find it funny how my die has accolades associated with it like "Only design on the run to use Salicided poly resistors / diffusion resistors" when I’m not actually *using* them. They’re just present as little, disconnected squares in the block of test patterns.
+
+{Reactions}
+😄
+
+[2026-12-10 1:20 p.m.] tholin
+Oh, right, I have my chips
+
+
+[2026-12-10 1:21 p.m.] tholin
+Idek how. The tracking link didn’t become active until yesterday and suddenly they show up at my door bright and early.
+
+{Reactions}
+👏 (2) 🙌
+
+[2026-12-10 1:21 p.m.] tholin
+UPS has invented teleportation technology
+
+
+[2026-12-10 1:21 p.m.] mole99
+Time for bringup? :)
+
+{Reactions}
+💪
+
+[2026-12-10 1:22 p.m.] tholin
+Minor criticism: I had to pay the import duties at delivery, which wasn’t just awkward and cumbersome, but also means the package couldn’t have been left with a neighbor. 30 minutes later, and I would’ve been at my dayjob for the day and missed it.
+
+
+[2026-12-10 1:23 p.m.] tholin
+I’m still at work now
+
+
+[2026-12-10 6:50 p.m.] tholin
+Home. About to find out if my chips work at all
+
+
+[2026-12-10 6:56 p.m.] tholin
+They do
+
+{Reactions}
+🎉 (2)
+
+[2026-12-10 6:58 p.m.] mole99
+That was quick 😄
+
+
+[2026-12-10 6:58 p.m.] tholin
+Get to listen to the single-voice chopped to hell christmas music again! Just like last bring-up!
+
+{Attachments}
+2026-12_media/20261210_195736-2C6D2.jpg
+
+{Reactions}
+💯
+
+[2026-12-10 6:58 p.m.] tholin
+Except this time its appropriate for the season
+
+
+[2026-12-10 6:59 p.m.] tholin
+And the chip only consumes 0.064A statically
+
+
+[2026-12-10 6:59 p.m.] tholin
+Not great, not terrible
+
+
+[2026-12-10 6:59 p.m.] tholin
+Its because of a lil RTL mistake that made it so that one of the DACs is idling low, not high, when unused
+
+
+[2026-12-10 7:00 p.m.] tholin
+Which is its most power-hungry state
+
+
+[2026-12-10 7:00 p.m.] rebelmike
+Hmm, does an email with tracking and ability to pay customs come through eventually? I suspect delivery to my office will be rejected if there’s a charge I haven’t paid…
+
+
+[2026-12-10 7:02 p.m.] tholin
+I got no e-mails and had to pay the customs charge at my front door
+
+
+[2026-12-10 7:04 p.m.] rebelmike
+Hopefully they’ll get in touch at some point then 🤞
+
+
+[2026-12-10 7:14 p.m.] tholin
+Quick NOP-tester shows the 6502 is working
+
+{Attachments}
+2026-12_media/20261210_201350-2B4FD.jpg
+
+
+[2026-12-10 7:22 p.m.] tholin
+NOP-Tester for a 32-bit CPU implemented using my dynamic DFFs and... it works?
+
+{Attachments}
+2026-12_media/20261210_202215-BDBEA.jpg
+
+{Reactions}
+👏 (2)
+
+[2026-12-10 7:25 p.m.] tholin
+Now we play the game of how low will it go
+
+
+[2026-12-10 7:26 p.m.] tholin
+I just disabled the clock. Normally that means the up-count on the address outputs would just freeze, but in this case, the LEDs flickered out almost instantly.
+
+
+[2026-12-10 7:26 p.m.] tholin
+It struggled to decide what to display for a moment, then everything went to zero
+
+
+[2026-12-10 7:26 p.m.] tholin
+Yeah, that’s dynamic DFF behavior
+
+
+[2026-12-10 7:26 p.m.] tholin
+Okay, time to find an actual frequency
+
+
+[2026-12-10 7:27 p.m.] tholin
+Its at most 40KHz
+
+
+[2026-12-10 7:28 p.m.] tholin
+It dies faster if the clock stops at the high level. It actually completely broke the poor thing until I reset it.
+
+
+[2026-12-10 7:33 p.m.] tholin
+100Hz seems stable
+
+{Reactions}
+🎉
+
+[2026-12-10 7:34 p.m.] tholin
+30Hz and I think it started skipping numbers
+
+
+[2026-12-10 7:35 p.m.] tholin
+Actually quite respectable
+
+
+[2026-12-10 7:36 p.m.] tholin
+The advantage of these dynamic DFFs is that they’re both smaller and have a shorter propagation delay, so shorted setup and hold timings.
+
+
+[2026-12-10 7:36 p.m.] tholin
+Just better in every way, except actually holding data for long.
+
+
+[2026-12-10 7:38 p.m.] tholin
+Now comes the moment of ultimate truth
+
+
+[2026-12-10 7:38 p.m.] tholin
+The FeatherLane layouts
+
+
+[2026-12-10 8:01 p.m.] tholin
+Y e s
+
+
+[2026-12-10 8:01 p.m.] tholin
+They work
+
+
+[2026-12-10 8:05 p.m.] tholin
+They’re a bit moody and like to not come out of reset correctly half the time, but once they do, they’re good
+
+{Reactions}
+🔥
+
+[2026-12-10 8:39 p.m.] tholin
+Sorry, I mean, it worked once and I’ve been unable to replicate it since
+
+
+[2026-12-10 9:22 p.m.] tholin
+This is not good because it worked in SPICE sim
+
+
+[2026-12-10 9:22 p.m.] tholin
+So something is weird and I don’t have a lot of time to figure out what
+
+
+[2026-12-10 9:24 p.m.] 246tnt
+What are you testing ATM ?
+
+
+[2026-12-10 9:28 p.m.] tholin
+The FeatherLane generated macros
+
+
+[2026-12-10 9:34 p.m.] tholin
+Its behaving as if the highlighted expression is never being executed
+
+{Attachments}
+2026-12_media/image-28B1C.png
+
+
+[2026-12-10 9:34 p.m.] tholin
+I can actually observe from the output pins that all the conditions leading to it are true
+
+
+[2026-12-10 9:35 p.m.] tholin
+So either the latches aren’t latching, or there is a logic error. But gate-level simulation and the SPICE sim should rule out the latter.
+
+
+[2026-12-10 9:41 p.m.] tholin
+I think I got it?
+
+
+[2026-12-10 9:42 p.m.] tholin
+Okay, so, this is using static latches
+
+
+[2026-12-10 9:42 p.m.] tholin
+They should not be dynamic or anything
+
+
+[2026-12-10 9:42 p.m.] tholin
+But it seems to not get stuck if the clock starts immediately on power-up instead of holding it low for a second
+
+
+[2026-12-10 9:43 p.m.] tholin
+I’m using a microcontroller’s GPIO pins to generate the two-phase clock and it had a Delay_Ms(1000); at the beginning
+
+
+[2026-12-10 9:43 p.m.] tholin
+Removing that fixed it
+
+
+[2026-12-10 9:46 p.m.] tholin
+No, its still unstable
+
+
+[2026-12-10 9:46 p.m.] tholin
+Its specifically that last_hi_addr register that is having difficulties
+
+
+[2026-12-10 9:49 p.m.] 246tnt
+Skew in your 2 phase clock and it's no longer 2 phase every where ?
+
+
+[2026-12-10 9:49 p.m.] tholin
+I’m operating the clock in the single-digit Hz range while testing
+
+
+[2026-12-10 9:50 p.m.] tholin
+I doubt the ns of skew matter
+
+
+[2026-12-10 9:50 p.m.] 246tnt
+The frequency doesn't but it's mostly the gap between the two phases that matter. They should never both be `1` at the same time.
+
+
+[2026-12-10 9:50 p.m.] tholin
+The gap is also 250ms
+
+
+[2026-12-10 9:51 p.m.] 246tnt
+ok, nm then.
+
+
+[2026-12-10 10:02 p.m.] tholin
+Considering the fact that this circuit is behaving unpredictably, its probably a layout issue with my flipflop
+
+
+[2026-12-10 10:19 p.m.] tholin
+Quick Q: how easy would it be for me to run LVS on my FeatherLane outputs? I have a GL netlist in Verilog from FeatherLane and can extract a SPICE netlist from the layout using magic.
+
+
+[2026-12-10 10:39 p.m.] 246tnt
+Should be fairly easy.
+```tcl
+set layout [readnet spice extracted.lvs.spice]
+set schem  [readnet verilog netlist_gl.v]
+readnet spice $::env(PDK_ROOT)/$::env(PDK)/libs.ref/gf180mcu_fd_sc_mcu9t5v0/spice/gf180mcu_fd_sc_mcu9t5v0.spice $schem
+lvs "$layout top_mod_name" "$schem top_mod_name" $::env(PDK_ROOT)/$::env(PDK)/libs.tech/netgen/$::env(PDK)_setup.tcl lvs.report -blackbox
+```
+
+
+[2026-12-10 10:40 p.m.] 246tnt
+Obviously above I'm reading the reference spice for the foundry 9T, you need to replace that by whatever cell library you're using.
+
+
+[2026-12-10 10:44 p.m.] tholin
+Wait, how do I actually run this in the nix shell?
+
+
+[2026-12-10 10:44 p.m.] tholin
+This is TCL code, right?
+
+
+[2026-12-10 10:48 p.m.] 246tnt
+This is a `netgen` script
+
+
+[2026-12-10 10:48 p.m.] tholin
+I see
+
+
+[2026-12-10 10:48 p.m.] tholin
+I honestly did not expect the answer to this to be "its easy", I am not used to that
+
+
+[2026-12-10 10:49 p.m.] tholin
+I expected it to be "you’ll have to re-factor your GL verilog into another format for LVS to accept it" or something like that
+
+
+[2026-12-10 10:49 p.m.] 246tnt
+`netgen -batch source lvs.tcl`
+
+
+[2026-12-10 11:13 p.m.] tholin
+Its not parsing my GL netlist correctly. Is it like cocotb where it requires wires to be defined before they are used?
+
+
+[2026-12-10 11:32 p.m.] tholin
+Oh no
+
+{Attachments}
+2026-12_media/image-DD6F8.png
+
+
+[2026-12-10 11:48 p.m.] tholin
+Wha- it just ENDS?
+
+{Attachments}
+2026-12_media/image-4EC68.png
+
+
+[2026-12-10 11:48 p.m.] tholin
+FeatherLane wHAT are you doing?
+
+
+[2026-12-10 11:49 p.m.] tholin
+Its drunk, I think
+
+
+[2026-12-11 12:00 a.m.] rebelmike
+So in summary, dynamic flops do work, and I guess the rest of that design used your library, so presumably at least most of the other cells in the 3v3 standard cell library do work?
+But Featherlane has some issue
+
+
+[2026-12-11 12:02 a.m.] tholin
+I’m currently in Season 2 of screaming incoherently at FeatherLane’s shenanigans
+
+{Reactions}
+🫂
+
+[2026-12-11 12:11 a.m.] tholin
+I will debug this tomorrow
+
+
+[2026-12-11 12:11 a.m.] tholin
+I’ll just keep bringing up for now
+
+
+[2026-12-11 12:14 a.m.] tholin
+Long list of stuff
+
+{Attachments}
+2026-12_media/image-3ACBB.png
+
+
+[2026-12-11 12:14 a.m.] tholin
+Hmmmm....
+
+{Attachments}
+2026-12_media/image-E841B.png
+
+
+[2026-12-11 12:30 a.m.] kronojulius
+this server is an esoteric group of like the nichest skill the whole EE domain ❔
+
+
 ==============================================================
-Exported 52 message(s)
+Exported 144 message(s)
 ==============================================================

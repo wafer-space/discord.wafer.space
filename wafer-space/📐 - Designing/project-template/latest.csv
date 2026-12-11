@@ -54,3 +54,32 @@ INSERT_ECO_DIODES:
 "323371864074485771","mole99","2026-12-09T13:05:53.2600000+00:00","Well, that is indeed true :) But people are actually receiving their Run 2 silicon at this moment, so we should see in the following days if the SCL can be used safely and you can reevaluate.","",""
 "442884160105742336","glaxus_","2026-12-09T13:06:57.5940000+00:00","Yes indeed! My impression is both area and timing should be better with the 3.3V SCL so eager to use that if a few folks can vouch for it","","👍 (1)"
 "691780627338625077","rebelmike","2026-12-09T21:40:55.0810000+00:00","If you're using the 3v3 cells then you should add `gf180mcu_as_sc_mcu7t3v3__dyn_dfxtp_2` to `EXTRA_EXCLUDED_CELLS` in your config.yaml.  Thanks go to @Martiii11 for spotting this - see https://discord.com/channels/1361349522684510449/1580322543670136832","",""
+"323371864074485771","mole99","2026-12-10T13:24:04.6620000+00:00","@everyone 📢 Standard cell library update!
+
+There is one more important update for this tapeout: The `gf180mcu_as_sc_mcu7t3v3` SCL has been updated to properly exclude certain cells that shouldn't be used, notably `dyn_dfxtp_2`. In addition, the `n/pfet_10v0_asym` devices now pass the precheck.
+As always, below is a list of the most noteworthy changes.
+
+- PDK [18519922](https://github.com/fossi-foundation/open-pdks/commit/18519922fbe66f4bb44388c662ab9bb1daa19f53)
+  - Update `gf180mcu_as_sc_mcu7t3v3` to latest
+    - Exclude certain cells that shouldn't be used by default. Thanks @Martiii11!
+  - Update KLayout Python PCells
+    - Fix CO.4 violations in `n/pfet_10v0_asym`. Thanks @Robb!
+  - Update KLayout DRC
+    - Fix remaining false-positives for `n/pfet_10v0_asym`
+  - Update Magic DRC. Thanks @Tim Edwards!
+    - Add DF.18, DF.19, MSLOT
+    - Correct MIMTM.1
+    - Prevent SB.2 violations
+
+Project Template [1.6.3](https://github.com/wafer-space/gf180mcu-project-template/releases/tag/1.6.3)
+  - Update PDK to `18519922`
+  - Update LibreLane to `3.1.0rc1`
+
+Precheck [1.8.3](https://github.com/wafer-space/gf180mcu-precheck/releases/tag/1.8.3)
+  - Update PDK to `18519922`
+  - Update LibreLane to `3.1.0rc1`
+
+If you are using the `gf180mcu_as_sc_mcu7t3v3` SCL in your project, it is advised to update according to the project template.
+
+Please let me know if there are any questions.","","👍 (3),waferspace (4)"
+"323371864074485771","mole99","2026-12-10T13:24:16.1430000+00:00","Pinned a message.","",""

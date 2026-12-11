@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-10T09:04:51.0063961+00:00",
+  "exportedAt": "2026-12-11T02:19:06.3337478+00:00",
   "messages": [
     {
       "id": "1577619272778391642",
@@ -111,7 +111,553 @@
       ],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1580607609734438955",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:30:20.43+00:00",
+      "timestampEdited": "2026-12-10T15:34:41.837+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I reported issues with the autorouter refusing to route analog nets from my hard macro to analog pad cells on the pad frame before. The signal type was fixed in a recent version of the PDK/tooling.  This is now working. type==SIGNAL not ANALOG. Still something is setting the net as special which in my understanding prevents autorouter access as well:\n`net: analog_PAD[0]\n  BTerm analog_PAD[0]\n  ITerm i_chip_core.u_pixel_array / sf_out[0]\n  ITerm analog\\[0\\].pad / ASIG5V\nwire: 0  swires: 0\nsigtype=SIGNAL special=1 donttouch=0 ndr=none\ni_chip_core.u_pixel_array/sf_out[0]  status=FIRM  orient=R0\n   Metal2  0 1000 4000 3000\nanalog\\[0\\].pad/ASIG5V  status=FIRM  orient=R0\n   Metal5  15000 4000 135000 124000\n   Metal2  30680 268740 35760 700000\n   Metal2  42040 268740 47120 700000\n   Metal2  53400 268740 58480 700000\n   Metal2  64760 268740 69840 700000\n   Metal2  80160 268740 85240 700000\n   Metal2  91520 268740 96600 700000\n   Metal2  102880 268740 107960 700000\n   Metal2  114240 268740 119320 700000\ndie: 0 0 7864000 10244000`",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580609214974402621",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:36:43.149+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is my assumption even valid? Can librelane route special nets? What ca set the special property?",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580609973082136762",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:39:43.896+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "OpenROAD's detailed router won't route special nets. I assume the `SPECIAL` attribute on the `ASIG5V` pin is the issue. I think people have mentioned before, that you can either edit the LEF and remove that attribute, or you can place a macro inbetween which has the same pin on both sides, effectively removing the the `SPECIAL` attribute.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610117219389563",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:40:18.261+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "By the way, if you route analog nets, you can use NDR (non-default rules) to make the width/spacing larger.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610265928572973",
+      "type": "Reply",
+      "timestamp": "2026-12-10T15:40:53.716+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "That's the plan! I have a nice wide strip for routing available and have pre-sorted my pads so no crossings.",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "323371864074485771",
+              "name": "mole99",
+              "discriminator": "0000",
+              "nickname": "Leo Moser (mole99)",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "323371864074485771",
+          "name": "mole99",
+          "discriminator": "0000",
+          "nickname": "Leo Moser (mole99)",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1423020172595298314",
+              "name": "Mod",
+              "color": null,
+              "position": 4
+            }
+          ],
+          "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1580610117219389563",
+        "channelId": "1408135265427394661",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610380676206604",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:41:21.074+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "See [here](https://github.com/HeiChips/heichips26-tapeout/blob/c85dde8fe1334fc87caf4a62cd4b26c2e6be630b/librelane/config.yaml#L264). You want to use `NON_DEFAULT_RULES`, `DRT_ASSIGN_NDR` and `DRT_DISABLE_AUTO_TAPER`.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610476633497655",
+      "type": "Reply",
+      "timestamp": "2026-12-10T15:41:43.952+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "OK. confirmed that SPECIAL seems to be the issue so despite the type being SIGNAL now it won't route. So effectively I am at the same spot where I was before the update but I can solve it then",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "323371864074485771",
+          "name": "mole99",
+          "discriminator": "0000",
+          "nickname": "Leo Moser (mole99)",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1423020172595298314",
+              "name": "Mod",
+              "color": null,
+              "position": 4
+            }
+          ],
+          "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1580609973082136762",
+        "channelId": "1408135265427394661",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610847217025090",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:43:12.306+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Aha, here's the comment I was looking for: https://discord.com/channels/1361349522684510449/1408135265427394661/1575899576315944982",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580610919031902412",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:43:29.428+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "This is the best way imo, since you don't have to edit any PDK files.",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580611160145924199",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:44:26.914+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "yep. That was the original discussion.. I had hoped that the recent update of the PDK (type ANALOG -> SIGNAL) would fix it but it doesn't. So I'll just do what was planned from the start and use little shim blocks",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580611327372558339",
+      "type": "Reply",
+      "timestamp": "2026-12-10T15:45:06.784+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I'm not sure what update you are referring to, but yes, it's still required :)",
+      "author": {
+        "id": "323371864074485771",
+        "name": "mole99",
+        "discriminator": "0000",
+        "nickname": "Leo Moser (mole99)",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1423020172595298314",
+            "name": "Mod",
+            "color": null,
+            "position": 4
+          }
+        ],
+        "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1537695219812663387",
+          "name": "baal86",
+          "discriminator": "0000",
+          "nickname": "Mathias",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1580611160145924199",
+        "channelId": "1408135265427394661",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580612337575141377",
+      "type": "Reply",
+      "timestamp": "2026-12-10T15:49:07.635+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "PDK 90e033ba updated the analog io cells. I had read it as setting the signal type to SIGNAL",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "323371864074485771",
+          "name": "mole99",
+          "discriminator": "0000",
+          "nickname": "Leo Moser (mole99)",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1423020172595298314",
+              "name": "Mod",
+              "color": null,
+              "position": 4
+            }
+          ],
+          "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1580611327372558339",
+        "channelId": "1408135265427394661",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580612412980076576",
+      "type": "Default",
+      "timestamp": "2026-12-10T15:49:25.613+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "But doesn't matter! I'll make a shim macro",
+      "author": {
+        "id": "1537695219812663387",
+        "name": "baal86",
+        "discriminator": "0000",
+        "nickname": "Mathias",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/1768f8b3ac9e7594c2df40874c96b6ef-4FF76.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "323371864074485771",
+              "name": "mole99",
+              "discriminator": "0000",
+              "nickname": "Leo Moser (mole99)",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3c7c17f3225f6e56f4dccd83f14383f2-73F83.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580675300797317241",
+      "type": "Default",
+      "timestamp": "2026-12-10T19:59:19.237+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "As long as the signal in the pad is the same for the \"inside\" (ITerm) connection and the actual pad ( BTerm ), then it will be `SPECIAL`.  The only option is to break it up into two signals, but AFAIR that might have other consequences . IIRC for bringing a power rail through it you want it to be `SPECIAL` so just changing the existing pad might break other use-cases.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1580753874489315409",
+      "type": "Default",
+      "timestamp": "2026-12-11T01:11:32.665+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "What is a `SPECIAL` pin?",
+      "author": {
+        "id": "211112896833257472",
+        "name": "archit3ch",
+        "discriminator": "0000",
+        "nickname": "Archit3ch (George)",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 1
+  "messageCount": 16
 }
