@@ -38,3 +38,31 @@ die: 0 0 7864000 10244000`","",""
 "1537695219812663387","baal86","2026-12-10T15:49:25.6130000+00:00","But doesn't matter! I'll make a shim macro","","👍 (1)"
 "596068704471482370","246tnt","2026-12-10T19:59:19.2370000+00:00","As long as the signal in the pad is the same for the ""inside"" (ITerm) connection and the actual pad ( BTerm ), then it will be `SPECIAL`.  The only option is to break it up into two signals, but AFAIR that might have other consequences . IIRC for bringing a power rail through it you want it to be `SPECIAL` so just changing the existing pad might break other use-cases.","",""
 "211112896833257472","archit3ch","2026-12-11T01:11:32.6650000+00:00","What is a `SPECIAL` pin?","",""
+"1537695219812663387","baal86","2026-12-11T05:32:40.7440000+00:00","Thanks for the explanation! That’s quite insightful actually. Tried the butted shim block and it works well so I’ll just do that! Didn’t get to LVS yet but I guess that’s straightforward","",""
+"1537695219812663387","baal86","2026-12-11T13:15:52.7690000+00:00","How do you make it pass LVS? 
+
+```Net: analog_PAD[7]                         |Net: analog_PAD[7]
+  gf180mcu_fd_io__asig_5p0/ASIG5V = 1      |  gf180mcu_fd_io__asig_5p0/ASIG5V = 1
+  ip_pixel_array/sf_out[7] = 1             |  analog_shim/pad = 1
+
+(no matching net)                          |Net: \i_chip_core.analog_shim[7]
+                                           |  ip_pixel_array/sf_out[7] = 1
+                                           |  analog_shim/route = 1```","",""
+"1537695219812663387","baal86","2026-12-11T13:16:09.7610000+00:00","routes just fine..","",""
+"1537695219812663387","baal86","2026-12-11T13:16:59.3730000+00:00","having an `assign` statement inside the shim verilog file and asking librelane to flatten the shim for LVS","",""
+"596068704471482370","246tnt","2026-12-11T13:24:23.1550000+00:00","I have a dual assign :
+```
+            assign pad_raw = pad_ana;
+            assign pad_ana = pad_raw;
+```","",""
+"1537695219812663387","baal86","2026-12-11T13:27:57.3800000+00:00","do you use inout? The linter won't let me","",""
+"596068704471482370","246tnt","2026-12-11T13:29:58.2490000+00:00","yes it's `inout`. But it's also marked as `(*blackbox*)` so in the netlist they appear as instance.
+
+I have the linter disabled. That shit always gets in the way and I know what I'm doing, I don't need baby wheels.","","😎 (2),😆 (1)"
+"1537695219812663387","baal86","2026-12-11T13:59:19.7080000+00:00","I'll try somehting less radical for now 
+````ifdef LVS
+    assign pad = route;
+    assign route = pad;
+`endif
+```","",""
+"596068704471482370","246tnt","2026-12-11T14:03:49.5860000+00:00","But I think because I use `(* blackbox *)` it doesn't even get to the LVS I think.","",""

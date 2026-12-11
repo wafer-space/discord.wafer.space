@@ -108,6 +108,63 @@ As long as the signal in the pad is the same for the "inside" (ITerm) connection
 What is a `SPECIAL` pin?
 
 
+[2026-12-11 5:32 a.m.] baal86
+Thanks for the explanation! That’s quite insightful actually. Tried the butted shim block and it works well so I’ll just do that! Didn’t get to LVS yet but I guess that’s straightforward
+
+
+[2026-12-11 1:15 p.m.] baal86
+How do you make it pass LVS? 
+
+```Net: analog_PAD[7]                         |Net: analog_PAD[7]
+  gf180mcu_fd_io__asig_5p0/ASIG5V = 1      |  gf180mcu_fd_io__asig_5p0/ASIG5V = 1
+  ip_pixel_array/sf_out[7] = 1             |  analog_shim/pad = 1
+
+(no matching net)                          |Net: \i_chip_core.analog_shim[7]
+                                           |  ip_pixel_array/sf_out[7] = 1
+                                           |  analog_shim/route = 1```
+
+
+[2026-12-11 1:16 p.m.] baal86
+routes just fine..
+
+
+[2026-12-11 1:16 p.m.] baal86
+having an `assign` statement inside the shim verilog file and asking librelane to flatten the shim for LVS
+
+
+[2026-12-11 1:24 p.m.] 246tnt
+I have a dual assign :
+```
+            assign pad_raw = pad_ana;
+            assign pad_ana = pad_raw;
+```
+
+
+[2026-12-11 1:27 p.m.] baal86
+do you use inout? The linter won't let me
+
+
+[2026-12-11 1:29 p.m.] 246tnt
+yes it's `inout`. But it's also marked as `(*blackbox*)` so in the netlist they appear as instance.
+
+I have the linter disabled. That shit always gets in the way and I know what I'm doing, I don't need baby wheels.
+
+{Reactions}
+😎 (2) 😆
+
+[2026-12-11 1:59 p.m.] baal86
+I'll try somehting less radical for now 
+````ifdef LVS
+    assign pad = route;
+    assign route = pad;
+`endif
+```
+
+
+[2026-12-11 2:03 p.m.] 246tnt
+But I think because I use `(* blackbox *)` it doesn't even get to the LVS I think.
+
+
 ==============================================================
-Exported 16 message(s)
+Exported 25 message(s)
 ==============================================================
