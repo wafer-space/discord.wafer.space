@@ -156,6 +156,28 @@ Pinned a message.
 @Leo Moser (mole99) Does this version of the klayout rules catch the short between butting tap and source/drain? https://discord.com/channels/1479523294205186282/1552002870201819306/1579756059646754838
 
 
+[2026-12-11 4:22 p.m.] unekomanu
+Thank you for the update.
+
+Our Run 3 design has already been submitted after passing online Precheck 1.8.2. We have also tested the identical GDS using Precheck 1.8.3 locally, and all 17 stages passed.
+
+The updated Magic DRC reports additional MSLOT warnings, including some unslotted M1 regions wider than 30 µm.
+
+Is any action or resubmission required for already submitted designs that still pass Precheck 1.8.3, or can we leave the existing submission unchanged?
+
+
+[2026-12-11 5:46 p.m.] mole99
+Not yet! I've now opened an issue here so I won't forget about it: https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/issues/66
+
+
+[2026-12-11 5:49 p.m.] mole99
+Yes, sorry about the MSLOT violations. Those are probably false-positives since in the magic DRC deck the rule does not exempt the bondpads. The rule has already been fixed in open-pdks, but I need to prepare another release.
+
+No, you don't have to re-implement your design, as long as it passes the latest precheck.
+
+{Reactions}
+👍 (3)
+
 ==============================================================
-Exported 19 message(s)
+Exported 22 message(s)
 ==============================================================
