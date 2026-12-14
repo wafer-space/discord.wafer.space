@@ -1,0 +1,8 @@
+AuthorID,Author,Date,Content,Attachments,Reactions
+"211112896833257472","archit3ch","2026-12-13T20:29:02.4890000+00:00","The ngspice ETA for a top-layout transistor-level simulation is years. This is with the default pad frame and a trivial design.
+
+Do you use perfect rectangles + events for the digital side? Simulate a single cycle and pray that it holds? Something else?","",""
+"323371864074485771","mole99","2026-12-13T21:23:15.8160000+00:00","Yes, larger digital designs are usually simulated at a higher abstraction level (you already ensure that design is timing clean using STA in the digital flow).
+
+Ngspice supports Xspice primitives for an event-driven digital simulation. It also has the `cosim_d` primitive, which allows you to integrate Iverilog or Verilator as a cosimulator. Here are some old slides on that: https://ngspice.sourceforge.io/docs/others/Verilog-CoSim.pdf
+You should be able to find testbench examples from the community, perhaps in some of the Chipalooza designs.","",""

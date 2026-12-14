@@ -1,0 +1,23 @@
+==============================================================
+Guild: wafer.space Community
+Channel: ℹ️ - Information / ⁉️-questions / What is everyone using for whole-chip simulation?
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
+==============================================================
+
+[2026-12-13 8:29 p.m.] archit3ch
+The ngspice ETA for a top-layout transistor-level simulation is years. This is with the default pad frame and a trivial design.
+
+Do you use perfect rectangles + events for the digital side? Simulate a single cycle and pray that it holds? Something else?
+
+
+[2026-12-13 9:23 p.m.] mole99
+Yes, larger digital designs are usually simulated at a higher abstraction level (you already ensure that design is timing clean using STA in the digital flow).
+
+Ngspice supports Xspice primitives for an event-driven digital simulation. It also has the `cosim_d` primitive, which allows you to integrate Iverilog or Verilator as a cosimulator. Here are some old slides on that: https://ngspice.sourceforge.io/docs/others/Verilog-CoSim.pdf
+You should be able to find testbench examples from the community, perhaps in some of the Chipalooza designs.
+
+
+==============================================================
+Exported 2 message(s)
+==============================================================
