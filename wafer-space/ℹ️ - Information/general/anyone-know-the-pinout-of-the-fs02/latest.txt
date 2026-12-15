@@ -1,0 +1,148 @@
+==============================================================
+Guild: wafer.space Community
+Channel: ℹ️ - Information / general / Anyone know the pinout of the `FS02`
+After: 2026-11-30 11:59 p.m.
+Before: 2027-01-01 12:00 a.m.
+==============================================================
+
+[2026-12-14 5:01 p.m.] 246tnt
+
+
+
+[2026-12-14 5:01 p.m.] 246tnt
+```
+
+           d[13]  d[14]  d[15]  GND  VDD  GND  we[0]  we[1]
+
+q_idx[3]                                                      d[12]
+q_idx[2]                                                      d[11]
+VDD                                                           VDD
+GND                                                           GND
+q_idx[1]                                                      d[10]
+q_idx[0]                                                      d[9]
+q[15]                                                         d[8]
+q[14]                                                         d[7]
+q[13]                                                         d[6]
+q[12]                                                         d[5]
+q[11]                                                         d[4]
+q[10]                                                         d[3]
+q[9]                                                          d[2]
+VDD                                                           VDD
+GND                                                           GND
+q[8]                                                          d[1]
+q[7]                                                          d[0]
+q[6]                                                          a[8]
+q[5]                                                          a[7]
+q[4]                                                          a[6]
+q[3]                                                          a[5]
+q[2]                                                          a[4]
+q[1]                                                          a[3]
+VDD                                                           a[2]
+GND                                                           VDD
+q[0],                                                         GND
+we[3]                                                         a[1]
+we[2]                                                         a[0]
+       d32h  port2  VDD  GND  VDD  ck_sp  ck1_dp  ck2_dp
+```
+
+{Reactions}
+👍
+
+[2026-12-14 5:04 p.m.] 246tnt
+TBH the way the pads are placed makes me think the pinout is not what was intended 😅 
+I think Staf thought PAD_SOUTH would be right to left and PAD_WEST would be top to bottom ...
+
+
+[2026-12-14 5:06 p.m.] 246tnt
+Now I need to find the 0p5x1 breakout.
+
+
+[2026-12-14 5:51 p.m.] essen__
+I don't think there is one ?
+
+
+[2026-12-14 5:52 p.m.] essen__
+Do tell me if there is to prevent me from also making one.
+
+
+[2026-12-14 5:57 p.m.] 246tnt
+@Essen I meant the COB thing.
+
+
+[2026-12-14 5:58 p.m.] 246tnt
+Although I guess I also need a breakout to go from mezzanine to just pins ... I was under the impression that it was compatible with the 1x1 at the mezzanine level but maybe I'm wrong ?
+
+{Reactions}
+👀 👍
+
+[2026-12-14 7:56 p.m.] 246tnt
+Mmm ... is there no motherboard designs at all ? It thought there would at least be some basic breakout all the pins to 2.54mm kind of thing 😅
+
+
+[2026-12-14 8:35 p.m.] essen__
+I will have to check, I don't know on the top of my head what pin count mezzanine connector the half slots are using. 
+So I assumed the count would be different, but if they match the 1x1 the motherboard makes no assumptions on gnd/vdd then forget what I said. 🫡
+
+
+[2026-12-14 8:36 p.m.] 246tnt
+Is there a 1x1 motherboard somewhere ?
+
+
+[2026-12-14 8:59 p.m.] essen__
+Yes, let me give you the link.
+
+
+[2026-12-14 9:00 p.m.] essen__
+https://github.com/wafer-space/chip-on-board-wire-bonded-pcbs/tree/main/run-1/motherboards
+
+{Embed}
+https://github.com/wafer-space/chip-on-board-wire-bonded-pcbs/tree/main/run-1/motherboards
+chip-on-board-wire-bonded-pcbs/run-1/motherboards at main · wafer-...
+Wire bonded chip on board PCB designs. Contribute to wafer-space/chip-on-board-wire-bonded-pcbs development by creating an account on GitHub.
+2026-12_media/chip-on-board-wire-bonded-pcbs-96BE3
+
+
+[2026-12-14 9:03 p.m.] 246tnt
+Mmm, I was hoping for something using maybe two rows to make it more compact 😅  I guess I'll have to design something.
+
+
+[2026-12-14 9:06 p.m.] essen__
+Alright, I totally forgot how everyone is on the same connector 🤣. 
+My bad, I was wrong. 
+So the original motherboard design should work just fine for everyone.
+
+
+[2026-12-14 9:07 p.m.] essen__
+What do you mean by "two rows" ? Do you mean 4 rows ?
+
+
+[2026-12-14 9:08 p.m.] 246tnt
+Yes, double row header on each side, just for compactness.
+
+{Reactions}
+👍
+
+[2026-12-14 9:08 p.m.] 246tnt
+Since I don't plan to use breadboard really but point to point wiring to some FPGA or something.
+
+{Reactions}
+👍
+
+[2026-12-14 9:09 p.m.] essen__
+Good idea. 
+Are you re-using your FPGA speed tester ?
+
+
+[2026-12-14 9:11 p.m.] 246tnt
+I'm not sure, because this would probably need a PCB to go directly from FPGA to the mezzanine ... and not sure I have any FPGA board with enough pins readily available.
+
+
+[2026-12-14 9:12 p.m.] 246tnt
+I was more looking for something more universal so I can twiddle bits for basic function testing but not precise / fast timing because the signal integrity on flying wire is ... not the best 😅
+
+{Reactions}
+😅 👍
+
+==============================================================
+Exported 21 message(s)
+==============================================================

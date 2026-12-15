@@ -570,7 +570,7 @@ https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/c
 
 {Embed}
 https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/chip_top.png?ex=6b177a1e&is=6b16289e&hm=2b02f94a99fca7ab8d0656b563c4032ba2926d02d94f345a1377b3e7e88dcd28
-2026-12_media/chip_top-94733.png
+2026-12_media/chip_top-65064.png
 
 {Reactions}
 💜 (5) apartyblob
@@ -870,7 +870,7 @@ I do not believe I have ever crammed so much stuo a single die
 2026-12_media/image-6038B.png
 
 {Reactions}
-🔥 (3)
+🔥 (4)
 
 [2026-12-13 8:44 p.m.] sudonet
 Yeah, that's fine. 🙂
@@ -883,6 +883,218 @@ Second candidate with updated PDK submitted.
 2026-12_media/image-D7C17.png
 
 
+[2026-12-14 9:15 a.m.] thorben_61995
+The Sureshot Labs designs have IDs "G803PTLC" and "G803CLON" on the platform, just for matching designs to orders.
+
+
+[2026-12-14 11:35 a.m.] namibj
+If we're (sufficiently) willing to risk yield on one of them, we may want to use the KLayout sealring generator to make a correct-size sealring in "flip chip" mode; assuming that the flip chip packaging efforts continue to avoid photolithographic masking of the exposed metal seal ring (very close to the bond pads!), having a "normal" 4-sided COB-targeted die with the sealring passivated (already (by-)passed DRC on `FC01` on Run2; though the KLayout DRC deck literally has a flag/switch for this, and the readthedocs manual even mandates exposed for "wire bonding" and passivated for "flip chip", and I see no reason why it has to be exposed other than possibly minor yield by blocking crack propagation from reaching the pads) would let us demonstrate (so far expected to be low-cost) flip chip packaging on a regular die.
+
+And at the very least, a regular die (even if it's just getting COB-wire-bonded!) would qualify the passivated seal ring as being "safe enough" from a yield POV.
+
+
+[2026-12-14 11:37 a.m.] velvetundergroundandy
+@Leo Moser (mole99) Would you be willing to do the honors
+
+
+[2026-12-14 11:47 a.m.] namibj
+@Robb can you share what your "characterization die A" is doing?
+
+
+[2026-12-14 11:52 a.m.] mole99
+What do you mean, Paul?
+
+
+[2026-12-14 11:57 a.m.] sudonet
+Oh yeah, i noticed i forgot to even attach the OASIS file on my message. My apologies, everyone.
+
+{Attachments}
+2026-12_media/as16x-C9488.oas
+
+
+[2026-12-14 12:04 p.m.] velvetundergroundandy
+the flip chip option @namibj suggested needs testing
+
+
+[2026-12-14 12:08 p.m.] namibj
+@Leo Moser (mole99) the KLayout sealring generator set to the right dimensions creates a seal ring that will pass the sizing precheck on platform.wafer.space and is clean on KLayout DRC if the flag for "flip chip rules" is checked.
+
+Though Paul, it'd be your responsibility to pick one of the 10 dies for this.
+
+@Tholin are you by chance adventerous enough to accept the yield risk?
+
+
+[2026-12-14 12:09 p.m.] tholin
+No
+
+
+[2026-12-14 12:09 p.m.] namibj
+Ok.
+
+
+[2026-12-14 12:09 p.m.] tholin
+I’m struggling to get a GDSII for the fixed version of my die ready AT ALL
+
+
+[2026-12-14 12:09 p.m.] tholin
+I want to stop collecting cents for every time the antenna rules make the deadline tight
+
+
+[2026-12-14 12:10 p.m.] tholin
+`Inserted 45346 diodes.`followed by DRT giving up after 10 hours
+
+
+[2026-12-14 12:11 p.m.] namibj
+(I mean this isn't a "will it tape out" worry, but just a "how negligible will the yield impact be?" thing; the seal ring is a drop-in replacement anyways.)
+
+
+[2026-12-14 12:11 p.m.] namibj
+still the horrible clustering at the macro corner?
+
+
+[2026-12-14 12:11 p.m.] tholin
+No, I set `PL_TARGET_DENSITY_PCT: 4`
+
+
+[2026-12-14 12:12 p.m.] tholin
+I need more compute. I can’t keep waiting half a day to see if DRT passes with my current config.
+
+
+[2026-12-14 12:12 p.m.] tholin
+I know I’m still going to get antenna violations even with my config of
+```
+DRT_ANTENNA_REPAIR_ITERS: 50
+GRT_ANTENNA_REPAIR_ITERS: 50
+GRT_ANTENNA_REPAIR_MARGIN: 99
+DRT_ANTENNA_REPAIR_MARGIN: 99
+```
+so I need extra time to edit the GDSII in KLayout and fix the remainder by hand.
+
+
+[2026-12-14 12:13 p.m.] namibj
+Someone here might be able to give you such compute?
+
+
+[2026-12-14 12:13 p.m.] mole99
+For this shuttle, I don't think Tim's too happy with such experiments. Last time, this resulted in DRC violations, which were reported to us by GF. This is because you need to select one packaging option for the entire reticle. So if you mix a guard ring in "flip chip" mode with one without, you'll always get DRC violations.
+
+{Reactions}
+👀
+
+[2026-12-14 12:14 p.m.] namibj
+Ohhhh.
+I see.
+Sorry, this is the first time I hear that GF complained.
+
+
+[2026-12-14 12:15 p.m.] namibj
+(Would be great if they could divulge why they say they mandate the exposed seal ring style for "wire bond" packaging option, though.)
+
+
+[2026-12-14 12:16 p.m.] mole99
+No worries, we usually get a number of DRC violations back from GF that we then fix in the KLayout DRC deck.
+However, we need to submit the reticle quickly this time and don't have time to go through a lot of DRCs.
+
+{Reactions}
+👍
+
+[2026-12-14 12:24 p.m.] namibj
+I don't know the hassle on their side of doing that, but my idea for a longer-term solution to this would be to get the offending DRC rules (the one that flips between flip-chip and wire-bond packaging "option") waived for the entire reticle and let KLayout DRC take care of checking it's upheld depending on which chip in particular.
+
+But yeah, no need to rush this on Run3.
+
+
+[2026-12-14 12:46 p.m.] tholin
+I currently have LibreLane flows running on my laptop, my server and an expensive AWS instance
+
+{Reactions}
+❤️
+
+[2026-12-14 12:46 p.m.] tholin
+I just need one of them to give me a GDSII
+
+
+[2026-12-14 1:07 p.m.] tholin
+:angryavali:
+
+{Attachments}
+2026-12_media/image-18723.png
+
+
+[2026-12-14 1:56 p.m.] fossify_37988
+I have a computer sitting idle if its just a matter of running a container or something
+
+
+[2026-12-14 2:13 p.m.] rjwalters
+gm @namibj I can go into detail at various levels but I think the best starting point is the experiments the characterization chips support https://github.com/2AMLogic/gf180-ws-run3/blob/main/docs/scientific-goals.md
+
+
+[2026-12-14 3:31 p.m.] namibj
+If it's not inherently too late, did/can you ask the agent to at least check if it:
+
+Can we test the native VT NMOS _but with the `dualgate` layer removed_ (those are DRC legal but might not correctly LVS and have no SPICE models yet)? The goal would be to transform the existing SPICE models for normal threshold thin oxide NMOS and thick oxide native VT NMOS into a thin oxide native VT NMOS model anchored with the new measurement data. This would not replace any other goals of the die.
+
+
+[2026-12-14 3:33 p.m.] namibj
+(It'd be the DRC-clean but previously entirely neglected 6th flavor of FET.)
+
+
+[2026-12-14 3:43 p.m.] rjwalters
+the bots think we can squeeze it into chip A:
+
+Checked. It's DRC-legal and the deck even has a rule for it (NAT.4, 3.3 V native, L ≥ 1.8 µm). Foundry LVS doesn't extract it (native is only recognised under Dualgate), and there's no model, as you said. We can't add devices this late, but we can convert 13 of the 40 native DUTs on Slot A in place by dropping Dualgate: W = 0.9 and 5.3 µm, L = 1.8–9.38 µm. The 6 V native set keeps 27 devices including all its W/L corners. We'll try it as a candidate build and ship it only if it re-clears full signoff before the deadline; otherwise the current verified die goes as is.
+
+
+[2026-12-14 3:44 p.m.] rjwalters
+do you want me to try this? I am a little reluctant to make changes this late in the game but if you think this is high value we can try...
+
+
+[2026-12-14 3:52 p.m.] namibj
+Yeah, there's literally no e-test data that's not NDA locked that I am in any way aware of for that flavor.
+
+{Reactions}
+👍
+
+[2026-12-14 3:52 p.m.] rjwalters
+I will start it - it takes about 1 h 50 min for the build and about 1 h 30 min for the precheck, so one clean pass is roughly 3.5 hours before LVS and the audits. We can probably get it done in time
+
+
+[2026-12-14 3:54 p.m.] namibj
+You need to make it figure out how it'll manage the LVS issue for them.
+Writing one extra LVS rule that catches these shouldn't be hard for the agents.
+But without LVS coverage of the DUT they'll have issues signing the flow intermediates off themselves.
+
+
+[2026-12-14 3:55 p.m.] namibj
+(that can probably happen in parallel with the build, though)
+
+{Reactions}
+👍
+
+[2026-12-14 9:23 p.m.] mithro_
+I have shared etest data from wafer.space stuff before
+
+
+[2026-12-14 9:23 p.m.] mithro_
+But we don't have the test structures.
+
+
+[2026-12-14 9:24 p.m.] namibj
+and we don't know if they cover this flavor
+
+
+[2026-12-14 9:25 p.m.] mithro_
+BTW There is the #🔬-charz channel. I would love to automate the testing of wafers using something like a probe card mounted on @digshadow's Labsmore Microscope.
+
+
+[2026-12-14 10:27 p.m.] 246tnt
+@Tim 'mithro' Ansell Speaking of which, did you get them for run #2.
+
+
+[2026-12-14 10:30 p.m.] 246tnt
+And no, that e-test data contains nothing about the native transistor, not even 6V ones.
+
+
 ==============================================================
-Exported 158 message(s)
+Exported 201 message(s)
 ==============================================================
