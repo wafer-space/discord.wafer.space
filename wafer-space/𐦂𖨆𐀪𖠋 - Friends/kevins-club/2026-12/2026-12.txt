@@ -570,7 +570,7 @@ https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/c
 
 {Embed}
 https://cdn.discordapp.com/attachments/1148704591781843145/1579339595659616326/chip_top.png?ex=6b177a1e&is=6b16289e&hm=2b02f94a99fca7ab8d0656b563c4032ba2926d02d94f345a1377b3e7e88dcd28
-2026-12_media/chip_top-65064.png
+2026-12_media/chip_top-7F154.png
 
 {Reactions}
 💜 (5) apartyblob
@@ -1095,6 +1095,84 @@ BTW There is the #🔬-charz channel. I would love to automate the testing of wa
 And no, that e-test data contains nothing about the native transistor, not even 6V ones.
 
 
+[2026-12-15 1:05 a.m.] tholin
+I have obtained a antenna clean GDSII for the multi-project die, but had to manually fix one routing violation and several antenna violations
+
+
+[2026-12-15 1:05 a.m.] tholin
+Ideally I'd run LVS but unsure how that is done in this case.
+
+
+[2026-12-15 1:09 a.m.] tholin
+I tried extracting the SPICE from the GDSII but just doing `extract all` is generating a lot of files and taking a long time, so I don't think that that's what I'm supposed to be doing.
+
+
+[2026-12-15 2:31 a.m.] rjwalters
+Slot A Release A.5 is built and cleared full signoff with the 6th FET flavor added:
+
+• Devices converted (13 of 40 in array_nnative, 4-wire Kelvin muxed): Stripped Dualgate (55/0) in place on codes 368–373 (W = 0.9 µm, L = 1.80, 2.08, 2.38, 3.38, 5.38, 9.38 µm) and 387–393 (W = 5.3 µm, L = 1.80, 1.88, 2.38, 2.88, 3.38, 5.38, 9.38 µm) — all L ≥ 1.8 µm per NAT.4, identical geometry/routing/pads to their thick-oxide neighbours. The remaining 27 nfet_06v0_nvt devices keep every (W, L) corner of the 6 V native matrix.                                                       
+
+• Official wafer-space/gf180mcu-precheck --cob: 0 Magic DRC, 0 KLayout DRC, 0 Density, 0 Antenna, 0 Zero-Area Polygons, CheckPadMask = pass (Netgen.LVS & Magic-vs-KLayout XOR also 0).            
+
+• LVS coverage: Unmodified Foundry gf180mcu.lvs matches 100% whole-die (250/250 circuits, 534, 904/534,904 PDK devices) and full-macro (475/475 circuits, 21,949 PDK devices). To close the extraction gap on the Dualgate-free native gates, we also ran a locally patched gf180mcu.lvs rule (tgate & nat & !dualgate) across the full cryo_char_block macro: 488/488 circuits and 21,962/21,962 devices matched, extracting all 13 thin-oxide native NMOS + 27 nfet_06v0_nvt at exact (W, L) with 0 mismatches and all 386/386 active codes wired (plus a negative control proving an unstripped 40-device reference fails with NoMatch).                                                               
+ 
+• Release & artifacts: https://github.com/2AMLogic/gf180-ws-run3/releases/tag/A.5
+
+{Reactions}
+ferrisCat
+
+[2026-12-15 2:32 a.m.] rjwalters
+I am uploading the revision to the portal now
+
+
+[2026-12-15 6:43 a.m.] namibj
+Thanks for confirming!
+
+
+[2026-12-15 3:04 p.m.] tholin
+I got Metal2 density errors?
+
+
+[2026-12-15 3:04 p.m.] tholin
+I had to invoke the fill script manually after making my edits. Did I do it wrong?
+
+
+[2026-12-15 3:06 p.m.] mole99
+You need to pass the following option: https://github.com/wafer-space/gf180mcu-project-template/blob/64d27127cdd64d12468e866a831aa6714f2be50a/librelane/config.yaml#L149
+
+
+[2026-12-15 3:07 p.m.] tholin
+Ah
+
+
+[2026-12-15 3:07 p.m.] tholin
+I was about to just open the layout in KLayout again and manually draw a bunch of boxes in Metal2
+
+
+[2026-12-15 3:09 p.m.] tholin
+I also drew some DRC errors when I did the antenna fixes, but besides that, this is good to go
+
+
+[2026-12-15 3:09 p.m.] tholin
+I’m just gonna hope for the best when it comes to LVS.
+
+
+[2026-12-15 3:10 p.m.] tholin
+The routing on this is intense, though
+
+
+[2026-12-15 3:10 p.m.] tholin
+It started routing on Metal5 at one point
+
+
+[2026-12-15 6:09 p.m.] namibj
+~~tbf, SG13G2 is a 5 thin + 2 thick metal process~~
+
+
+[2026-12-15 6:09 p.m.] namibj
+And iirc gf180mcu comes with at least one more metal layer flavor?
+
+
 ==============================================================
-Exported 201 message(s)
+Exported 218 message(s)
 ==============================================================

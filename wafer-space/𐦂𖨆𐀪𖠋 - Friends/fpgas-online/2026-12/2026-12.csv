@@ -1,2 +1,260 @@
 AuthorID,Author,Date,Content,Attachments,Reactions
 "443147704126668801","carlfk","2026-12-11T18:19:33.9060000+00:00","https://github.com/yjdwbj/rp2040-uvc","",""
+"1448906074462617702","lilith_19954","2026-12-15T07:47:46.4270000+00:00","Hey so my chip is two small engines that load programs over the chip's own pins to act as either side of a bus like SPI, I2C, UART, CAN or USB low speed, or to check a real device against the same program. It also does 10 Mbit Ethernet receive and transmit with link pulses, tested in simulation against a separately written 10BASE-T station model, though it still needs an external line driver and hasn't been plugged into a real network yet.","",""
+"443147704126668801","carlfk","2026-12-15T07:52:43.2340000+00:00","hi!  and Louis may not have joined yet lol","",""
+"443147704126668801","carlfk","2026-12-15T07:54:17.1310000+00:00","@Tim 'mithro' Ansell can you hook 2 Arty boards to one pi  so I don't have to drive back to PS1 'now' ?","",""
+"443147704126668801","carlfk","2026-12-15T07:55:11.9130000+00:00","pi usb1->arty1 pi usb2-> arty2, arty1 -eathernet-arty2  (no ethernet to the pi)","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:01:19.1650000+00:00","ooh is that for testing two boards talking to each other?","",""
+"443147704126668801","carlfk","2026-12-15T08:02:35.3710000+00:00","yep","",""
+"443147704126668801","carlfk","2026-12-15T08:07:54.2460000+00:00","I also have a https://digilent.com/reference/programmable-logic/atlys/start I could squeeze in somewhere","",""
+"443147704126668801","carlfk","2026-12-15T08:14:26.1450000+00:00","power is PoE to a dongle that does 5v to the pi.  arty (and  everything else) use pi usb power, so when the PoE switch drops/restores power, everything gets power cycled.  (good)","",""
+"443147704126668801","carlfk","2026-12-15T08:15:09.7230000+00:00","except a 2nd arty.. might not be enough power for all 3...","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:17:36.1170000+00:00","oh that's a clever way to reset everything. would the atlys draw less or is that so it would run off it's onw wall adapter?","",""
+"443147704126668801","carlfk","2026-12-15T08:19:25.9170000+00:00","if it runs off its own wall adapter, then it doesn't power cycle .. which ... shrug.. might make it hard to reset if you feed it a bad bitstream?","",""
+"443147704126668801","carlfk","2026-12-15T08:20:18.1810000+00:00","I do Python.  and begrudgingly snmp js and web sockets :p","",""
+"443147704126668801","carlfk","2026-12-15T08:21:11.7030000+00:00","having the pi usb power the arty seemed like a good idea","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:27:20.2570000+00:00","lol the begrudgingly is real. I'm a rust person at heart but python does the job. back when I first started coding I of course started with python, then when I decided to learn rust I took all my python programs and rewrote them in rust. my github looks like I have split personalities.","",""
+"443147704126668801","carlfk","2026-12-15T08:35:00.1380000+00:00","that;s what I should have done but I thought websites were fun and now when someone wants a web site I get all excited and dive in","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:41:46.5800000+00:00","Websites are fun. I just built an entire platform for a renter's advocacy group out Chicago, TenantTransparency.com it scrapes all of the landlord violations and citations and gives the renter the ability to make more informed decisions which is cool.","",""
+"1582315611235688552","lip09287","2026-12-15T08:42:12.1510000+00:00","Hi Tim, hi Carl!
+
+Loris here. Carl suggested I join this channel regarding the dual Arty A7-35T setup for my Ethernet hardware fault-injection campaign.
+
+I would need two independently programmable Arty boards connected directly to each other via Ethernet, with USB/JTAG access to both.
+
+I can handle all the FPGA programming and testing remotely.
+
+If this can be arranged today, I’m ready to start immediately.
+
+Thank you both for your help. I really appreciate it!","",""
+"443147704126668801","carlfk","2026-12-15T08:44:24.2830000+00:00","I think Tim went off to dinner at a sensible hour","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:45:30.0530000+00:00","welcome loris! curious, are you injecting faults on the MII side before the PHY, or messing with the line somehow?  
+
+It's 2:44 a.m. for me so I am doubting the sensible part lol","",""
+"443147704126668801","carlfk","2026-12-15T08:46:23.3260000+00:00","Are you in Chicago?","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:47:57.2870000+00:00","Oh no, I'm in south Mississippi on the coast.","",""
+"443147704126668801","carlfk","2026-12-15T08:48:26.1010000+00:00","aww too bad. you are missing snow 🙂","",""
+"443147704126668801","carlfk","2026-12-15T08:49:01.1840000+00:00","just enough that I had to brush it off the windshield","",""
+"1582315611235688552","lip09287","2026-12-15T08:49:26.6960000+00:00","Hi Jessica, nice to meet you! Thanks for the warm welcome 😊
+
+The plan is to perform controlled fault injection at the digital MII level, without physically disturbing the Ethernet cable.
+
+One of the objectives is to observe genuine PHY-generated RX_ER events and verify deterministic fault handling and recovery on the receiving FPGA.
+
+The challenge is finding a reliable way to induce those events with the onboard PHY, given the lack of a dedicated TX_ER input on the Arty.
+
+If you have any experience with this particular configuration, I’d love to hear your thoughts!
+
+And I’m based in Italy, so fortunately it’s already morning here 😂","",""
+"1448906074462617702","lilith_19954","2026-12-15T08:52:43.7510000+00:00","For which I am grateful. Give me the sand and sun. I may actually be allergic to cold. I mean I can't prove it but develop obnoxious brat syndrome when I am cold. 
+
+I haven't done this exact setup, but an idea  you could try since a frame that ends without the end-of-stream delimiter should make the receiver flag RX_ER, could you cut the TX PHY off mid-frame? like pulsing its reset or isolating it over MDIO. might be worth a try, and good morning lol","",""
+"1582315611235688552","lip09287","2026-12-15T08:56:06.5420000+00:00","Hahaha, then you should definitely visit Italy in the summer. Plenty of sunshine, beaches and good food. Consider it a potential treatment for your condition 😂
+That’s actually a very interesting suggestion, Jessica. Interrupting the transmission mid-frame by resetting the TX PHY could be a promising approach.
+I’ve also checked the DP83848J datasheet regarding MII isolation through MDIO, so I’ll investigate both approaches.
+The key for me is obtaining a genuine, repeatable RX_ER event while distinguishing it from a simple link loss.
+I’ll happily share the results with you once we have the two boards connected. Thanks for thinking this through at almost 3 AM!","",""
+"443147704126668801","carlfk","2026-12-15T08:59:52.2030000+00:00","this is too amazing. give me 20 min to hook up a 2nd Arty.","",""
+"443147704126668801","carlfk","2026-12-15T09:00:13.1970000+00:00","I also have a https://digilent.com/reference/programmable-logic/atlys/start I could squeeze in somewhere","",""
+"443147704126668801","carlfk","2026-12-15T09:00:18.0520000+00:00","but power may be a problem.","",""
+"1448906074462617702","lilith_19954","2026-12-15T09:00:38.2490000+00:00","lol prescription accepted. one thought on the link loss part, I think the RX_ER should show up way before the PHY declares link down, so timestamping both might separate them. my tiny tapeout chip does 10BASE-T so this stuff is fun to think about. would love to hear how it goes!","",""
+"1582315611235688552","lip09287","2026-12-15T09:04:55.5360000+00:00","Carl, that’s incredible! Thank you so much. Two Arty boards are perfect for the initial campaign. Let’s keep the Atlys as a potential additional option, especially if power is a concern.
+Jessica, that’s a great point. I’ll incorporate independent timestamping of both RX_ER and link-state transitions into the experimental protocol. Establishing their temporal relationship could be particularly valuable.
+And now I’m genuinely curious about your Tiny Tapeout project too!
+I’ll make sure to share the experimental findings with both of you. Really appreciate your enthusiasm and support! By the way, I’m heading out to run a few errands. No rush at all, I’ll catch up with you guys when I’m back! 😊","",""
+"1448906074462617702","lilith_19954","2026-12-15T09:13:05.9270000+00:00","can't wait to see the results! my chip is a protocol emulator, two tiny programmable engines that can play either side of SPI, I2C, UART, CAN, USB low speed and 10 Mbit Ethernet, and it can also check a real device against the same program. so nothing groundbreaking but hopefully useful lol. I strictly avoided looking at anyone else's designs while building so I wouldn't get intimidated, but now that I'm basically done I'm enjoying seeing all the cool and unique ideas people came up with.","",""
+"443147704126668801","carlfk","2026-12-15T09:36:33.4840000+00:00","@Lip 2nd Arty hooked up","",""
+"443147704126668801","carlfk","2026-12-15T09:37:11.0590000+00:00","also good news - the pi you were on was one I swapped the PoE dongle with a hat that I hope delivers more power","",""
+"1582315611235688552","lip09287","2026-12-15T09:41:18.8580000+00:00","Carl, thanks for hooking up the second Arty and for the heads-up about the PoE HAT! Could you confirm which PS1 page to use, how to select each board, and whether the Ethernet cable runs directly between them? I’ll check power and USB stability before programming either board.
+Jessica, I like that you can use the same program to emulate a device and then check the real one. I’ll share the first traces so we can see whether RX_ER comes before the link drops. Thanks again, both of you!","",""
+"443147704126668801","carlfk","2026-12-15T09:46:04.9920000+00:00","""Fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way  ""  😲","",""
+"443147704126668801","carlfk","2026-12-15T09:46:26.8220000+00:00","I don;t know what neoetch is, but this looks neat","",""
+"1582315611235688552","lip09287","2026-12-15T09:47:42.7340000+00:00","Haha, think of it as a little dashboard for your terminal 😄 I’m back at my desk now. Thanks for getting both boards hooked up! I’ll check that I can see them separately on pi3 and keep an eye on the power readings.","",""
+"443147704126668801","carlfk","2026-12-15T09:49:25.5240000+00:00","```pi@pi3:~ $ openFPGALoader --scan-usb
+empty
+Bus device vid:pid       probe type      manufacturer serial               product
+001 013    0x0403:0x6010 FTDI2232        Digilent     210319A43AD3         Digilent USB Device
+001 014    0x0403:0x6010 FTDI2232        Digilent     210319B58370         Digilent USB Device
+```","",""
+"443147704126668801","carlfk","2026-12-15T09:52:42.9340000+00:00","@Lip can you do about anything to confirm you can use the 2?","",""
+"443147704126668801","carlfk","2026-12-15T09:57:19.4850000+00:00","@Jessica Templet do you know about the TinyTapeout FPGA debboard thing that I was using for my TT thing that I had hooked to the scope?","",""
+"443147704126668801","carlfk","2026-12-15T09:58:30.8060000+00:00","https://tinytapeout.com/guides/fpga-breakout","",""
+"1582315611235688552","lip09287","2026-12-15T09:59:17.9330000+00:00","Yes, Carl! I selected each board separately by its FTDI serial number. Both reported an XC7A35T over JTAG at 10 MHz, and the Pi showed throttled=0x0 after each check. Thanks for getting this working! I haven’t loaded anything yet. Could you confirm the RJ45 ports are connected directly to each other, both boards are free for testing, and how you’d like me to leave them afterwards?","",""
+"443147704126668801","carlfk","2026-12-15T10:00:43.9230000+00:00","the link light is on on both sides, the patch cable is probably good.","",""
+"443147704126668801","carlfk","2026-12-15T10:01:37.3880000+00:00","leave the pi on so the next person can explore your bash history :p","",""
+"443147704126668801","carlfk","2026-12-15T10:02:20.0150000+00:00","I completely don't care - you can sit o this for the next month and no one will notice","",""
+"1448906074462617702","lilith_19954","2026-12-15T10:08:44.5630000+00:00","Yep, lattice ice40 fpga that plugs into the tt demo board where the real chip would go. I looked into it for mine and if I remember correctly the breakout's up5k only has like 5k and I needed at least 7k so I went with tang 20k. Why what's up?","",""
+"443147704126668801","carlfk","2026-12-15T10:10:20.6780000+00:00","I just plugged it into the pi you were using","",""
+"443147704126668801","carlfk","2026-12-15T10:10:38.9360000+00:00","and broke something","",""
+"443147704126668801","carlfk","2026-12-15T10:11:26.7690000+00:00","wow. that one boots fast.","",""
+"443147704126668801","carlfk","2026-12-15T10:12:48.0420000+00:00","""System is booting up. Unprivileged users are not permitted to log in yet. Please come back later. For technical details, see pam_nologin(8).""","",""
+"443147704126668801","carlfk","2026-12-15T10:13:04.5220000+00:00","I'm not privileged 😮","",""
+"443147704126668801","carlfk","2026-12-15T10:15:41.4170000+00:00","@Lip   feel good about it?   last chance for me to touch the thing till I am back in 10 ish hours.","",""
+"1448906074462617702","lilith_19954","2026-12-15T10:16:19.1670000+00:00","lol the pi has spoken honestly it may have been a ghost left behind from when it kept saying pass every second on my test and wouldn't obey any command to stop lol","",""
+"1582315611235688552","lip09287","2026-12-15T10:17:24.9480000+00:00","The FPGA setup looks great, Carl! Just one last thing before you head out. Pi3 responds to ping, but both SSH on port 10322 and the web terminal stopped working. Could you check that quickly and give me a minute to confirm I can get back in? Once SSH is working, I should be completely self-sufficient for the next 10 hours. Really appreciate everything you’ve done! 🙏","",""
+"1582315611235688552","lip09287","2026-12-15T10:17:38.8750000+00:00","All good now","",""
+"1582315611235688552","lip09287","2026-12-15T10:17:51.1720000+00:00","🙏🏻","",""
+"443147704126668801","carlfk","2026-12-15T10:18:39.3770000+00:00","\o/","",""
+"443147704126668801","carlfk","2026-12-15T10:23:00.2650000+00:00","I encourage you to leave messages here - kinda exciting to see stuff really happening","","💯 (1)"
+"443147704126668801","carlfk","2026-12-15T10:23:13.2760000+00:00","Jes - get to bed!","","❤️ (1)"
+"1582315611235688552","lip09287","2026-12-15T10:34:05.1750000+00:00","We ran all 12 series on the two Artys. Both designs rejected the corrupted frame and accepted the immediate retry every time, with the expected internal state. Six out of six. Next I’ll check whether we can capture RX_ER during a frame and time it against link loss, as you suggested.","",""
+"443147704126668801","carlfk","2026-12-15T10:42:21.2260000+00:00","neat - it's connected.  I can sleep well knowing you are doing stuff","","❤️ (1)"
+"1582315611235688552","lip09287","2026-12-15T10:43:59.4910000+00:00","Guys, I did it! 🚀
+
+All 12 physical Ethernet test series completed successfully across both FPGA designs. 3,264 transactions, six intentional FCS corruptions, six successful recoveries and zero unexpected state deviations.
+
+We’re seeing a median internal processing latency of 180 ns.
+
+Jessica, I’ve also prepared a separate experiment based on your suggestion to capture RX_ER and establish its timing relative to link loss.
+
+Carl, both boards worked beautifully. Thank you both for making this possible! Sleep well Carl!!!","","❤️ (1)"
+"443147704126668801","carlfk","2026-12-15T10:44:39.4240000+00:00","Zzzzz","",""
+"1582315611235688552","lip09287","2026-12-15T17:10:08.6190000+00:00","Hi Carl and Jessica,
+
+The tests are complete: DDF and SILICON_SOVEREIGN have both passed the full Gate A campaign, with all 24 series completed. The signed evidence has also been replayed and consolidated into the final package.
+
+Jessica, we also completed the additional physical-layer experiment following your suggestion to distinguish RX_ER from link loss. The separate receive-side probes detected RX_ER during the frame, with no link-down observed. The candidate runs passed the corrupted-frame and valid-retry checks, including the expected native-state behaviour.
+
+Carl, thank you for setting up the two Arty boards and making the remote bench available. Jessica, thank you for the technical input and for pushing us to examine that extra case. Both boards have now been restored to the agreed diagnostic images.
+
+Your help made a real difference. I’d be very happy to keep comparing notes and exchanging technical ideas with you both, and I’d be interested to hear your thoughts on these results.
+
+Many thanks...","",""
+"1582315611235688552","lip09287","2026-12-15T17:10:24.1420000+00:00","Could I also ask whether you know a lab, provider or colleague who could give us access to an existing Ethernet measurement bench immediately, or at the earliest available slot?
+
+This is for Gate N, our physical network-path verification. We need to measure hardware RX timestamp → the asset’s actual processing/decision → hardware TX timestamp, matching both timestamps to the same frame.
+
+The setup we are looking for is:
+- Two Linux bare-metal machines in the same location, with a physical Ethernet connection and remote SSH/root access: one runs the asset under test and the other provides the traffic peer.
+- Intel X710/E810 NICs, or a verified equivalent, with hardware RX and TX timestamps usable from the intended DPDK path for our test frames. We need the actual NIC, firmware and driver configuration confirmed, including an accessible PTP Hardware Clock (PHC).
+- Permission to configure DPDK, NIC binding, hugepages and CPU affinity, with working RX/TX on the physical ports.
+- Raw RX/TX timestamp pairs correlated by frame ID, with a valid common clock reference and documented timestamp resolution and uncertainty.
+The acceptance targets for the defined RX-to-TX path are p50 ≤ 300 ns and p99.99 ≤ 1 µs, measured over three runs of one million frames per asset. Confirming the timestamp capabilities on the actual setup is the essential first step.
+
+I can handle the software setup and measurements remotely. An introduction to the right technical person, or an available setup we could access straight away, would be extremely helpful. Could you let me know who might be able to help and how soon access could be arranged?
+
+Thank you again","",""
+"1582315611235688552","lip09287","2026-12-15T17:12:36.5660000+00:00","One interesting observation: the separate probe detected RX_ER without an observed link drop. During the candidate runs, the returning frame had an invalid FCS but no in-frame RX_ER at the receiving board. @carlfk, would you expect the same pattern with other PHYs?","",""
+"262706220073222144","namibj","2026-12-15T18:23:16.2630000+00:00","@azonenberg might have the capabilities for measuring your hardware's latency percentiles?
+
+Otherwise, if you're happy with Germany, and don't need too extensive prep-work done on the base system, and the two servers don't need to be too fast from a CPU POV, I should be able to arrange you a week or two of time for a good price (we have scheduling capacity and suitable hardware to spare).
+
+I take it you want a dual port 10G SFP+ Intel card in each, plus management/internet connectivity out from them over some other separate NIC?
+
+Or would your custom hardware card be in one of the two machines instead? Or is it just custom software?","",""
+"262706220073222144","namibj","2026-12-15T18:26:00.4500000+00:00","(as for modifying low level settings: if you lock yourself out you'd have to wait until I'm awake plus an hour or two to get to them and fix it; if you manage to leave bricked parts behind we can ship them (""you break it, you bought it""-principle)).","",""
+"1582315611235688552","lip09287","2026-12-15T18:27:26.2380000+00:00","That's fantastic news! Germany works perfectly for me, and I really appreciate your offer.
+
+It's entirely custom software. No proprietary hardware or additional FPGA cards are required.
+
+Your proposed configuration is exactly what I had in mind. Two bare-metal Linux servers with Intel 10G SFP+ NICs, ideally X710 or E810, connected directly via DAC, with separate management connectivity.
+
+The receiving server would require SHA-NI CPU support, an enabled IOMMU with an independently assignable NIC port, and hardware RX/TX timestamping through DPDK using the same PTP hardware clock.
+
+The second server simply acts as a traffic generator and can be considerably less powerful.
+
+I can handle all the software preparation and measurements remotely, provided I have root access and permission to reboot.
+
+Regarding the rental period, we would actually need considerably less than a week. The entire measurement campaign is already prepared, and I expect one day should be sufficient, with the possibility of extending to a second day if necessary.
+
+Would you be open to a daily rate? If so, could you let me know the total cost for both servers for 24 hours, the additional cost for a second day, the hardware specifications and your earliest availability?
+
+This would be incredibly helpful. Thank you so much! 😊","",""
+"262706220073222144","namibj","2026-12-15T18:28:25.5370000+00:00","As for how soon: approximately 20~22 hours if you can commit within the next 1~2 hours, I think, unless the used HW warehouse manager is out of town tomorrow.","",""
+"1582315611235688552","lip09287","2026-12-15T18:28:35.6760000+00:00","Haha, fair enough! 
+
+Fortunately, everything we need to configure is software-based. No firmware flashing, hardware modifications or overclocking involved.
+
+We'll keep the management NIC completely separate from the experimental network interface and use reversible configurations wherever possible.
+
+If IOMMU is already enabled in the BIOS, that would be particularly helpful.
+
+I'll also make sure to schedule any potentially disruptive configuration changes while you're awake, just in case!
+
+Really appreciate your flexibility and willingness to make this happen.","",""
+"262706220073222144","namibj","2026-12-15T18:28:55.5240000+00:00","First/second gen Skylake ok?","",""
+"262706220073222144","namibj","2026-12-15T18:29:27.5800000+00:00","Let's DM.","",""
+"262706220073222144","namibj","2026-12-15T18:30:29.1150000+00:00","Want to have a brief call in 5 minutes?","",""
+"1582315611235688552","lip09287","2026-12-15T18:31:46.2330000+00:00","That's excellent! The timing works perfectly for me, and I'm ready to move forward within your proposed timeframe.
+
+Before confirming, could you please let me know the hardware specifications and your best price for both servers for 24 hours, with the option of extending for another 24 hours if needed?
+
+Assuming the hardware meets the technical requirements and the pricing works for both of us, I can confirm immediately.
+
+Really appreciate you making this possible!  Absolutely fine for the traffic generator! For the receiving server, however, we need SHA-NI instruction support.
+
+Do you happen to have an Intel Ice Lake Xeon or an AMD EPYC available for that machine? Even a lower-end model would be fine to consider.
+
+Only one of the two servers needs SHA-NI, so a mixed configuration would work perfectly for us. I'm currently tied up, and to be honest, I'm a little more comfortable communicating in writing, especially when discussing technical details in English.
+
+Would you mind if we finalized everything here? I think we only have a few details left to confirm, and I'm happy to answer any questions straight away. 😊","",""
+"262706220073222144","namibj","2026-12-15T18:35:20.2450000+00:00","Maybe dual Xeon Gold 6142 with 256 GB DDR4-2400?
+I'm not at the warehouse so I can't promise you any exact NICs, but there are plenty and I'd look for you with a short list of usable common ones.","",""
+"1582315611235688552","lip09287","2026-12-15T18:39:59.0760000+00:00","The dual Xeon Gold 6142 with 256 GB would be more than sufficient for the traffic generator!
+For the receiving server, the only CPU constraint is SHA-NI support. An AMD EPYC or an Intel Ice Lake Xeon, even a Silver 4310, would be suitable candidates. We don't need anywhere near 256 GB of RAM.
+Regarding NICs, here's a short list in order of preference for the receiver:
+- Intel X710-DA2
+- Intel E810-XXVDA2
+- Intel X520-DA2 (82599), subject to timestamp verification
+The traffic generator can use any compatible 10GbE NIC.
+A direct 10G DAC connection between the two machines, separate management connectivity and enabled IOMMU would be ideal.
+I can handle all the software configuration and hardware timestamp verification remotely.
+Thanks again for looking into this, I really appreciate it!","",""
+"262706220073222144","namibj","2026-12-15T18:42:44.9370000+00:00","I'll have to ask about Ice Lake/EPYC. Chances should be good about one that's about Zen 3 or equivalently recent.
+
+We're looking at about 150€ base rate (plus applicable VAT) plus what you need from me beyond plugging them together and booting a USB-stick image you provided (and setting the mentioned BIOS options).
+Add maybe 30~50€ (depending on what hardware with SHA-NI I can find) per day after the first?","",""
+"262706220073222144","namibj","2026-12-15T18:43:50.1260000+00:00","The RAM comes with memory bandwidth. If you need less I can get you a discount due to less labor of populating and less risk of it rejecting a DIMM once booting.","",""
+"1582315611235688552","lip09287","2026-12-15T18:44:08.9420000+00:00","Thanks for the clarification! I really appreciate your willingness to arrange everything.
+
+I must admit the initial setup cost is a little higher than I had anticipated, particularly considering that I'm conducting this research independently and entirely self-funded.
+
+Since we would only need the machines for a single day and I can handle all the software preparation and configuration myself, would there be any flexibility on the initial rate?
+
+I'm also happy to work around your existing schedule and available hardware to minimize the effort on your side.
+
+If we can find a mutually comfortable arrangement, I'd be very happy to proceed.","",""
+"1582315611235688552","lip09287","2026-12-15T18:46:59.2340000+00:00","In any case, I'm more than happy to work around your availability and existing hardware to make things as straightforward as possible for you.
+
+I can prepare the bootable Linux USB image and handle the entire software configuration remotely, including DPDK, VFIO, hugepages, CPU isolation, hardware timestamp verification and the measurement campaign itself.
+
+Ideally, all I would need from your side is the physical connection between the two machines, separate management connectivity, IOMMU enabled in the BIOS and booting the supplied image.
+
+The dual Xeon Gold 6142 would be perfectly fine as the traffic generator, and a Zen 3 EPYC or equivalent with SHA-NI would be a great candidate for the receiver.
+
+I'm genuinely keen to make this work and happy to adapt to whatever makes the setup easier for you. Really appreciate your help!","",""
+"262706220073222144","namibj","2026-12-15T18:47:21.8730000+00:00","If you're less rushed it can be cheaper.
+
+I've planned to stop by there later this week and if I don't need to move them to the office you save an Uber each way 😄","",""
+"1582315611235688552","lip09287","2026-12-15T18:48:12.6520000+00:00","Hahaha, let's save you the Uber trips then! 😄 Later this week would be perfectly fine for me. I'm happy to work around your schedule, and that would also give me some extra time to prepare and thoroughly verify the bootable image and the entire measurement environment.
+
+Which day were you thinking of?","",""
+"262706220073222144","namibj","2026-12-15T18:48:50.9920000+00:00","Thursday likely. 
+Not tomorrow.","",""
+"1582315611235688552","lip09287","2026-12-15T18:49:48.2540000+00:00","Thursday would be perfect for me, more than happy with that! No rush at all. Thanks again for making this possible! 😊","",""
+"262706220073222144","namibj","2026-12-15T18:51:03.1110000+00:00","It'd be great if the image could ""dial home"" e.g. via tailscale for example, though I can of course run a few commands/script from a ready-made live system if you'd prefer such. (I'm not _that_ expensive hourly.)","",""
+"1582315611235688552","lip09287","2026-12-15T18:52:30.0420000+00:00","Hahaha, I'll try to keep your typing to a minimum then! 
+Tailscale sounds perfect. I'll aim to prepare a bootable image that automatically connects both machines through their management interfaces, leaving the dedicated 10G link untouched for the measurements.
+I'll also prepare a short fallback script just in case.
+Can I assume UEFI boot and DHCP with outbound Internet access on both management interfaces?
+Ideally, all you'll need to do is plug everything in, boot the machines and grab a coffee!","",""
+"262706220073222144","namibj","2026-12-15T18:53:04.4900000+00:00","Given this, do you believe we'll come to an agreement on the pricing side? (Are you outside the EU? Does the boss write you a regular business invoice or do you require differently?)","",""
+"262706220073222144","namibj","2026-12-15T18:57:21.2750000+00:00","Yeah UEFI manually configured to use the USB stick with maximum boot priority.
+I'll add you a couple hundred GB of SAS  SSD each in case you want something that's not the bootable USB stick. Or I just download your image onto the SSD from a live USB directly out of the Internet, might be easier, I'm not sure yet; though I assume either should work regardless.","",""
+"262706220073222144","namibj","2026-12-15T18:57:44.4450000+00:00","And yeah DHCP with Internet access.","",""
+"1582315611235688552","lip09287","2026-12-15T18:59:42.8390000+00:00","Absolutely! I'm confident we'll find an agreement on the pricing side, especially with the flexibility around Thursday.
+I'm based in Italy, within the EU, and I'm conducting this research independently. A standard invoice in my personal name as a private individual would be perfectly fine. I can provide all the necessary billing details privately.
+UEFI boot from USB sounds great, and having a couple hundred GB of SAS SSD storage on each machine would be extremely helpful for storing the experimental data locally.
+I can prepare the image accordingly. Whatever makes the deployment easier for you is fine with me.
+Just let me know the revised total for Thursday when you have a chance. I'm genuinely looking forward to getting this running! Perfect! That's exactly what I needed to know. I'll prepare the image with automatic DHCP configuration and Tailscale connectivity through the management interfaces, keeping the dedicated 10GbE link exclusively for testing.
+One last question for the bootable image, will Secure Boot be enabled or disabled?
+Everything is coming together nicely!","",""
+"262706220073222144","namibj","2026-12-15T19:04:56.2510000+00:00","And just to check: these are very common Intel 10G SFP+ NICs, right?","",""
+"262706220073222144","namibj","2026-12-15T19:05:08.9730000+00:00","I'll disable secure boot.","",""
+"1582315611235688552","lip09287","2026-12-15T19:08:26.6350000+00:00","Yes, exactly! Standard Intel 10GbE SFP+ network cards. Nothing exotic or custom-made.
+The Intel X710-DA2 would be my first choice for the receiver, while the X520-DA2 would be perfectly fine for the traffic generator. An E810-XXVDA2 running at 10GbE would also be an option.
+The important requirement for the receiver is hardware RX/TX timestamping through DPDK, which I can verify remotely.
+UEFI with Secure Boot disabled is perfect. The additional SAS SSDs would be very welcome too!
+I'll prepare everything to make the setup as straightforward as possible for you. Thanks again","",""
+"262706220073222144","namibj","2026-12-15T19:14:31.0380000+00:00","There's probably a new enough Intel there, the manager didn't know off the top of his head rn.","",""
+"262706220073222144","namibj","2026-12-15T19:15:12.3840000+00:00","And I'm confirmed for the warehouse on Thursday.","",""

@@ -208,6 +208,33 @@ Please let me know if there are any questions.
 Pinned a message.
 
 
+[2026-12-15 3:27 a.m.] maryam069069
+Hi Leo, thank you for the update!
+
+Our RV32E design (1x1 slot) passed precheck 1.8.2 without any errors or warnings. With precheck 1.8.3, Magic reported 35,994 DRC violations. Since the precheck 1.8.3 image still uses PDK 18519922, I reran it with PDK 354ca965 using PDK_ROOT, and all 34,778 MSLOTMT.1 violations are gone without any changes to our GDS.
+
+Both standard and CoB prechecks completed successfully with exit code 0. KLayout DRC, density, and antenna checks are all clean, and the CoB pad mask matches.
+
+I also checked the coordinates of the remaining 1,216 Magic DRC violations. They are all located in the IO pad region, with none in the core:
+
+- Subcell abutment/overlap: 864
+- Via4 width: 210
+- Via3 width: 130
+- M1.2b: 12
+
+Are these known issues? Is it okay to upload our GDS as it is?
+
+Thank you for your help!
+
+
+[2026-12-15 6:49 a.m.] namibj
+Upload and if it's clean online you're good.
+
+
+[2026-12-15 7:04 a.m.] mole99
+Started a thread.
+
+
 ==============================================================
-Exported 25 message(s)
+Exported 28 message(s)
 ==============================================================

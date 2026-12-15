@@ -264,7 +264,29 @@ As mentioned before, there won't be any deadline extensions so get your design u
 "1170784850874220707","fossify_37988","2026-12-14T19:12:11.9480000+00:00","I have a ton of fly credits I can yeet at this as well as the computer that is still idle. The offer is also open to anyone else if you need to make it in before the deadline.","",""
 "211112896833257472","archit3ch","2026-12-14T19:40:37.9740000+00:00","pro tip: fork ngspice. you know you want to","",""
 "220639106915368960","tholin","2026-12-14T22:08:22.8480000+00:00","I had this idea for chip art a few weeks ago and thought it was incredible and my artist friend thought it was incredible, so here we are.
-Got those layouts on my mind!","2026-12_media/Screenshot_2026-12-14_22-38-18.541-F7DF1.png,2026-12_media/Screenshot_2026-12-14_22-38-29.901-0E770.png","❤️ (2)"
+Got those layouts on my mind!","2026-12_media/Screenshot_2026-12-14_22-38-18.541-F7DF1.png,2026-12_media/Screenshot_2026-12-14_22-38-29.901-0E770.png","❤️ (3)"
 "220639106915368960","tholin","2026-12-14T22:09:11.6420000+00:00","I'm currently trying to get this to pass DRC as the primary ""color"" used here is Poly2","",""
 "220639106915368960","tholin","2026-12-14T22:09:47.1020000+00:00","That alone does not violate DRC, you can have large surfaces of Poly2, but they'll block Dummy_COMP generation so the associated density rule fails.","",""
 "1170784850874220707","fossify_37988","2026-12-14T22:43:31.7240000+00:00","im trying to introduce as little new code to the world as is possible 😂","",""
+"384390069412429834","polyfractal","2026-12-14T23:58:33.4390000+00:00","fwiw I threw Opus at an ngspice fork like 6mo ago, managed to get 2-4x speedup on some problems. It basically implemented some of the functionality in commercial spice sims like extracting unrelated logic cones and simulating them in parallel.
+
+I don't have the code because it was at $job and I couldn't take it when I left... but I can attest that it's doable and a decent gain in speed (and same simulation results for set I was testing on). Probably even easier/better/faster with the current crop of LLMs","",""
+"220639106915368960","tholin","2026-12-15T01:01:23.8430000+00:00","Passed DRC and precheck on the platform, so its on the submission now","2026-12_media/image-B5F24.png",""
+"1170784850874220707","fossify_37988","2026-12-15T02:06:05.4190000+00:00","In parallel, do you mean using vector processing?","",""
+"384390069412429834","polyfractal","2026-12-15T02:44:33.4890000+00:00","more threads/cores. vanilla ngspice tends to get bogged down crunching on only a few threads. it's been a minute so my recollection is hazy, but iirc only the BSIM4 steps can run in parallel, the solver / time stepping is all single threaded","",""
+"384390069412429834","polyfractal","2026-12-15T02:46:46.1850000+00:00","(only helps for circuits large enough to benefit of course, and if you just need to spam a bunch of monte carlo sims then multiprocessing is fine)","",""
+"384390069412429834","polyfractal","2026-12-15T02:49:52.2730000+00:00","also tested LTSpice and it was notably faster than stock ngspice too. free but windows/mac-only","",""
+"262706220073222144","namibj","2026-12-15T06:47:59.5400000+00:00","Xyce can run in parallel there's a good solver option but poorly documented. 
+
+I can share loads more after 40C3.","",""
+"262706220073222144","namibj","2026-12-15T06:48:22.7870000+00:00","Also license bans usage for ASICs 🙁","","😩 (1)"
+"709384666909507634","egorxe","2026-12-15T11:52:42.9260000+00:00","I'm happy to share that first samples of our 3.3V Run2 chip (Naxos) based on gf180mcu_as_sc_mcu7t3v3 SCL by @Tholin and 1024x8 gf180mcu_ocd_ip_sram by @Tim Edwards seem to work. For now only basic tests were performed, but the VexRiscv-based Caravel core is able to execute code from the external flash without errors, which means that the cells and SRAMs are functioning properly. Thanks to respective authors!","","🎉 (6)"
+"220639106915368960","tholin","2026-12-15T11:53:54.4920000+00:00","Can you try shining a flashlight (phone flashlight works) directly onto the die and see if yours crashes also?","",""
+"709384666909507634","egorxe","2026-12-15T11:55:32.2970000+00:00","I'll pass it to the persons performing the tests and share the result with you.","",""
+"384390069412429834","polyfractal","2026-12-15T17:18:19.7840000+00:00","oh wow, didn't know that. welp","",""
+"928368481601208320","rjwalters","2026-12-15T17:37:45.4010000+00:00","I also wrote a rust/simd spice clone last year and also had a CEO overrule release as open source... Let's do again?
+
+(spice) https://github.com/2AMLogic/capsaicin
+(icarus/verilator) https://github.com/2AMLogic/iapyx
+
+I would be grateful for your suggestions and ideas @BreakingTaps","",""
