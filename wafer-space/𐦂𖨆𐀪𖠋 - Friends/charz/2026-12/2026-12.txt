@@ -18,6 +18,95 @@ After: 2026-11-30 11:59 p.m.
 Before: 2027-01-01 12:00 a.m.
 ==============================================================
 
+[2026-12-15 10:44 p.m.] carlfk
+@Lip there is a characterization being fabbed on run 3 that will be delivered in a few months.
+
+
+[2026-12-15 10:45 p.m.] carlfk
+as a starting project, I have a few TT (tiny tapepout) chips - each has 50+ projects
+
+
+[2026-12-15 10:46 p.m.] carlfk
+one chip can sit in a test bed and grammatically enable each project
+
+
+[2026-12-15 10:47 p.m.] carlfk
+the TT dev board might be all that is needed and is the obvious starting point for setting up automated testing
+
+
+[2026-12-15 10:49 p.m.] lip09287
+Absolutely, Carl! Starting with the TT dev board makes perfect sense. Having multiple ASICs with 50+ selectable projects each gives us a fascinating opportunity to develop a reproducible automated testing framework.
+I'd be happy to handle the Python automation, project selection, stimulus generation, data acquisition and comparison between simulation and physical results.
+We could start with a single well-documented project, validate the methodology, then progressively expand across the available designs and determine which measurements require additional instrumentation.
+Ultimately, we could use this work to help improve simulation accuracy and SPICE models, and have a working framework ready when the Run 3 characterization chip arrives.
+Which TT chips and dev board revisions do you currently have available?
+
+
+[2026-12-15 10:57 p.m.] carlfk
+https://ps1.fpgas.online/fpgas/tt21.html
+
+
+[2026-12-15 10:57 p.m.] carlfk
+bottom of that page has https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC
+
+{Embed}
+https://tinytapeout.com/chips/tt06/tt_um_kianV_rv32ima_uLinux_SoC
+910 KianV uLinux SoC - Tiny Tapeout
+A RISC-V ASIC that can boot μLinux.
+2026-12_media/social-preview-A754F
+
+
+[2026-12-15 10:57 p.m.] carlfk
+which is the super cool TT project that boots linux
+
+
+[2026-12-15 10:58 p.m.] carlfk
+I also hooked up the TT FPGA board and a tang nano 20k but Ill remove those in a few hours
+
+
+[2026-12-15 10:58 p.m.] carlfk
+feel free to stomp around - now or later
+
+
+[2026-12-15 10:59 p.m.] carlfk
+if you some how crash and brick thie whole thing, that will be good to know how it can fail
+
+
+[2026-12-15 11:01 p.m.] carlfk
+all the projects on that TT chip https://tinytapeout.com/chips/tt06/
+
+{Embed}
+https://tinytapeout.com/chips/tt06/
+Tiny Tapeout 6 - Tiny Tapeout
+238 designs, closed 2024-04-19
+
+{Reactions}
+💯
+
+[2026-12-15 11:33 p.m.] lip09287
+Carl, your timing suggestion has already led to something interesting!
+
+We tested both FPGA boards. On the TT FPGA, with the clock configured at 1 Hz, we observed a period consistent with 1.001 seconds across five acquisition runs.
+
+We found a possible explanation in the PIO implementation, made a prediction, and verified it against 47 additional transitions. All 47 were consistent with the prediction.
+
+Could we capture CLK and one toggling output simultaneously on an oscilloscope to investigate this further?
+
+Thanks again for making these boards available!
+
+
+[2026-12-16 12:12 a.m.] carlfk
+proably? 😄  I will be at ps1 in 30 min or so
+
+
+[2026-12-16 12:12 a.m.] carlfk
+what time zone are you in and how many hours do you expect to be awake today?
+
+
+[2026-12-16 6:00 a.m.] lip09287
+’ll be awake for another 16 hours or so. Are you still at PS1? If the TT FPGA is still hooked up, could we capture CLK and one of the outputs that follows it on the Rigol at the same time, with the clock set to 1 Hz? A 20-second CSV from both channels would help us check whether the 1.001 s period is already present on CLK. If you’ve left, we can do it next time. Thanks!
+
+
 ==============================================================
-Exported 0 message(s)
+Exported 16 message(s)
 ==============================================================

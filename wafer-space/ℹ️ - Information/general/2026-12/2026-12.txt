@@ -1166,13 +1166,13 @@ I can share loads more after 40C3.
 Also license bans usage for ASICs 🙁
 
 {Reactions}
-😩
+😩 (2)
 
 [2026-12-15 11:52 a.m.] egorxe
 I'm happy to share that first samples of our 3.3V Run2 chip (Naxos) based on gf180mcu_as_sc_mcu7t3v3 SCL by @Tholin and 1024x8 gf180mcu_ocd_ip_sram by @Tim Edwards seem to work. For now only basic tests were performed, but the VexRiscv-based Caravel core is able to execute code from the external flash without errors, which means that the cells and SRAMs are functioning properly. Thanks to respective authors!
 
 {Reactions}
-🎉 (6)
+🎉 (11)
 
 [2026-12-15 11:53 a.m.] tholin
 Can you try shining a flashlight (phone flashlight works) directly onto the die and see if yours crashes also?
@@ -1186,6 +1186,84 @@ I'll pass it to the persons performing the tests and share the result with you.
 oh wow, didn't know that. welp
 
 
+[2026-12-15 5:37 p.m.] rjwalters
+I also wrote a rust/simd spice clone last year and also had a CEO overrule release as open source... Let's do again?
+
+(spice) https://github.com/2AMLogic/capsaicin
+(icarus/verilator) https://github.com/2AMLogic/iapyx
+
+I would be grateful for your suggestions and ideas @BreakingTaps
+
+
+[2026-12-15 11:42 p.m.] polyfractal
+tbh I don't remember a lot of details 😕  We had a specific (and slow) set of circuits that we were trying to simulate/optimize, so we kinda just started from "ngspice is single-threaded at these critical regions, can we speed it up by using techniques from industry?" sort of prompting and worked from there. The main thing that let it hillclimb effectively was having a good harness that would compare performance and accuracy against stock ngspice across a variety of circuits
+
+{Reactions}
+👍
+
+[2026-12-16 1:42 a.m.] fossify_37988
+ditto on xyce - is the way to go if you're doing ASICs and designed specifically for that purpose
+
+
+[2026-12-16 1:43 a.m.] fossify_37988
+Currently figuring out how to use Dakota to be able to run massive numbers of analog sims, both for MC and optimization
+
+
+[2026-12-16 2:00 a.m.] fossify_37988
+Claude Duet has already started finding a topology with values that are very similar to the one I optimized by hand.for an experiment with piezo pickups. It takes a fair bit of guidance and supervision still. Very fast at finding the pareto front together with an optimizer once all the necessary constraints are stated properly. It's quite expensive compared to the cost of running the optimizer though, so IG figuring out how to get the LLM to stop trying to hack on it on its own would be the next step and offload as much as possible to the optimizer
+
+
+[2026-12-16 6:44 a.m.] .dmv
+Was a couple months ago, but I found it much easier to have it generate an optimizer rather than trying to optimize the problem, and then operate the optimizer in a feedback loop. That is, I posited that such a topology as I needed must exist, and guided it on writing the sampling and evaluation function, then the AWS harness to have it run in the most cost efficient parallel version. As usual, the LLM are very good at writing basic software, recovering from error conditions, and describing a problem. That Lean math, for example. They don't reason from principles, but are happy to spend all your tokens on pretending to.
+
+
+[2026-12-16 6:45 a.m.] fossify_37988
+Yeah. I'd rather use a world class optimizer than hoping it vibe codes one from scratch
+
+{Reactions}
+👍
+
+[2026-12-16 6:47 a.m.] fossify_37988
+A good optimizer is much, much cheaper to run than an LLM and Dakota is already set up to do most of the kinds of problems you want in electronics, with search methods that should be faster than random sampling
+
+
+[2026-12-16 6:48 a.m.] fossify_37988
+I optimized the design I'm experimenting with by hand so I already had a sense of what kinds of things to look for, and the LLM gets the general structure right and the optimizer can very quickly converge on values that I had already anticipated
+
+
+[2026-12-16 6:49 a.m.] fossify_37988
+Being able to do "what-if" with thousands of potential topologies in a few hours is actually incredible.
+
+
+[2026-12-16 6:50 a.m.] archit3ch
+I read the relevant section and it says you cannot use it to manufacture chips. Considering most of us here are fabless, would it even apply?
+
+
+[2026-12-16 6:51 a.m.] fossify_37988
+ask your lawyer
+
+
+[2026-12-16 6:51 a.m.] fossify_37988
+us contract law is a fricken nightmare
+
+
+[2026-12-16 6:52 a.m.] archit3ch
+I don't use LTSpice for this project (and would rather write my own simulator). 🤷
+
+
+[2026-12-16 6:54 a.m.] fossify_37988
+I suspect it makes sense to operate on a principle of "dont make life difficult for WS team and especially not globalfoundries"
+
+
+[2026-12-16 7:09 a.m.] namibj
+Ok you can design ASICs.
+But they can't tape out.
+
+
+[2026-12-16 7:09 a.m.] namibj
+(or at least you can't tape them out)
+
+
 ==============================================================
-Exported 233 message(s)
+Exported 250 message(s)
 ==============================================================
