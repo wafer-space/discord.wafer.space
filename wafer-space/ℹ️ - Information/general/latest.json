@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-16T09:04:13.7510105+00:00",
+  "exportedAt": "2026-12-16T19:53:49.3824072+00:00",
   "messages": [
     {
       "id": "1577392671536840715",
@@ -9128,7 +9128,1817 @@
       "reactions": [],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1582688509636907100",
+      "type": "Reply",
+      "timestamp": "2026-12-16T09:19:05.628+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Tholin We do not observe any impact of lighting on the CPU operations. At least simple core tests like UART output in the loop continue to function without problems, no matter how close the flashlight LED is to the chip surface.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "220639106915368960",
+          "name": "tholin",
+          "discriminator": "0000",
+          "nickname": "Tholin",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582365082091004026",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582692992618074205",
+      "type": "Default",
+      "timestamp": "2026-12-16T09:36:54.454+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Tholin  BTW, what exactly do you mean by the core crash? Did you observe FF flips or some logic cell failures?",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "220639106915368960",
+          "name": "tholin",
+          "discriminator": "0000",
+          "nickname": "Tholin",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582693651816124460",
+      "type": "Default",
+      "timestamp": "2026-12-16T09:39:31.619+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It stopped executing code",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582698525458829344",
+      "type": "Reply",
+      "timestamp": "2026-12-16T09:58:53.586+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros used in one of our chips' peripherals appear  broken. The current theory is that there are hold violations somewhere around these srams because the gf180mcu_ocd_ip_sram liberty files use timing from the foundry 5V macros at 3.3V. It looks like the 1 ns hold margin we’ve used to compensate for such problems wasn’t enough here. I recommend everyone using gf180mcu_ocd_ip_sram pay very close attention to timing, because liberty data could not be trusted for now. We’re going to replace the 512x8 macros in our Run 3 design with 1024x8, which functions properly in our current one.  1024x8 uses exactly the same liberty timing values as 512x8, which is also obviously incorrect but probably a bit closer to reality.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDE2C",
+            "code": "grimacing",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f62c-CE43C.svg"
+          },
+          "count": 3,
+          "users": [
+            {
+              "id": "442884160105742336",
+              "name": "glaxus_",
+              "discriminator": "0000",
+              "nickname": "glaxus",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/5-E9BDB.png"
+            },
+            {
+              "id": "691780627338625077",
+              "name": "rebelmike",
+              "discriminator": "0000",
+              "nickname": "RebelMike",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+            },
+            {
+              "id": "1170784850874220707",
+              "name": "fossify_37988",
+              "discriminator": "0000",
+              "nickname": "Christopher",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3-FB033.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "messageId": "1582364781921304620",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582700929700859998",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:08:26.802+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Why \"obviously incorrect\" ?  AFAIK the periphery circuitry for all those SRAM is identical ... so it decodes the same number of adress lines even if it doesn't use all of them, so I wouldn't expect the hold times to be different really (especially since hold time would be dictated mostly by the input latches, so even with higher bitline and wordline capacitance, I wouldn't expect those to change).",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582703031794016341",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:16:47.98+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Unfortunately I'm not sure there is any proper test harness even taped out to get more significant data. Just connecting SRAM to IO doesn't really allow very precise measure because the IO get in the way in hard to de-embedd ways. The way I overcame that in my own sram testing is having registers before/after as well as pass-through path to allow calibration/de-embed of the test harness itself.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582704177228943462",
+      "type": "Reply",
+      "timestamp": "2026-12-16T10:21:21.073+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Foundry SRAMs use 5V transistors and OCD use 3.3V ones, so there should be very significant difference at 3.3V. Or am I wrong and the peripheral circuitry in the ocd SRAMs is the same as fd?",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "596068704471482370",
+          "name": "246tnt",
+          "discriminator": "0000",
+          "nickname": "tnt",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582700929700859998",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582705175674753078",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:25:19.121+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "What I meant is if the hold is wrong for 512x8, then it's also wrong fro 1024x8. I expect the size to make no difference to the hold timings.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582705891570884650",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:28:09.804+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "And so if one works and the other not, that seems more like chance than anything else and simply switching to the 1024x8 wouldn't guarantee anything.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582706311391617076",
+      "type": "Reply",
+      "timestamp": "2026-12-16T10:29:49.897+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Ok, you're probably right here.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "596068704471482370",
+          "name": "246tnt",
+          "discriminator": "0000",
+          "nickname": "tnt",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582705175674753078",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582707168812077057",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:33:14.322+00:00",
+      "timestampEdited": "2026-12-16T10:34:22.812+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Sure, switching will not guarantee anything, but with very short time before the next tapeout and with no other observable issues with these SRAMs (reverified power connections in the GDS, nearby registers work, GL sim works, etc) that's the only thing I can do right now which makes more sense to me than to rerun exactly the same circuitry of the block as in R2. Just wanted to share my thoughts, if anyone else is using 512x8 ocd srams we'll see if it works for them.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "596068704471482370",
+              "name": "246tnt",
+              "discriminator": "0000",
+              "nickname": "tnt",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582708507835113583",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:38:33.57+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Seems we only had 128x8 on TT ( which checked out fine AFAICT ), so I can't provide data on that.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582708814203850753",
+      "type": "Default",
+      "timestamp": "2026-12-16T10:39:46.614+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "We do have some weird behavior with the 3v3 cell library but seems other people project using it worked out fine so might be unrelated to the SCL itself.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582729582417809469",
+      "type": "Default",
+      "timestamp": "2026-12-16T12:02:18.142+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Less than 24 hours, good luck guys \uD83E\uDEE1",
+      "author": {
+        "id": "509798510170865675",
+        "name": "essen__",
+        "discriminator": "0000",
+        "nickname": "Essen",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/80e086280c9caadd9c05998c3254c9a9-25B3D.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83E\uDEE1",
+          "code": "\uD83E\uDEE1",
+          "isAnimated": false,
+          "imageUrl": "2026-12_media/1fae1-B19DE.svg"
+        }
+      ]
+    },
+    {
+      "id": "1582744019006390432",
+      "type": "Default",
+      "timestamp": "2026-12-16T12:59:40.093+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "> Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros used in one of our chips' peripherals appear  broken. The current theory is that there are hold violations somewhere around these srams because the gf180mcu_ocd_ip_sram liberty files use timing from the foundry 5V macros at 3.3V.\n@Egor Lukyanchenko how did you find this out? What percentage of SRAMs did it affect? I'm heavily relying on the OCD macros so this makes me very nervous!",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "709384666909507634",
+          "name": "egorxe",
+          "discriminator": "0000",
+          "nickname": "Egor Lukyanchenko",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3-FB033.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582746436234121310",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:09:16.405+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Do you think it’s hold of the inputs to the SRAM that’s the issue? Trying to decide whether to quickly hack the lib file and if so exactly what to change!",
+      "author": {
+        "id": "691780627338625077",
+        "name": "rebelmike",
+        "discriminator": "0000",
+        "nickname": "RebelMike",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/2764-A3D25.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1448906074462617702",
+              "name": "jtemplet",
+              "discriminator": "0000",
+              "nickname": "Jessica Templet",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/aa0188d97b14266c3babcb7517e3321c-D0795.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582746558418387098",
+      "type": "Reply",
+      "timestamp": "2026-12-16T13:09:45.536+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "For us, it affects all 3 chips tested to date, and the situation does not improve with different VDD levels. But please note that the exact hold hyposesis is very preliminary and is based on half a day's testing of a macro without specific testing access. It still might be, for example, an SCL issue or a design error which we have not found yet. But in any case, you can’t rely on the liberty timing values because they did not come from any kind of characterization and are just values for the foundry macros.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC40",
+            "code": "eyes",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f440-6C64D.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "442884160105742336",
+              "name": "glaxus_",
+              "discriminator": "0000",
+              "nickname": "glaxus",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/5-E9BDB.png"
+            },
+            {
+              "id": "509798510170865675",
+              "name": "essen__",
+              "discriminator": "0000",
+              "nickname": "Essen",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/80e086280c9caadd9c05998c3254c9a9-25B3D.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "442884160105742336",
+          "name": "glaxus_",
+          "discriminator": "0000",
+          "nickname": "glaxus",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/5-E9BDB.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582744019006390432",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582747233810391082",
+      "type": "Reply",
+      "timestamp": "2026-12-16T13:12:26.562+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "In our case I suspect that SRAM is actually outputting data too fast and violates the hold requirements for the FFs latching it's outputs. But again, this is a very preliminary theory, no way to tell for now.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "691780627338625077",
+          "name": "rebelmike",
+          "discriminator": "0000",
+          "nickname": "RebelMike",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582746436234121310",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582747479684808745",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:13:25.183+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Ah ok, that would potentially make sense that the clock to out might be faster",
+      "author": {
+        "id": "691780627338625077",
+        "name": "rebelmike",
+        "discriminator": "0000",
+        "nickname": "RebelMike",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582747638795866326",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:14:03.118+00:00",
+      "timestampEdited": "2026-12-16T17:11:39.359+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Here's what I'm trying:\n```\n+set sram_clk_pins [get_pins -quiet *u_prim/CLK]\n+if { [llength $sram_clk_pins] > 0 } {\n+    puts \"\\[INFO] Setting 1.5 ns hold uncertainty on [llength $sram_clk_pins] SRAM CLK pins...\"\n+    set_clock_uncertainty -hold 1.5 $sram_clk_pins\n+}\n+\n```",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582747695087358064",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:14:16.539+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Egor Lukyanchenko Oh, by hold time I thought you meant the address/data required hold time at the input of the SRAM. Not that the output of the SRAM were switching too fast.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "709384666909507634",
+          "name": "egorxe",
+          "discriminator": "0000",
+          "nickname": "Egor Lukyanchenko",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3-FB033.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582748324790800438",
+      "type": "Reply",
+      "timestamp": "2026-12-16T13:16:46.672+00:00",
+      "timestampEdited": "2026-12-16T13:20:24.609+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, but the actual hold values of the SRAM are also an unknown here. But in our case the failure is more likely due to the early SRAM output than to due to the early input.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "596068704471482370",
+          "name": "246tnt",
+          "discriminator": "0000",
+          "nickname": "tnt",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582747695087358064",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582748329635217493",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:16:47.827+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "TBH that's something that I don't really agree how OpenSTA works ( or at least \"worked\", given new features you can make better liberty now ).  It assumes that the \"clock-to-out\" of the fast corner is the amount of time the old data will stay valid ... but that's IMHO wrong.  That data represent how long it will take for the next data to appear and be ready to capture ... but it says nothing about how long the old data will stays and especially for a SRAM where there is a \"precharge\" / reset cycle, the old data could disappear way faster than that ...",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582748797191327829",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:18:39.301+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "In more recent OpenSTA the liberty file can now specify a distinct \"retaining\" specification that specifies this but it's not commonly in use yet ( I'm not even sure if the OpenSTA in librelane supports it yet ).",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582749089425260615",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:19:48.975+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "This is an issue I faced when making timing files for my ROM. The old data would disappear _way_ before the new data was valid but you could only specify one number ... in the end it was possible to fudge it with `min/max` but it was a bit of a hack the new `retaining` spec is a much better way to specify this.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDD14",
+            "code": "thinking",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f914-15707.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "709384666909507634",
+              "name": "egorxe",
+              "discriminator": "0000",
+              "nickname": "Egor Lukyanchenko",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3-FB033.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582749308393095300",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:20:41.181+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Related issue : https://github.com/parallaxsw/OpenSTA/issues/310",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582750354167046248",
+      "type": "Reply",
+      "timestamp": "2026-12-16T13:24:50.513+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "And then that also makes more sense that (1) the 3.3v be way faster than the 5v one  and (2) that 1024 one would be slower since the increased bit line capacitance would affect the clock-to-out most likely.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "709384666909507634",
+          "name": "egorxe",
+          "discriminator": "0000",
+          "nickname": "Egor Lukyanchenko",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3-FB033.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582748324790800438",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582750554868944970",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:25:38.364+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, that was my reasoning as well.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582751853589037250",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:30:48.003+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is that clock uncertainty change @glaxus is proposing a reasonable way to attempt a fix?",
+      "author": {
+        "id": "691780627338625077",
+        "name": "rebelmike",
+        "discriminator": "0000",
+        "nickname": "RebelMike",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "442884160105742336",
+          "name": "glaxus_",
+          "discriminator": "0000",
+          "nickname": "glaxus",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/5-E9BDB.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582753192893096027",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:36:07.318+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "If the issue is as we suspect it to be, It should help I think. set_timing_derate might also help.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582754141523148873",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:39:53.489+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Interesting we didn't see any issue in the TT tile which uses 128x8 and then directly has a FF at its output (although it's a SCL from the foundry, not the 3v3 one ).",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/2764-A3D25.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1448906074462617702",
+              "name": "jtemplet",
+              "discriminator": "0000",
+              "nickname": "Jessica Templet",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/aa0188d97b14266c3babcb7517e3321c-D0795.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582754319936266362",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:40:36.026+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@RebelMike Well it's \"reasonable\" but global ... it will affect everything including a lot that doesn't need it.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "691780627338625077",
+          "name": "rebelmike",
+          "discriminator": "0000",
+          "nickname": "RebelMike",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582754637436420118",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:41:51.724+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "If I had such a design, I think what I'd try is add the `retain` entry to the liberty file and make it something small like 1 or 2 ns and then re-run STA on the final design and see what it spits out.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582754827774206014",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:42:37.104+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Ah ok, I doubt I can add 1.5ns of hold buffer to everything without causing problems.",
+      "author": {
+        "id": "691780627338625077",
+        "name": "rebelmike",
+        "discriminator": "0000",
+        "nickname": "RebelMike",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582754911546900525",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:42:57.077+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@tnt do you mean it would affect a lot more than the SRAMs? I set this line to just affect SRAM pins: `set sram_clk_pins [get_pins -quiet *u_prim/CLK]`",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "596068704471482370",
+          "name": "246tnt",
+          "discriminator": "0000",
+          "nickname": "tnt",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582756279988789319",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:48:23.339+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "But the clock pin is connected to the global clock which is the same net used everywhere else ... so I'm not convinced that command will have a local effect.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582756417708888135",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:48:56.174+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "TBH I'm never sure if a command did what I think it does until I check the report and see if the timings were applied where I intended ...",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "442884160105742336",
+              "name": "glaxus_",
+              "discriminator": "0000",
+              "nickname": "glaxus",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/5-E9BDB.png"
+            },
+            {
+              "id": "709384666909507634",
+              "name": "egorxe",
+              "discriminator": "0000",
+              "nickname": "Egor Lukyanchenko",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/3-FB033.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582756978642395237",
+      "type": "Reply",
+      "timestamp": "2026-12-16T13:51:09.911+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It probably would, but if you're using 3.3V SCL, which is also characterized only in simulation, it would not harm to have a large margin as long as you can spare these 1.5ns.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC40",
+            "code": "eyes",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f440-6C64D.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "442884160105742336",
+              "name": "glaxus_",
+              "discriminator": "0000",
+              "nickname": "glaxus",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/5-E9BDB.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "442884160105742336",
+          "name": "glaxus_",
+          "discriminator": "0000",
+          "nickname": "glaxus",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/5-E9BDB.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582754911546900525",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582758325207048252",
+      "type": "Default",
+      "timestamp": "2026-12-16T13:56:30.957+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hold violations is the stuff of nightmares...",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "⬆️",
+            "code": "arrow_up",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/2b06-8CE23.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "509798510170865675",
+              "name": "essen__",
+              "discriminator": "0000",
+              "nickname": "Essen",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/80e086280c9caadd9c05998c3254c9a9-25B3D.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582763385391546471",
+      "type": "Default",
+      "timestamp": "2026-12-16T14:16:37.399+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Running a spice sim on one of the sram would also give an idea of how the `Q` output looks like",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582767384987566133",
+      "type": "Default",
+      "timestamp": "2026-12-16T14:32:30.977+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Ok let me try and dig up the Xyce config to make it run fast; consider getting an extraction under way with just enough parasitics involved.\nAnd if at all possible figure out how to `.nodeset` everything into an initial state so the solver doesn't have to try and find a fixed point first before it can try a transient.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582767900182446121",
+      "type": "Default",
+      "timestamp": "2026-12-16T14:34:33.809+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It'll probably take less than a day, and if one were to run librelane speculatively with actually reasonable timing files to get some candidate GDS's, it might actually work out to pick the fitting GDS once Xyce did work.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582768575943282843",
+      "type": "Default",
+      "timestamp": "2026-12-16T14:37:14.923+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "No need to parasitic. We want a bound of how _fast_ it can possibly go, so it's best to not include parasitics.",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582774011157414030",
+      "type": "Reply",
+      "timestamp": "2026-12-16T14:58:50.779+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "For me UIC with some transient time spent in reset to steady everything often works better than DC calculations in Xyce.",
+      "author": {
+        "id": "709384666909507634",
+        "name": "egorxe",
+        "discriminator": "0000",
+        "nickname": "Egor Lukyanchenko",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/3-FB033.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582767384987566133",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582774599064748173",
+      "type": "Default",
+      "timestamp": "2026-12-16T15:01:10.947+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I find that ramping up VCC also works. Because then, initial point is 0V for everything \uD83D\uDE05",
+      "author": {
+        "id": "596068704471482370",
+        "name": "246tnt",
+        "discriminator": "0000",
+        "nickname": "tnt",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/88d17af9d19ab43565b0c46751ef7d12-DFEE5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE05",
+          "code": "sweat_smile",
+          "isAnimated": false,
+          "imageUrl": "2026-12_media/1f605-42B43.svg"
+        }
+      ]
+    },
+    {
+      "id": "1582779807832346845",
+      "type": "Reply",
+      "timestamp": "2026-12-16T15:21:52.814+00:00",
+      "timestampEdited": "2026-12-16T15:21:59.145+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "\"hold\"ing my breath for those calcs \uD83D\uDE02",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDD23",
+            "code": "rofl",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f923-5854E.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "509798510170865675",
+              "name": "essen__",
+              "discriminator": "0000",
+              "nickname": "Essen",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/80e086280c9caadd9c05998c3254c9a9-25B3D.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582767900182446121",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE02",
+          "code": "joy",
+          "isAnimated": false,
+          "imageUrl": "2026-12_media/1f602-168C5.svg"
+        }
+      ]
+    },
+    {
+      "id": "1582790912357171322",
+      "type": "Reply",
+      "timestamp": "2026-12-16T16:06:00.339+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Xyce has _many_ options for DC calculations.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "709384666909507634",
+          "name": "egorxe",
+          "discriminator": "0000",
+          "nickname": "Egor Lukyanchenko",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3-FB033.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1582774011157414030",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582791429300682853",
+      "type": "Default",
+      "timestamp": "2026-12-16T16:08:03.588+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "(note: I can only help by grabbing Xyce config stuff; I would theoretically have compute but I'm going to be asleep and busy with $dayjob for most of the remaining deadline time, so it's ill-advised for me to be running them on my workstation.)",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582792725860852128",
+      "type": "Default",
+      "timestamp": "2026-12-16T16:13:12.712+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yeah I basically have no time between now and the deadline, so I've just stuck `set_clock_uncertainty -hold 1.5 $clocks` in the sdc file and I'll see if the builds pass or not",
+      "author": {
+        "id": "691780627338625077",
+        "name": "rebelmike",
+        "discriminator": "0000",
+        "nickname": "RebelMike",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1582803796613013636",
+      "type": "Default",
+      "timestamp": "2026-12-16T16:57:12.185+00:00",
+      "timestampEdited": "2026-12-16T16:57:31.073+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@RebelMike for what it's worth, what I sent above worked for me and I have a fairly high utilization. I ended up having a single 50 ps setup violation somewhere else in the design but I think that's moreso from seed jitter than anything else.",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f44d-27259.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "691780627338625077",
+              "name": "rebelmike",
+              "discriminator": "0000",
+              "nickname": "RebelMike",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "691780627338625077",
+          "name": "rebelmike",
+          "discriminator": "0000",
+          "nickname": "RebelMike",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/49aaff687e56f04e7bbdedf0077bab75-7DDB4.png"
+        }
+      ],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 250
+  "messageCount": 300
 }

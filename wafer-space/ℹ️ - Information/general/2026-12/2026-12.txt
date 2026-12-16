@@ -1264,6 +1264,238 @@ But they can't tape out.
 (or at least you can't tape them out)
 
 
+[2026-12-16 9:19 a.m.] egorxe
+@Tholin We do not observe any impact of lighting on the CPU operations. At least simple core tests like UART output in the loop continue to function without problems, no matter how close the flashlight LED is to the chip surface.
+
+
+[2026-12-16 9:36 a.m.] egorxe
+@Tholin  BTW, what exactly do you mean by the core crash? Did you observe FF flips or some logic cell failures?
+
+
+[2026-12-16 9:39 a.m.] tholin
+It stopped executing code
+
+
+[2026-12-16 9:58 a.m.] egorxe
+Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros used in one of our chips' peripherals appear  broken. The current theory is that there are hold violations somewhere around these srams because the gf180mcu_ocd_ip_sram liberty files use timing from the foundry 5V macros at 3.3V. It looks like the 1 ns hold margin we’ve used to compensate for such problems wasn’t enough here. I recommend everyone using gf180mcu_ocd_ip_sram pay very close attention to timing, because liberty data could not be trusted for now. We’re going to replace the 512x8 macros in our Run 3 design with 1024x8, which functions properly in our current one.  1024x8 uses exactly the same liberty timing values as 512x8, which is also obviously incorrect but probably a bit closer to reality.
+
+{Reactions}
+😬 (3)
+
+[2026-12-16 10:08 a.m.] 246tnt
+Why "obviously incorrect" ?  AFAIK the periphery circuitry for all those SRAM is identical ... so it decodes the same number of adress lines even if it doesn't use all of them, so I wouldn't expect the hold times to be different really (especially since hold time would be dictated mostly by the input latches, so even with higher bitline and wordline capacitance, I wouldn't expect those to change).
+
+
+[2026-12-16 10:16 a.m.] 246tnt
+Unfortunately I'm not sure there is any proper test harness even taped out to get more significant data. Just connecting SRAM to IO doesn't really allow very precise measure because the IO get in the way in hard to de-embedd ways. The way I overcame that in my own sram testing is having registers before/after as well as pass-through path to allow calibration/de-embed of the test harness itself.
+
+
+[2026-12-16 10:21 a.m.] egorxe
+Foundry SRAMs use 5V transistors and OCD use 3.3V ones, so there should be very significant difference at 3.3V. Or am I wrong and the peripheral circuitry in the ocd SRAMs is the same as fd?
+
+
+[2026-12-16 10:25 a.m.] 246tnt
+What I meant is if the hold is wrong for 512x8, then it's also wrong fro 1024x8. I expect the size to make no difference to the hold timings.
+
+
+[2026-12-16 10:28 a.m.] 246tnt
+And so if one works and the other not, that seems more like chance than anything else and simply switching to the 1024x8 wouldn't guarantee anything.
+
+
+[2026-12-16 10:29 a.m.] egorxe
+Ok, you're probably right here.
+
+
+[2026-12-16 10:33 a.m.] egorxe
+Sure, switching will not guarantee anything, but with very short time before the next tapeout and with no other observable issues with these SRAMs (reverified power connections in the GDS, nearby registers work, GL sim works, etc) that's the only thing I can do right now which makes more sense to me than to rerun exactly the same circuitry of the block as in R2. Just wanted to share my thoughts, if anyone else is using 512x8 ocd srams we'll see if it works for them.
+
+{Reactions}
+👍
+
+[2026-12-16 10:38 a.m.] 246tnt
+Seems we only had 128x8 on TT ( which checked out fine AFAICT ), so I can't provide data on that.
+
+
+[2026-12-16 10:39 a.m.] 246tnt
+We do have some weird behavior with the 3v3 cell library but seems other people project using it worked out fine so might be unrelated to the SCL itself.
+
+
+[2026-12-16 12:02 p.m.] essen__
+Less than 24 hours, good luck guys 🫡
+
+
+[2026-12-16 12:59 p.m.] glaxus_
+> Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros used in one of our chips' peripherals appear  broken. The current theory is that there are hold violations somewhere around these srams because the gf180mcu_ocd_ip_sram liberty files use timing from the foundry 5V macros at 3.3V.
+@Egor Lukyanchenko how did you find this out? What percentage of SRAMs did it affect? I'm heavily relying on the OCD macros so this makes me very nervous!
+
+
+[2026-12-16 1:09 p.m.] rebelmike
+Do you think it’s hold of the inputs to the SRAM that’s the issue? Trying to decide whether to quickly hack the lib file and if so exactly what to change!
+
+{Reactions}
+❤️
+
+[2026-12-16 1:09 p.m.] egorxe
+For us, it affects all 3 chips tested to date, and the situation does not improve with different VDD levels. But please note that the exact hold hyposesis is very preliminary and is based on half a day's testing of a macro without specific testing access. It still might be, for example, an SCL issue or a design error which we have not found yet. But in any case, you can’t rely on the liberty timing values because they did not come from any kind of characterization and are just values for the foundry macros.
+
+{Reactions}
+👀 (2)
+
+[2026-12-16 1:12 p.m.] egorxe
+In our case I suspect that SRAM is actually outputting data too fast and violates the hold requirements for the FFs latching it's outputs. But again, this is a very preliminary theory, no way to tell for now.
+
+
+[2026-12-16 1:13 p.m.] rebelmike
+Ah ok, that would potentially make sense that the clock to out might be faster
+
+
+[2026-12-16 1:14 p.m.] glaxus_
+Here's what I'm trying:
+```
++set sram_clk_pins [get_pins -quiet *u_prim/CLK]
++if { [llength $sram_clk_pins] > 0 } {
++    puts "\[INFO] Setting 1.5 ns hold uncertainty on [llength $sram_clk_pins] SRAM CLK pins..."
++    set_clock_uncertainty -hold 1.5 $sram_clk_pins
++}
++
+```
+
+
+[2026-12-16 1:14 p.m.] 246tnt
+@Egor Lukyanchenko Oh, by hold time I thought you meant the address/data required hold time at the input of the SRAM. Not that the output of the SRAM were switching too fast.
+
+
+[2026-12-16 1:16 p.m.] egorxe
+Yes, but the actual hold values of the SRAM are also an unknown here. But in our case the failure is more likely due to the early SRAM output than to due to the early input.
+
+
+[2026-12-16 1:16 p.m.] 246tnt
+TBH that's something that I don't really agree how OpenSTA works ( or at least "worked", given new features you can make better liberty now ).  It assumes that the "clock-to-out" of the fast corner is the amount of time the old data will stay valid ... but that's IMHO wrong.  That data represent how long it will take for the next data to appear and be ready to capture ... but it says nothing about how long the old data will stays and especially for a SRAM where there is a "precharge" / reset cycle, the old data could disappear way faster than that ...
+
+
+[2026-12-16 1:18 p.m.] 246tnt
+In more recent OpenSTA the liberty file can now specify a distinct "retaining" specification that specifies this but it's not commonly in use yet ( I'm not even sure if the OpenSTA in librelane supports it yet ).
+
+
+[2026-12-16 1:19 p.m.] 246tnt
+This is an issue I faced when making timing files for my ROM. The old data would disappear _way_ before the new data was valid but you could only specify one number ... in the end it was possible to fudge it with `min/max` but it was a bit of a hack the new `retaining` spec is a much better way to specify this.
+
+{Reactions}
+🤔
+
+[2026-12-16 1:20 p.m.] 246tnt
+Related issue : https://github.com/parallaxsw/OpenSTA/issues/310
+
+
+[2026-12-16 1:24 p.m.] 246tnt
+And then that also makes more sense that (1) the 3.3v be way faster than the 5v one  and (2) that 1024 one would be slower since the increased bit line capacitance would affect the clock-to-out most likely.
+
+
+[2026-12-16 1:25 p.m.] egorxe
+Yes, that was my reasoning as well.
+
+
+[2026-12-16 1:30 p.m.] rebelmike
+Is that clock uncertainty change @glaxus is proposing a reasonable way to attempt a fix?
+
+
+[2026-12-16 1:36 p.m.] egorxe
+If the issue is as we suspect it to be, It should help I think. set_timing_derate might also help.
+
+
+[2026-12-16 1:39 p.m.] 246tnt
+Interesting we didn't see any issue in the TT tile which uses 128x8 and then directly has a FF at its output (although it's a SCL from the foundry, not the 3v3 one ).
+
+{Reactions}
+❤️
+
+[2026-12-16 1:40 p.m.] 246tnt
+@RebelMike Well it's "reasonable" but global ... it will affect everything including a lot that doesn't need it.
+
+
+[2026-12-16 1:41 p.m.] 246tnt
+If I had such a design, I think what I'd try is add the `retain` entry to the liberty file and make it something small like 1 or 2 ns and then re-run STA on the final design and see what it spits out.
+
+
+[2026-12-16 1:42 p.m.] rebelmike
+Ah ok, I doubt I can add 1.5ns of hold buffer to everything without causing problems.
+
+
+[2026-12-16 1:42 p.m.] glaxus_
+@tnt do you mean it would affect a lot more than the SRAMs? I set this line to just affect SRAM pins: `set sram_clk_pins [get_pins -quiet *u_prim/CLK]`
+
+
+[2026-12-16 1:48 p.m.] 246tnt
+But the clock pin is connected to the global clock which is the same net used everywhere else ... so I'm not convinced that command will have a local effect.
+
+
+[2026-12-16 1:48 p.m.] 246tnt
+TBH I'm never sure if a command did what I think it does until I check the report and see if the timings were applied where I intended ...
+
+{Reactions}
+👍 (2)
+
+[2026-12-16 1:51 p.m.] egorxe
+It probably would, but if you're using 3.3V SCL, which is also characterized only in simulation, it would not harm to have a large margin as long as you can spare these 1.5ns.
+
+{Reactions}
+👀
+
+[2026-12-16 1:56 p.m.] glaxus_
+hold violations is the stuff of nightmares...
+
+{Reactions}
+⬆️
+
+[2026-12-16 2:16 p.m.] 246tnt
+Running a spice sim on one of the sram would also give an idea of how the `Q` output looks like
+
+
+[2026-12-16 2:32 p.m.] namibj
+Ok let me try and dig up the Xyce config to make it run fast; consider getting an extraction under way with just enough parasitics involved.
+And if at all possible figure out how to `.nodeset` everything into an initial state so the solver doesn't have to try and find a fixed point first before it can try a transient.
+
+
+[2026-12-16 2:34 p.m.] namibj
+It'll probably take less than a day, and if one were to run librelane speculatively with actually reasonable timing files to get some candidate GDS's, it might actually work out to pick the fitting GDS once Xyce did work.
+
+
+[2026-12-16 2:37 p.m.] 246tnt
+No need to parasitic. We want a bound of how _fast_ it can possibly go, so it's best to not include parasitics.
+
+
+[2026-12-16 2:58 p.m.] egorxe
+For me UIC with some transient time spent in reset to steady everything often works better than DC calculations in Xyce.
+
+
+[2026-12-16 3:01 p.m.] 246tnt
+I find that ramping up VCC also works. Because then, initial point is 0V for everything 😅
+
+
+[2026-12-16 3:21 p.m.] glaxus_
+"hold"ing my breath for those calcs 😂
+
+{Reactions}
+🤣
+
+[2026-12-16 4:06 p.m.] namibj
+Xyce has _many_ options for DC calculations.
+
+
+[2026-12-16 4:08 p.m.] namibj
+(note: I can only help by grabbing Xyce config stuff; I would theoretically have compute but I'm going to be asleep and busy with $dayjob for most of the remaining deadline time, so it's ill-advised for me to be running them on my workstation.)
+
+
+[2026-12-16 4:13 p.m.] rebelmike
+Yeah I basically have no time between now and the deadline, so I've just stuck `set_clock_uncertainty -hold 1.5 $clocks` in the sdc file and I'll see if the builds pass or not
+
+
+[2026-12-16 4:57 p.m.] glaxus_
+@RebelMike for what it's worth, what I sent above worked for me and I have a fairly high utilization. I ended up having a single 50 ps setup violation somewhere else in the design but I think that's moreso from seed jitter than anything else.
+
+{Reactions}
+👍
+
 ==============================================================
-Exported 250 message(s)
+Exported 300 message(s)
 ==============================================================

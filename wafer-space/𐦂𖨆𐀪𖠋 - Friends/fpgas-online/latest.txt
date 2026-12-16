@@ -1308,6 +1308,342 @@ of course the moment I get that put in place all the other things fall into plac
 ssh -p 4034 videoteam@ps1.fpgas.online
 
 
+[2026-12-16 10:45 a.m.] jtemplet
+it wants a key. here's my public key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIAGhXSPTgdJYpTuzy8noNSl/xcKiKB/bLx9AjlGgjRl jessi-laptop-geshzu
+
+
+[2026-12-16 10:46 a.m.] carlfk
+whats your github username ?
+
+
+[2026-12-16 10:46 a.m.] carlfk
+is that pub key on githb?
+
+
+[2026-12-16 10:49 a.m.] jtemplet
+JessicaTemplet and I am adding it now one sec
+
+
+[2026-12-16 10:52 a.m.] carlfk
+```(labsmore) videoteam@jaguar:~$ ssh-import-id gh:JessicaTemplet 
+2026-12-16 05:51:42,228 INFO [0] SSH keys [Authorized]
+2026-12-16 05:51:42,228 ERROR No matching keys found for [gh:JessicaTemplet]
+```
+
+
+[2026-12-16 10:52 a.m.] carlfk
+try ssh again, I added that with vim
+
+
+[2026-12-16 10:53 a.m.] carlfk
+prolly did it right, but that other thing is so easy
+
+
+[2026-12-16 10:55 a.m.] jtemplet
+I'm in! the scope isn't showing up on jaguar though, lsusb doesn't see a rigol. is it plugged into a different box?
+
+
+[2026-12-16 10:56 a.m.] carlfk
+lol - yes, it is plugged int to the pi while I figured out the janky networking to get you to the box that made sense
+
+
+[2026-12-16 10:57 a.m.] carlfk
+if you hurryt ytou can see ie before I move it back here.
+
+
+[2026-12-16 10:57 a.m.] jtemplet
+lol makes sense. want to move the scope usb over to jaguar, or should I hop onto the pi? I've got binaries for either
+
+
+[2026-12-16 11:04 a.m.] carlfk
+scope and TT FPGA on jaguar now
+
+
+[2026-12-16 11:05 a.m.] carlfk
+scope turned on for extra usefulness
+
+
+[2026-12-16 11:10 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/rn_image_picker_lib_temp_a2b09ebb-09cc-430-A641F.jpg
+
+
+[2026-12-16 11:10 a.m.] carlfk
+you have sudo privs - apt install or whatever you want
+
+
+[2026-12-16 11:11 a.m.] jtemplet
+it works!! first remote grab: 12.0 ns at half height. what are the switches set to right now? if they're all off that's within 0.5 ns of the prediction (11.5)
+
+
+[2026-12-16 11:11 a.m.] carlfk
+all switches are off
+
+
+[2026-12-16 11:11 a.m.] carlfk
+and \o/
+
+
+[2026-12-16 11:11 a.m.] carlfk
+let me see if I can find the microptyhon to turn on the switches
+
+
+[2026-12-16 11:11 a.m.] carlfk
+I'm pretty sure that is a thing
+
+
+[2026-12-16 11:12 a.m.] jtemplet
+that bench is amazing. is that a die on the big screen? and I love that the top monitor is literally showing the scope I just talked to lol
+
+
+[2026-12-16 11:12 a.m.] jtemplet
+all off: measured 12.0 ns, predicted 11.5. within 4%!! and yes, with the dip switches off the rp2040 can drive ui_in, something like tt.ui_in.value = 0b00111100 for all 4 selects (names vary by sdk version). then we could sweep all 16 automatically
+
+
+[2026-12-16 11:14 a.m.] carlfk
+ui_in = 0b00010011
+
+
+[2026-12-16 11:14 a.m.] carlfk
+tmux a
+
+
+[2026-12-16 11:14 a.m.] carlfk
+join my tmux session for >>> fun
+
+
+[2026-12-16 11:16 a.m.] carlfk
+ah, I see your tt.ui_in.value = 0b00111100  trying that...
+
+
+[2026-12-16 11:16 a.m.] jtemplet
+uh oh, the board just reset and loaded tt_um_waferspace_vga_screensaver. was that you or did I bump something? I'll keep my hands off the >>> until you say
+
+
+[2026-12-16 11:17 a.m.] carlfk
+lol
+
+
+[2026-12-16 11:17 a.m.] carlfk
+I still see the same curve on the scope.. so I assume ...
+
+
+[2026-12-16 11:17 a.m.] carlfk
+ddoh!
+
+
+[2026-12-16 11:18 a.m.] carlfk
+I coneteced to a different TT board I forbot was hooked up
+
+
+[2026-12-16 11:19 a.m.] jtemplet
+lol that explains the screensaver. too many tt boards, the best kind of problem
+
+
+[2026-12-16 11:20 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/rn_image_picker_lib_temp_d79b434d-9328-4bb-C7C63.jpg
+
+
+[2026-12-16 11:23 a.m.] jtemplet
+oh that's so cool, the tt logo on the little screen! love that it's just living on the shelf. whenever you feel like it, I'd love to sweep the fpga board, but no rush
+
+
+[2026-12-16 11:26 a.m.] jtemplet
+And I take that back Apollo has decided he needs to go outside which results in the rest deciding they need also bb in 20 minutes
+
+
+[2026-12-16 11:26 a.m.] carlfk
+kk
+
+
+[2026-12-16 11:35 a.m.] urish
+Wild!
+
+
+[2026-12-16 11:39 a.m.] carlfk
+swell,  I have control of the inputs, but it stopped the clock
+
+
+[2026-12-16 11:45 a.m.] jtemplet
+Okay sorry about that.
+
+
+[2026-12-16 11:48 a.m.] jtemplet
+looks like the mode change stopped the 1 Hz auto clock. I think it's tt.clock_project_PWM(1000) to restart it, then tt.ui_in.value = 0b00111100 and I'll grab
+
+
+[2026-12-16 11:48 a.m.] carlfk
+> tt.clock_project_PWM(1)
+> ttboard.demoboard: Clocking at 1Hz using PIO clock
+
+
+[2026-12-16 11:49 a.m.] carlfk
+from ttboard.mode import RPMode
+
+
+[2026-12-16 11:49 a.m.] carlfk
+tt.mode = RPMode.ASIC_RP_CONTROL
+
+
+[2026-12-16 11:51 a.m.] carlfk
+I have like 20 tabs with bits and bits here and there...
+
+
+[2026-12-16 11:51 a.m.] carlfk
+I think I need to start the clock
+
+
+[2026-12-16 11:52 a.m.] jtemplet
+grab came back flat, just noise. could you set the trigger sweep to normal? at 1 Hz auto keeps clearing it. also does the scope show pulses right now?
+
+
+[2026-12-16 11:52 a.m.] jtemplet
+this order should do it, mode change stops the clock so clock goes last:
+
+from ttboard.mode import RPMode
+tt.mode = RPMode.ASIC_RP_CONTROL
+tt.ui_in.value = 0b00111100
+tt.clock_project_PWM(1)
+
+then I'll grab. 20 tabs is the true hackerspace experience lol
+
+
+[2026-12-16 11:54 a.m.] carlfk
+success!!!
+
+
+[2026-12-16 11:55 a.m.] carlfk
+tt.ui_in.value = 0b00111100
+tt.ui_in.value = 0
+
+
+[2026-12-16 11:55 a.m.] carlfk
+scope curve changes as expected
+
+
+[2026-12-16 11:55 a.m.] jtemplet
+got a pulse! but it's 12.6 ns, same as all off, so the selects aren't reaching it. what does tt.ui_in.value read back? maybe the dip switches are still winning?
+
+
+[2026-12-16 11:56 a.m.] jtemplet
+perfect! my grab caught it at 0 (12.6 ns, matches all off again). can you leave it on 0b00111100 for a sec so I can grab?
+
+
+[2026-12-16 11:57 a.m.] carlfk
+yes - I will stop touching it
+
+
+[2026-12-16 11:57 a.m.] carlfk
+all yours
+
+
+[2026-12-16 11:58 a.m.] carlfk
+and yes,  there is a random chuck of wafer under the optical microscope.  not that we have any idea what we are looking at, but it is cool art when we aren't doing something real
+
+
+[2026-12-16 11:58 a.m.] jtemplet
+okay maybe touch it one more time lol still getting ~13 ns so I think it's sitting at 0. could you do tt.ui_in.value = 0b00111100 one more time and leave it there for just a few seconds
+
+
+[2026-12-16 11:59 a.m.] carlfk
+why me doing it and not you?
+
+
+[2026-12-16 12:00 p.m.] jtemplet
+lmao good point
+
+
+[2026-12-16 12:00 p.m.] carlfk
+lol - a: because your network eats my packets.
+
+
+[2026-12-16 12:04 p.m.] jtemplet
+1469 bytes of pure sabotage
+
+
+[2026-12-16 12:04 p.m.] carlfk
+lol
+
+
+[2026-12-16 12:05 p.m.] carlfk
+oh my.. I was affriad it was 5 already.. .that must have been when I unplugged my server
+
+
+[2026-12-16 12:05 p.m.] jtemplet
+ok if I just up-arrow in window 1 and rerun whatever started the repl? and um its 6
+
+
+[2026-12-16 12:06 p.m.] carlfk
+mpremote connect id:ebdfe6625a854331
+
+
+[2026-12-16 12:06 p.m.] carlfk
+connect to the fpga tt
+
+
+[2026-12-16 12:06 p.m.] carlfk
+^d will re-run the micropython start.py (or whatever it is called) which basically reboots the board
+
+
+[2026-12-16 12:07 p.m.] carlfk
+at bash prompt $ mpremote connect id:ebdfe6625a854331
+
+
+[2026-12-16 12:07 p.m.] carlfk
+you need all that other stuff you did above
+
+
+[2026-12-16 12:08 p.m.] carlfk
+let me cut paste what I am talking about to test...
+
+
+[2026-12-16 12:09 p.m.] carlfk
+yeas ,your lines fro above get things working
+
+
+[2026-12-16 12:09 p.m.] carlfk
+well... wait... the clock is being weird
+
+
+[2026-12-16 12:09 p.m.] carlfk
+it may not like 1 or something
+
+
+[2026-12-16 12:10 p.m.] jtemplet
+ah ctrl+d, that explains the reboot. maybe try tt.clock_project_PWM(1000)? 1 Hz made it fall back to the PIO clock, and 1 kHz gives the scope lots of pulses anyway
+
+
+[2026-12-16 12:11 p.m.] jtemplet
+I have to go get ready for the day, but this was so fun. if you have time later we can finish the sweep. already got all off at 12.0 ns vs 11.5 predicted, so it's working!
+
+
+[2026-12-16 12:12 p.m.] carlfk
+im not sure what is going on.  maybe 1 took the scope so long I gave up
+
+
+[2026-12-16 12:13 p.m.] carlfk
+Ill leave this hooked up and go home/
+
+
+[2026-12-16 12:15 p.m.] jtemplet
+sounds good, thank you for setting all this up! I'll poke at the clock later and try 1000 instead of 1. get home safe
+
+
+[2026-12-16 5:53 p.m.] lip09287
+Regarding the oscilloscope: Carl could we confirm whether this same instrument can also be made available for tomorrow's measurements?
+Could you please provide its exact model, bandwidth, channel count, probe configuration and calibration status?
+The goal is to coordinate the hardware, instrumentation and access in one place, with no unnecessary duplication or separate arrangements.
+
+
+[2026-12-16 5:54 p.m.] lip09287
+excuse me, hi guys
+
+
 ==============================================================
-Exported 245 message(s)
+Exported 324 message(s)
 ==============================================================
