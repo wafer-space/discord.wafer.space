@@ -540,3 +540,31 @@ The goal is to coordinate the hardware, instrumentation and access in one place,
 "443147704126668801","carlfk","2026-12-16T22:53:49.5160000+00:00","ssh -p 4034 videoteam@ps1.fpgas.online","",""
 "443147704126668801","carlfk","2026-12-16T22:54:15.5010000+00:00","What is your github or launcpad username so I can pull a public key?","",""
 "443147704126668801","carlfk","2026-12-16T23:00:14.5370000+00:00","Rigol Technologies,DS1102E","",""
+"443147704126668801","carlfk","2026-12-17T06:00:55.7060000+00:00","@Lip what I quickly gathered from late night journey of discovery https://github.com/CarlFK/tt-tt-ta-sc-timing/wiki/tt_fpga","",""
+"1582315611235688552","lip09287","2026-12-17T06:35:48.9140000+00:00","Thanks, Carl! This is really helpful. I’ll review the notes before our session with Jessica at 8. I appreciate you taking the time to document everything!","",""
+"1582315611235688552","lip09287","2026-12-17T06:40:23.5280000+00:00","I’ve reviewed the wiki, thanks! Just one detail to confirm before we start: the wiki mentions OUT3, while our current probe is connected to OUT2 (XOR). I assume we’ll keep OUT2 for the initial sweep with Jessica and try the 1 kHz clock as discussed yesterday.","",""
+"1448906074462617702","jtemplet","2026-12-17T07:03:00.7140000+00:00","Good morning sorry I am late updated the rust grabber on jaguar for today:
+• -c 1,2 grabs both channels from the same acquisition, one csv (X,CH1,CH2) plus the CH1→CH2 delay at the 50% rising edge. CH2 has to be switched on at the scope for that
+• flat traces now say ""WARNING: flat trace, no pulse captured"" instead of giving a fake width
+• json now has the sample interval
+without -c 1,2 it works exactly like before","",""
+"443147704126668801","carlfk","2026-12-17T07:37:48.1500000+00:00","good catch .. yes, out2.","",""
+"1582315611235688552","lip09287","2026-12-17T07:49:11.1820000+00:00","Good morning, Jessica! No worries at all. Excellent update — simultaneous two-channel acquisition, flat-trace detection and the sample interval are exactly what we needed for today's measurements.
+Thanks both! We'll preserve the raw CSV and JSON files for independent analysis.","",""
+"443147704126668801","carlfk","2026-12-17T08:13:49.5540000+00:00","Ill be to ps1 in 10 to 12 hours.  sounds like you want the 2nd channel hooked to something?  clock is my guess","",""
+"1582315611235688552","lip09287","2026-12-17T08:51:19.5490000+00:00","Yes, exactly! CH1 on OUT2 and CH2 on the clock.
+We've already successfully collected 31 physical captures remotely, with pulse widths around 12 ns. We've also successfully generated all five New Five FPGA bitstreams.
+When you're at PS1, it would be great to arrange the remaining probe connections for DDF, Silicon Sovereign and the New Five candidates, so we can run the remaining measurements autonomously.
+Thanks, Carl!","",""
+"443147704126668801","carlfk","2026-12-17T09:20:57.8450000+00:00","is this an ok place to hook the probe for clock","",""
+"443147704126668801","carlfk","2026-12-17T09:21:00.0770000+00:00","","2026-12_media/image-4F7B5.png",""
+"443147704126668801","carlfk","2026-12-17T09:21:20.2800000+00:00","https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FTinyTapeout%2Ftt-demo-pcb","",""
+"443147704126668801","carlfk","2026-12-17T09:25:10.5360000+00:00","https://github.com/TinyTapeout/tt-demo-pcb","",""
+"1582315611235688552","lip09287","2026-12-17T09:28:54.0420000+00:00","Yes, Carl! J9 on ext_project_clk looks suitable, provided JP1 is closed and it carries the actual project clock (GPIO16 on the RP2350).
+CH1 on OUT2 and CH2 on J9, ideally with a 10× probe and a short ground connection.
+That should give us exactly the reference we need for simultaneous timing measurements. Thanks again for your help!","",""
+"443147704126668801","carlfk","2026-12-17T09:41:10.4460000+00:00","3:30 - I'm off to bed.  +8 = 11 and then 2 or so hours to get to PS1 = 12 hours from now.","",""
+"262706220073222144","namibj","2026-12-17T09:45:03.8180000+00:00","Also DM me any particular BIOS flags/options you want me to flip/confirm for your latency targets to be more hopeful.","",""
+"443147704126668801","carlfk","2026-12-17T09:46:16.8990000+00:00","I personally don't know such details - I will leave it to the people doing the tests (you!) to figure out appropriate tests","",""
+"443147704126668801","carlfk","2026-12-17T09:46:36.8700000+00:00","I understand the goal - make the simulations better and know how much to trust them","",""
+"443147704126668801","carlfk","2026-12-17T09:49:30.8890000+00:00","I see I can cut some jumpers on the back of the board to disconnect the 7 segment LEDs - I will likely do that eventually so let me know if that would help","",""

@@ -1660,6 +1660,99 @@ What is your github or launcpad username so I can pull a public key?
 Rigol Technologies,DS1102E
 
 
+[2026-12-17 6:00 a.m.] carlfk
+@Lip what I quickly gathered from late night journey of discovery https://github.com/CarlFK/tt-tt-ta-sc-timing/wiki/tt_fpga
+
+{Embed}
+https://github.com/CarlFK/tt-tt-ta-sc-timing/wiki/tt_fpga
+tt_fpga
+cascading latency with taps. Contribute to CarlFK/tt-tt-ta-sc-timing development by creating an account on GitHub.
+2026-12_media/tt-tt-ta-sc-timing-0514B
+
+
+[2026-12-17 6:35 a.m.] lip09287
+Thanks, Carl! This is really helpful. I’ll review the notes before our session with Jessica at 8. I appreciate you taking the time to document everything!
+
+
+[2026-12-17 6:40 a.m.] lip09287
+I’ve reviewed the wiki, thanks! Just one detail to confirm before we start: the wiki mentions OUT3, while our current probe is connected to OUT2 (XOR). I assume we’ll keep OUT2 for the initial sweep with Jessica and try the 1 kHz clock as discussed yesterday.
+
+
+[2026-12-17 7:03 a.m.] jtemplet
+Good morning sorry I am late updated the rust grabber on jaguar for today:
+• -c 1,2 grabs both channels from the same acquisition, one csv (X,CH1,CH2) plus the CH1→CH2 delay at the 50% rising edge. CH2 has to be switched on at the scope for that
+• flat traces now say "WARNING: flat trace, no pulse captured" instead of giving a fake width
+• json now has the sample interval
+without -c 1,2 it works exactly like before
+
+
+[2026-12-17 7:37 a.m.] carlfk
+good catch .. yes, out2.
+
+
+[2026-12-17 7:49 a.m.] lip09287
+Good morning, Jessica! No worries at all. Excellent update — simultaneous two-channel acquisition, flat-trace detection and the sample interval are exactly what we needed for today's measurements.
+Thanks both! We'll preserve the raw CSV and JSON files for independent analysis.
+
+
+[2026-12-17 8:13 a.m.] carlfk
+Ill be to ps1 in 10 to 12 hours.  sounds like you want the 2nd channel hooked to something?  clock is my guess
+
+
+[2026-12-17 8:51 a.m.] lip09287
+Yes, exactly! CH1 on OUT2 and CH2 on the clock.
+We've already successfully collected 31 physical captures remotely, with pulse widths around 12 ns. We've also successfully generated all five New Five FPGA bitstreams.
+When you're at PS1, it would be great to arrange the remaining probe connections for DDF, Silicon Sovereign and the New Five candidates, so we can run the remaining measurements autonomously.
+Thanks, Carl!
+
+
+[2026-12-17 9:20 a.m.] carlfk
+is this an ok place to hook the probe for clock
+
+
+[2026-12-17 9:21 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/image-4F7B5.png
+
+
+[2026-12-17 9:21 a.m.] carlfk
+https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FTinyTapeout%2Ftt-demo-pcb
+
+
+[2026-12-17 9:25 a.m.] carlfk
+https://github.com/TinyTapeout/tt-demo-pcb
+
+{Embed}
+https://github.com/TinyTapeout/tt-demo-pcb
+GitHub - TinyTapeout/tt-demo-pcb: Demo board for TT04 and beyond
+Demo board for TT04 and beyond. Contribute to TinyTapeout/tt-demo-pcb development by creating an account on GitHub.
+2026-12_media/tt-demo-pcb-2C584
+
+
+[2026-12-17 9:28 a.m.] lip09287
+Yes, Carl! J9 on ext_project_clk looks suitable, provided JP1 is closed and it carries the actual project clock (GPIO16 on the RP2350).
+CH1 on OUT2 and CH2 on J9, ideally with a 10× probe and a short ground connection.
+That should give us exactly the reference we need for simultaneous timing measurements. Thanks again for your help!
+
+
+[2026-12-17 9:41 a.m.] carlfk
+3:30 - I'm off to bed.  +8 = 11 and then 2 or so hours to get to PS1 = 12 hours from now.
+
+
+[2026-12-17 9:45 a.m.] namibj
+Also DM me any particular BIOS flags/options you want me to flip/confirm for your latency targets to be more hopeful.
+
+
+[2026-12-17 9:46 a.m.] carlfk
+I personally don't know such details - I will leave it to the people doing the tests (you!) to figure out appropriate tests
+
+
+[2026-12-17 9:46 a.m.] carlfk
+I understand the goal - make the simulations better and know how much to trust them
+
+
 ==============================================================
-Exported 328 message(s)
+Exported 345 message(s)
 ==============================================================

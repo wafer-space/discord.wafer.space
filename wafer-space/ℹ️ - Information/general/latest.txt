@@ -1285,6 +1285,8 @@ Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros us
 [2026-12-16 10:08 a.m.] 246tnt
 Why "obviously incorrect" ?  AFAIK the periphery circuitry for all those SRAM is identical ... so it decodes the same number of adress lines even if it doesn't use all of them, so I wouldn't expect the hold times to be different really (especially since hold time would be dictated mostly by the input latches, so even with higher bitline and wordline capacitance, I wouldn't expect those to change).
 
+{Reactions}
+❤️
 
 [2026-12-16 10:16 a.m.] 246tnt
 Unfortunately I'm not sure there is any proper test harness even taped out to get more significant data. Just connecting SRAM to IO doesn't really allow very precise measure because the IO get in the way in hard to de-embedd ways. The way I overcame that in my own sram testing is having registers before/after as well as pass-through path to allow calibration/de-embed of the test harness itself.
@@ -1450,6 +1452,8 @@ hold violations is the stuff of nightmares...
 [2026-12-16 2:16 p.m.] 246tnt
 Running a spice sim on one of the sram would also give an idea of how the `Q` output looks like
 
+{Reactions}
+👆
 
 [2026-12-16 2:32 p.m.] namibj
 Ok let me try and dig up the Xyce config to make it run fast; consider getting an extraction under way with just enough parasitics involved.
@@ -1476,7 +1480,7 @@ I find that ramping up VCC also works. Because then, initial point is 0V for eve
 "hold"ing my breath for those calcs 😂
 
 {Reactions}
-🤣
+🤣 🙄
 
 [2026-12-16 4:06 p.m.] namibj
 Xyce has _many_ options for DC calculations.
@@ -1512,6 +1516,24 @@ Just beware that the solver runs it's own parallelism thread pool per Xyce-mpi-p
 (AI can probably easily figure out the correct `mpirun` invocation for your situation.)
 
 
+[2026-12-17 2:51 a.m.] archit3ch
+in the same-ish boat. a 256x8 SRAM found its way inside my otherwise-analog design. 🫤
+
+transistor-level schematic simulation shows the SRAM switching up to **4.5 times faster** than its Liberty model predicts even at slow/hot 😬
+
+
+[2026-12-17 2:54 a.m.] archit3ch
+can you link it? in the one i found (<https://github.com/Essenceia/tt_gf_ocd_sram_test/blob/main/src/tt_um_essen.v>) the supposed 128x8 is the same 256x8 i'm using, with its high address bit tied low... which i suppose is partially encouraging
+
+
+[2026-12-17 5:37 a.m.] 246tnt
+My bad it's 256x8 but only the first 128x8 are used.
+
+
+[2026-12-17 8:04 a.m.] 0xaef
+It looks like uploads are locked a couple hours before the deadline.. @kris ?
+
+
 ==============================================================
-Exported 304 message(s)
+Exported 308 message(s)
 ==============================================================
