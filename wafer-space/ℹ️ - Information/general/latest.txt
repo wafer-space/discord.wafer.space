@@ -1555,10 +1555,14 @@ unfortunately i'm not much help as i don't deal with the platform 😅
 [2026-12-17 8:52 a.m.] 246tnt
 That's ominous 🤔
 
+{Reactions}
+⬆️
 
 [2026-12-17 8:56 a.m.] mithro_
 More a problem with being a small fish in a big pond
 
+{Reactions}
+👀
 
 [2026-12-17 8:56 a.m.] irfansyah_99806
 It is a problem for us (with @M Taufiqul Huda ) since we have an updated GDS to submit. Many thanks.
@@ -1620,6 +1624,183 @@ or is that using synclotrons ? what even is the difference ?
 wait is synclotron cyclotron but with an american accent ?
 
 
+[2026-12-17 3:50 p.m.] namibj
+I thought it shouldn't be bigger than the foundry 7t 5V one.... Hmmpf.
+
+
+[2026-12-17 3:59 p.m.] namibj
+Compact/affordable high-but-non-relativistic-every ion cannon.
+
+
+[2026-12-17 4:04 p.m.] namibj
+Synchrotron are relativistic ring-style particle accelerators for various purposes, for example as synchrontron light sources, to feed FELs (free electron lasers), or for tasks that require relativistic ion beams.
+
+Things you can do with a cyclotron are for example transmutation via inverse alpha decay or proton capture or even "plain" fusion of beam atom cores with target atom cores.
+
+
+[2026-12-17 4:17 p.m.] jorropo
+oh TIL there is actually a difference
+
+
+[2026-12-17 4:18 p.m.] jorropo
+Youtube keeps feeding me videos about that guy who put firbies and other fun things in his uni synchroton and that looks pretty cool
+
+
+[2026-12-17 4:29 p.m.] jorropo
+I've been working on a flipped-chip design for run4, some months ago I had a chat with people here about this and I do think I can make it happen.
+Dumb question what would be the downsides of not having ESD diodes ? Like let's say I put TVS on my UART lines outside the IC would that be a good enough replacements or are builtin ESD mainly for the IC not destroying itself before you assemble your PCB ?
+
+
+[2026-12-17 4:30 p.m.] jorropo
+Also fun fact, on the 0.5x0.5 preliminary estimations suggest there will be 65% more usable die space, 18% on the 1x1 compared to the ring IO design
+However not fun fact, the usable die space isn't a rectangle anymore, there are the ESD diodes adding obstructions which is fine for logic (the PNR works around them) but not for macros.
+
+
+[2026-12-17 4:33 p.m.] jorropo
+If pads didn't had ESD there would be near 0 cost to flip-chip pads.
+100% of the SI layer would be available.
+Some metal obstructions at 3+ for routing power and signals from the top AL-oxide layer to where they must go
+
+
+[2026-12-17 4:41 p.m.] 246tnt
+You stiff would need drivers ... the signal on the chip are very weak ... driving 10's of femtofarads ... on the outside you gotta drive 10's of picofarads, 1000x more and you need drivers sized for that.
+
+{Reactions}
+👍
+
+[2026-12-17 4:42 p.m.] 246tnt
+And then you need power connections to those drivers sized to take the load.
+
+
+[2026-12-17 4:43 p.m.] jorropo
+I see
+
+
+[2026-12-17 4:45 p.m.] jorropo
+After quick googling it seems to me that ESD diodes are required for pre-PCB assembly steps anyway.
+
+
+[2026-12-17 4:46 p.m.] jorropo
+Also dumb question but to pass wafer.space's rules I must have the wire bond pads even if they are unconnected.
+Would it be reasonable to give me back the 12% of die space on the edge of the IC if I don't use them ? (I understand that means the IC will be incompatible with the wire bonding service)
+
+
+[2026-12-17 4:46 p.m.] 246tnt
+You don't need the wire bond pads if you don't selected the COB option.
+
+{Reactions}
+👌
+
+[2026-12-17 4:46 p.m.] jorropo
+Or should I have a keep-out anyhow because that part of the IC is prone to chipping or something else ?
+
+
+[2026-12-17 4:49 p.m.] jorropo
+Indeed well I just had to remove `--cob` I've got from some copied templates 🤦‍♂️
+
+
+[2026-12-17 4:49 p.m.] jorropo
+ty
+
+
+[2026-12-17 4:58 p.m.] jorropo
+Other question, what if the ESD & driver aren't adjacent to the pad ?
+Turns out the spacing available between two pads is 425µm and that SRAM macro claude downloaded for me is 438µm so I can't place it anywhere.
+
+
+[2026-12-17 4:58 p.m.] jorropo
+Like I would like to bunch the ESD & drivers together so I have more contiguous space.
+
+
+[2026-12-17 5:34 p.m.] namibj
+You don't have to spend a lot of die area on ESD-absorbing structures if you can ensure that the pins never experience ESD events in excess of what the small-area ESD-absorbing structures can handle.
+
+It's possible to assemble and solder chips with almost no ESD tolerance, but it's not going to be on a casual home workbench setup or a generic low-cost PCBA line/fab-house.
+
+I'm not sure what's actually the solution to ESD during die handling (to a degree that let's you basically skip almost all ESD structures for pins that aren't just high-Z CMOS-input-only gate poly, which antenna rules won't allow anyways...)
+
+...So I guess the minimum ESD area spend is given by the antenna rules from the PAD and the connected metal...
+
+
+[2026-12-17 5:34 p.m.] namibj
+Don't need to be physically co-located with the `PAD`-metal.
+
+
+[2026-12-17 5:34 p.m.] jorropo
+oh really good news
+
+
+[2026-12-17 5:34 p.m.] jorropo
+I have a build running with some rotated IO pads
+
+
+[2026-12-17 5:35 p.m.] jorropo
+Here was my previous design, it's unusable too little contiguous space
+
+{Attachments}
+2026-12_media/full05_die_top-FD8CB.png
+
+
+[2026-12-17 5:35 p.m.] jorropo
+I was also able to fit a 5th row by rotating the IO esd + drivers
+
+
+[2026-12-17 5:37 p.m.] jorropo
+Meh there are still power routing inneficiencies.
+The router doesn't like power nets being vertical outside the 90° and 270° IO pads 🤔
+
+
+[2026-12-17 5:38 p.m.] namibj
+Tbf, LVDS is a thing, as are other low voltage IOs with far-end termination (like DDR4's data bus for example).
+
+At low(er) speed those IO standards can get away with much smaller drivers than regular CMOS signaling.
+
+
+[2026-12-17 5:41 p.m.] jorropo
+I don't think a generic solution can target only theses kinds of signals
+
+
+[2026-12-17 5:43 p.m.] jorropo
+here is my latest try ✨ with SRAM macros to prove there is enough room
+I would like the bottom row should have interleaved horizontal IO blocks but I had routing issues.
+
+{Attachments}
+2026-12_media/il05_die_top-4E515.png
+
+
+[2026-12-17 5:43 p.m.] jorropo
+I should line up the io pads on each interleaved row to have a bit more rectangular room
+
+
+[2026-12-17 5:44 p.m.] jorropo
+This is the 0.5x0.5 tile with 500µm BGA, the biggest downside is you get 20 pads rather than 56.
+However you have 4.02mm² of "usable" area rather than 1.73 mm² (it's uncontiguous)
+
+
+[2026-12-17 5:49 p.m.] jorropo
+With via-in-pad technology 350µm should be easy to route on the PCB and that would give 35 contacts on 0.5x0.5 however the contiguous free space gets really bad unless I figure out acceptable ways to move all the IO blocks away from underneath the pads
+Otherwise for larger dies BGA scales `O(n²)` with the dimension rather than edge IO which scales `O(n)` so at 1x1 500µm pitch you get ~80 pads. 1x1 350µm you would get ~154 pads.
+
+
+[2026-12-17 7:47 p.m.] jorropo
+
+
+{Attachments}
+2026-12_media/edge05_die_top-F0D79.png
+
+
+[2026-12-17 7:47 p.m.] jorropo
+new try maybe actually worth using
+
+
+[2026-12-17 7:47 p.m.] jorropo
+not sure about the packing, I should improve my script to pack them closer together
+
+
+[2026-12-17 7:48 p.m.] jorropo
+Alternativelly maybe I should just write off the horizontal bands on the top and bottom still gives 3.25mm² of rectangular usable space
+
+
 ==============================================================
-Exported 329 message(s)
+Exported 365 message(s)
 ==============================================================
