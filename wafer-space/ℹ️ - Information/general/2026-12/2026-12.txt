@@ -1280,7 +1280,7 @@ It stopped executing code
 Another, less cheerful find is that several 512x8 gf180mcu_ocd_ip_sram macros used in one of our chips' peripherals appear  broken. The current theory is that there are hold violations somewhere around these srams because the gf180mcu_ocd_ip_sram liberty files use timing from the foundry 5V macros at 3.3V. It looks like the 1 ns hold margin we’ve used to compensate for such problems wasn’t enough here. I recommend everyone using gf180mcu_ocd_ip_sram pay very close attention to timing, because liberty data could not be trusted for now. We’re going to replace the 512x8 macros in our Run 3 design with 1024x8, which functions properly in our current one.  1024x8 uses exactly the same liberty timing values as 512x8, which is also obviously incorrect but probably a bit closer to reality.
 
 {Reactions}
-😬 (3)
+😬 (4)
 
 [2026-12-16 10:08 a.m.] 246tnt
 Why "obviously incorrect" ?  AFAIK the periphery circuitry for all those SRAM is identical ... so it decodes the same number of adress lines even if it doesn't use all of them, so I wouldn't expect the hold times to be different really (especially since hold time would be dictated mostly by the input latches, so even with higher bitline and wordline capacitance, I wouldn't expect those to change).
@@ -1496,6 +1496,22 @@ Yeah I basically have no time between now and the deadline, so I've just stuck `
 {Reactions}
 👍
 
+[2026-12-16 11:37 p.m.] namibj
+Ahh yeah you need `-linsolv shylu_basker ` in the Xyce cmdline.
+
+
+[2026-12-16 11:39 p.m.] namibj
+I successfully used the `xyce-shylu` AUR at AUR-commit `59e173a63757e21d65311ae59e0968c07644398c`.
+
+
+[2026-12-16 11:41 p.m.] namibj
+Just beware that the solver runs it's own parallelism thread pool per Xyce-mpi-parallelism process!
+
+
+[2026-12-16 11:42 p.m.] namibj
+(AI can probably easily figure out the correct `mpirun` invocation for your situation.)
+
+
 ==============================================================
-Exported 300 message(s)
+Exported 304 message(s)
 ==============================================================
