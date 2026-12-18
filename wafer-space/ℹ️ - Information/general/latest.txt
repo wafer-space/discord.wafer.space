@@ -2409,6 +2409,21 @@ tis power hungry, slow, requires a bunch of overhead and risks being unreliable
 like you can use MOS capacitors for various purposes but usually you're doing it for some kind of small signal analog task or just for energy storage rather than trying to keep data happy on a gate
 
 
+[2026-12-18 12:16 p.m.] namibj
+Tbf, SRAM ist so much worse than DRAM in leakage power and in bitcell size that you could afford a lot of performance degradation for process reasons
+
+
+[2026-12-18 5:45 p.m.] chips4makers
+ECC is also an option but can be implemented higher level, for the SRAM you just need to make the word bigger to account for the redundancy bits.
+The reason TMR for decoders is an option is that if you apply ECC for radiation hardening but you have an event during a write and you write in the wrong address you won't detect that later on with ECC.
+But in the end these are all options provided to the system designer and they have to decide which to use based on the application, e.g. the radiation environment.
+On earth you should not need any of these options for these nodes.
+
+
+[2026-12-18 5:46 p.m.] chips4makers
+BTW, not needing refresh is exactly the reason SRAM exist.
+
+
 ==============================================================
-Exported 503 message(s)
+Exported 506 message(s)
 ==============================================================
