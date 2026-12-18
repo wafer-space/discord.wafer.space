@@ -454,3 +454,46 @@ Otherwise for larger dies BGA scales `O(n²)` with the dimension rather than edg
 "183309006767521792","jorropo","2026-12-17T19:47:10.5680000+00:00","new try maybe actually worth using","",""
 "183309006767521792","jorropo","2026-12-17T19:47:46.2070000+00:00","not sure about the packing, I should improve my script to pack them closer together","",""
 "183309006767521792","jorropo","2026-12-17T19:48:06.7340000+00:00","Alternativelly maybe I should just write off the horizontal bands on the top and bottom still gives 3.25mm² of rectangular usable space","",""
+"442884160105742336","glaxus_","2026-12-17T20:54:18.3560000+00:00","Wanted to share the project I submitted for Run 3 called Fornax (https://github.com/andoorve/fornax). It's a 4-core coprocessor/accelerator. Fingers crossed it works after the chips come back!
+
+ I wanted to build a simple, scalable open-source building block for parallel processing. Scalable both in terms of parallel compute (4 cores per chip + multi-chip networking) and as portable RTL that can be reused on other processes beyond GF180MCU.
+
+ A few highlights:
+ - It runs an extended RV32I + Zfinx (FP32) ISA with custom instructions for per-core 1 KB scratchpads and hardware collectives so cores don't need cache coherence to coordinate.
+ - All 4 cores share a single 1 KB I-cache. When they're at the same PC they run in lockstep via broadcast fetch, but it's not strict SPMD: cores can diverge and run independent paths whenever needed, then re-merge at the same PC or a barrier() (SIMT-ish).
+ - External SDRAM is shared through one controller with a private bank per core, and there's a memory-mapped SPI network interface (lw/sw) to hook multiple chips together through an off-chip switch.
+
+Big shoutout to KianV for the open-source RISC-V components this builds on. Let me know if you want to chat about it all! I think there's a lot more exciting stuff that could be done for the next gen of Fornax and I want to do it in a much more principled manner.","",""
+"169786952432746498","mithro_","2026-12-17T22:57:08.9630000+00:00","","","👀 (1),❤️ (1)"
+"220639106915368960","tholin","2026-12-17T23:33:02.7850000+00:00","This is just like my first full-chip tapeout on GFMPW-0 except I did break the ALU and it made it hardly usable.","",""
+"220639106915368960","tholin","2026-12-17T23:33:18.1260000+00:00","GFMPW-1 I wrote testbenches for EVERYTHING.","",""
+"220639106915368960","tholin","2026-12-17T23:33:26.5930000+00:00","I aimed for 100% instruction opcode coverage and got pretty close","",""
+"262706220073222144","namibj","2026-12-17T23:43:09.5860000+00:00","You can just move the driver circuitry away from the pad itself, if you need the room.","",""
+"183309006767521792","jorropo","2026-12-17T23:43:40.0760000+00:00","here is my latest design","2026-12_media/edge05c_die_top-4F05B.png",""
+"183309006767521792","jorropo","2026-12-17T23:44:03.7690000+00:00","AI really wanted me to add clamp diodes","",""
+"262706220073222144","namibj","2026-12-17T23:44:33.8600000+00:00","It's heavily biased against innovation...","",""
+"183309006767521792","jorropo","2026-12-17T23:45:44.5010000+00:00","meh it made an argument that sounded reasonable.
+I have VSS and VDD in the top left and bottom right corner
+so the drivers in the bottom left and top right halfs have too much resistance to pass HBM 2kV","",""
+"262706220073222144","namibj","2026-12-17T23:46:00.3590000+00:00","(also I have no good idea what the color mapping is, other than than orange-brown is probably top metal.","",""
+"183309006767521792","jorropo","2026-12-17T23:46:02.2200000+00:00","tbh I'm not sure I could check the math but it cost a tiny bit of area in a place I can't use it well anyhow so ¯\_(ツ)_/¯","",""
+"262706220073222144","namibj","2026-12-17T23:46:19.3870000+00:00","Why are you targeting HBM 2kV?","",""
+"183309006767521792","jorropo","2026-12-17T23:46:26.3290000+00:00","Tbh idk","",""
+"183309006767521792","jorropo","2026-12-17T23:46:31.6320000+00:00","it seemed like better than no target ?","",""
+"183309006767521792","jorropo","2026-12-17T23:47:03.1260000+00:00","I'm a bit scared to spend 2k$ on something that come disfunctional (I know that very likely anyhow, how often do I write code that works first try ?)","",""
+"183369635838558209","activexray","2026-12-17T23:52:44.7370000+00:00","Hey everyone! Just saying hello and I'm looking forward to buying a slot for batch 4 for an open-source radio telescope ADC frontend I'm working on 🙂","",""
+"183309006767521792","jorropo","2026-12-17T23:53:29.1930000+00:00","- 🟦 metal4
+- 🟧 metal5
+- 🟩 AL-oxide exposure","",""
+"183309006767521792","jorropo","2026-12-17T23:53:47.5990000+00:00","✨ welcome we're two altho I'm not doing anything as cool as radio astronomy","","❤️ (1)"
+"262706220073222144","namibj","2026-12-18T00:06:25.2610000+00:00","You could fit way more metal5 in...","",""
+"183309006767521792","jorropo","2026-12-18T00:06:37.2950000+00:00","I'm not sure what you mean","",""
+"183309006767521792","jorropo","2026-12-18T00:06:56.9130000+00:00","like to reduce resistance on the inner row of pads ?","",""
+"262706220073222144","namibj","2026-12-18T00:07:08.4690000+00:00","And PDN","",""
+"183309006767521792","jorropo","2026-12-18T00:07:21.8620000+00:00","PDN ?","",""
+"262706220073222144","namibj","2026-12-18T00:07:22.4500000+00:00","What's the pad pitch here (for scale)?","",""
+"183309006767521792","jorropo","2026-12-18T00:07:26.6260000+00:00","500µm","",""
+"183309006767521792","jorropo","2026-12-18T00:07:46.5030000+00:00","My CPU is running a 350µm one, might be finished tomorrow morning","",""
+"183309006767521792","jorropo","2026-12-18T00:08:00.5890000+00:00","This is a 0.5x0.5 tile","",""
+"183309006767521792","jorropo","2026-12-18T00:09:44.8400000+00:00","@namibj what's metal5 used for anyhow ?
+this is created I'm not sure why","2026-12_media/image-59AE4.png",""

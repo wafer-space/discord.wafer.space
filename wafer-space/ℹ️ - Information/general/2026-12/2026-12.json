@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-17T20:46:03.4760168+00:00",
+  "exportedAt": "2026-12-18T00:37:40.0097713+00:00",
   "messages": [
     {
       "id": "1577392671536840715",
@@ -13151,7 +13151,979 @@
       "reactions": [],
       "mentions": [],
       "inlineEmojis": []
+    },
+    {
+      "id": "1583225853364674581",
+      "type": "Default",
+      "timestamp": "2026-12-17T20:54:18.356+00:00",
+      "timestampEdited": "2026-12-17T20:54:38.778+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Wanted to share the project I submitted for Run 3 called Fornax (https://github.com/andoorve/fornax). It's a 4-core coprocessor/accelerator. Fingers crossed it works after the chips come back!\n\n I wanted to build a simple, scalable open-source building block for parallel processing. Scalable both in terms of parallel compute (4 cores per chip + multi-chip networking) and as portable RTL that can be reused on other processes beyond GF180MCU.\n\n A few highlights:\n - It runs an extended RV32I + Zfinx (FP32) ISA with custom instructions for per-core 1 KB scratchpads and hardware collectives so cores don't need cache coherence to coordinate.\n - All 4 cores share a single 1 KB I-cache. When they're at the same PC they run in lockstep via broadcast fetch, but it's not strict SPMD: cores can diverge and run independent paths whenever needed, then re-merge at the same PC or a barrier() (SIMT-ish).\n - External SDRAM is shared through one controller with a private bank per core, and there's a memory-mapped SPI network interface (lw/sw) to hook multiple chips together through an off-chip switch.\n\nBig shoutout to KianV for the open-source RISC-V components this builds on. Let me know if you want to chat about it all! I think there's a lot more exciting stuff that could be done for the next gen of Fornax and I want to do it in a much more principled manner.",
+      "author": {
+        "id": "442884160105742336",
+        "name": "glaxus_",
+        "discriminator": "0000",
+        "nickname": "glaxus",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/5-E9BDB.png"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "GitHub - andoorve/fornax: Fornax — 4-core RV32I + Zfinx FP ASIC c...",
+          "url": "https://github.com/andoorve/fornax",
+          "timestamp": null,
+          "description": "Fornax — 4-core RV32I + Zfinx FP ASIC cluster targeting GF180MCU (wafer.space) - andoorve/fornax",
+          "color": "#1E2327",
+          "thumbnail": {
+            "url": "2026-12_media/fornax-C6327",
+            "width": 1200,
+            "height": 600
+          },
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583256767930835055",
+      "type": "Default",
+      "timestamp": "2026-12-17T22:57:08.963+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "169786952432746498",
+        "name": "mithro_",
+        "discriminator": "0000",
+        "nickname": "Tim 'mithro' Ansell",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/9679bb77da48d47c905b398d98a83780-75B68.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC40",
+            "code": "eyes",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/1f440-6C64D.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "509798510170865675",
+              "name": "essen__",
+              "discriminator": "0000",
+              "nickname": "Essen",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/80e086280c9caadd9c05998c3254c9a9-25B3D.png"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/2764-A3D25.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "183309006767521792",
+              "name": "jorropo",
+              "discriminator": "0000",
+              "nickname": "Jorropo",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "messageId": "1583256697114460313",
+        "channelId": "1413281558407942236",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583265801715187835",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:33:02.785+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "This is just like my first full-chip tapeout on GFMPW-0 except I did break the ALU and it made it hardly usable.",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583265866060136519",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:33:18.126+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "GFMPW-1 I wrote testbenches for EVERYTHING.",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583265901573181552",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:33:26.593+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I aimed for 100% instruction opcode coverage and got pretty close",
+      "author": {
+        "id": "220639106915368960",
+        "name": "tholin",
+        "discriminator": "0000",
+        "nickname": "Tholin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/edae5aadf146133e0448bfb1f0fa91c4-62B19.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583268346822918175",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:43:09.586+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "You can just move the driver circuitry away from the pad itself, if you need the room.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "183309006767521792",
+          "name": "jorropo",
+          "discriminator": "0000",
+          "nickname": "Jorropo",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583177422352683150",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583268474707382413",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:43:40.076+00:00",
+      "timestampEdited": "2026-12-17T23:43:43.282+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "here is my latest design",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [
+        {
+          "id": "1583268474258595923",
+          "url": "2026-12_media/edge05c_die_top-4F05B.png",
+          "fileName": "edge05c_die_top.png",
+          "fileSizeBytes": 40254
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583268346822918175",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583268574083158198",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:44:03.769+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "AI really wanted me to add clamp diodes",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583268700293697598",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:44:33.86+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It's heavily biased against innovation...",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "183309006767521792",
+          "name": "jorropo",
+          "discriminator": "0000",
+          "nickname": "Jorropo",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583268574083158198",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583268996583522346",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:45:44.501+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "meh it made an argument that sounded reasonable.\nI have VSS and VDD in the top left and bottom right corner\nso the drivers in the bottom left and top right halfs have too much resistance to pass HBM 2kV",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269063096795250",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:46:00.359+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "(also I have no good idea what the color mapping is, other than than orange-brown is probably top metal.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269070902395091",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:46:02.22+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "tbh I'm not sure I could check the math but it cost a tiny bit of area in a place I can't use it well anyhow so ¯\\_(ツ)_/¯",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269142906151065",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:46:19.387+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Why are you targeting HBM 2kV?",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "183309006767521792",
+          "name": "jorropo",
+          "discriminator": "0000",
+          "nickname": "Jorropo",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583268996583522346",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269172023140404",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:46:26.329+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Tbh idk",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269194265272322",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:46:31.632+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "it seemed like better than no target ?",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583269326360940728",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:47:03.126+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I'm a bit scared to spend 2k$ on something that come disfunctional (I know that very likely anyhow, how often do I write code that works first try ?)",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583270759181197353",
+      "type": "Default",
+      "timestamp": "2026-12-17T23:52:44.737+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hey everyone! Just saying hello and I'm looking forward to buying a slot for batch 4 for an open-source radio telescope ADC frontend I'm working on \uD83D\uDE42",
+      "author": {
+        "id": "183369635838558209",
+        "name": "activexray",
+        "discriminator": "0000",
+        "nickname": "Kira",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/a367d59d788fdc45d7fbf1c609dfc3cd-309ED.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE42",
+          "code": "slight_smile",
+          "isAnimated": false,
+          "imageUrl": "2026-12_media/1f642-83E8A.svg"
+        }
+      ]
+    },
+    {
+      "id": "1583270945643176040",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:53:29.193+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "- \uD83D\uDFE6 metal4\n- \uD83D\uDFE7 metal5\n- \uD83D\uDFE9 AL-oxide exposure",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583269063096795250",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583271022843527250",
+      "type": "Reply",
+      "timestamp": "2026-12-17T23:53:47.599+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "✨ welcome we're two altho I'm not doing anything as cool as radio astronomy",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "2026-12_media/2764-A3D25.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "183369635838558209",
+              "name": "activexray",
+              "discriminator": "0000",
+              "nickname": "Kira",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "2026-12_media/a367d59d788fdc45d7fbf1c609dfc3cd-309ED.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "183369635838558209",
+          "name": "activexray",
+          "discriminator": "0000",
+          "nickname": "Kira",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/a367d59d788fdc45d7fbf1c609dfc3cd-309ED.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583270759181197353",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274200708288535",
+      "type": "Reply",
+      "timestamp": "2026-12-18T00:06:25.261+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "You could fit way more metal5 in...",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "183309006767521792",
+          "name": "jorropo",
+          "discriminator": "0000",
+          "nickname": "Jorropo",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583270945643176040",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274251182411787",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:06:37.295+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I'm not sure what you mean",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274333466271843",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:06:56.913+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "like to reduce resistance on the inner row of pads ?",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274381935771780",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:07:08.469+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "And PDN",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274438109962391",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:07:21.862+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "PDN ?",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274440576467016",
+      "type": "Reply",
+      "timestamp": "2026-12-18T00:07:22.45+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "What's the pad pitch here (for scale)?",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "183309006767521792",
+          "name": "jorropo",
+          "discriminator": "0000",
+          "nickname": "Jorropo",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583268474707382413",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274458091622532",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:07:26.626+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "500µm",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274541461934141",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:07:46.503+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "My CPU is running a 350µm one, might be finished tomorrow morning",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583274600543027293",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:08:00.589+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "This is a 0.5x0.5 tile",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583275037803286709",
+      "type": "Default",
+      "timestamp": "2026-12-18T00:09:44.84+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@namibj what's metal5 used for anyhow ?\nthis is created I'm not sure why",
+      "author": {
+        "id": "183309006767521792",
+        "name": "jorropo",
+        "discriminator": "0000",
+        "nickname": "Jorropo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/10a59e8157f60381f9eba6dbc6886b6f-DA0E4.png"
+      },
+      "attachments": [
+        {
+          "id": "1583275037325267216",
+          "url": "2026-12_media/image-59AE4.png",
+          "fileName": "image.png",
+          "fileSizeBytes": 6312
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "262706220073222144",
+          "name": "namibj",
+          "discriminator": "0000",
+          "nickname": "namibj",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+        }
+      ],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 365
+  "messageCount": 394
 }

@@ -1801,6 +1801,152 @@ not sure about the packing, I should improve my script to pack them closer toget
 Alternativelly maybe I should just write off the horizontal bands on the top and bottom still gives 3.25mm² of rectangular usable space
 
 
+[2026-12-17 8:54 p.m.] glaxus_
+Wanted to share the project I submitted for Run 3 called Fornax (https://github.com/andoorve/fornax). It's a 4-core coprocessor/accelerator. Fingers crossed it works after the chips come back!
+
+ I wanted to build a simple, scalable open-source building block for parallel processing. Scalable both in terms of parallel compute (4 cores per chip + multi-chip networking) and as portable RTL that can be reused on other processes beyond GF180MCU.
+
+ A few highlights:
+ - It runs an extended RV32I + Zfinx (FP32) ISA with custom instructions for per-core 1 KB scratchpads and hardware collectives so cores don't need cache coherence to coordinate.
+ - All 4 cores share a single 1 KB I-cache. When they're at the same PC they run in lockstep via broadcast fetch, but it's not strict SPMD: cores can diverge and run independent paths whenever needed, then re-merge at the same PC or a barrier() (SIMT-ish).
+ - External SDRAM is shared through one controller with a private bank per core, and there's a memory-mapped SPI network interface (lw/sw) to hook multiple chips together through an off-chip switch.
+
+Big shoutout to KianV for the open-source RISC-V components this builds on. Let me know if you want to chat about it all! I think there's a lot more exciting stuff that could be done for the next gen of Fornax and I want to do it in a much more principled manner.
+
+{Embed}
+https://github.com/andoorve/fornax
+GitHub - andoorve/fornax: Fornax — 4-core RV32I + Zfinx FP ASIC c...
+Fornax — 4-core RV32I + Zfinx FP ASIC cluster targeting GF180MCU (wafer.space) - andoorve/fornax
+2026-12_media/fornax-C6327
+
+
+[2026-12-17 10:57 p.m.] mithro_
+
+
+{Reactions}
+👀 ❤️
+
+[2026-12-17 11:33 p.m.] tholin
+This is just like my first full-chip tapeout on GFMPW-0 except I did break the ALU and it made it hardly usable.
+
+
+[2026-12-17 11:33 p.m.] tholin
+GFMPW-1 I wrote testbenches for EVERYTHING.
+
+
+[2026-12-17 11:33 p.m.] tholin
+I aimed for 100% instruction opcode coverage and got pretty close
+
+
+[2026-12-17 11:43 p.m.] namibj
+You can just move the driver circuitry away from the pad itself, if you need the room.
+
+
+[2026-12-17 11:43 p.m.] jorropo
+here is my latest design
+
+{Attachments}
+2026-12_media/edge05c_die_top-4F05B.png
+
+
+[2026-12-17 11:44 p.m.] jorropo
+AI really wanted me to add clamp diodes
+
+
+[2026-12-17 11:44 p.m.] namibj
+It's heavily biased against innovation...
+
+
+[2026-12-17 11:45 p.m.] jorropo
+meh it made an argument that sounded reasonable.
+I have VSS and VDD in the top left and bottom right corner
+so the drivers in the bottom left and top right halfs have too much resistance to pass HBM 2kV
+
+
+[2026-12-17 11:46 p.m.] namibj
+(also I have no good idea what the color mapping is, other than than orange-brown is probably top metal.
+
+
+[2026-12-17 11:46 p.m.] jorropo
+tbh I'm not sure I could check the math but it cost a tiny bit of area in a place I can't use it well anyhow so ¯\_(ツ)_/¯
+
+
+[2026-12-17 11:46 p.m.] namibj
+Why are you targeting HBM 2kV?
+
+
+[2026-12-17 11:46 p.m.] jorropo
+Tbh idk
+
+
+[2026-12-17 11:46 p.m.] jorropo
+it seemed like better than no target ?
+
+
+[2026-12-17 11:47 p.m.] jorropo
+I'm a bit scared to spend 2k$ on something that come disfunctional (I know that very likely anyhow, how often do I write code that works first try ?)
+
+
+[2026-12-17 11:52 p.m.] activexray
+Hey everyone! Just saying hello and I'm looking forward to buying a slot for batch 4 for an open-source radio telescope ADC frontend I'm working on 🙂
+
+
+[2026-12-17 11:53 p.m.] jorropo
+- 🟦 metal4
+- 🟧 metal5
+- 🟩 AL-oxide exposure
+
+
+[2026-12-17 11:53 p.m.] jorropo
+✨ welcome we're two altho I'm not doing anything as cool as radio astronomy
+
+{Reactions}
+❤️
+
+[2026-12-18 12:06 a.m.] namibj
+You could fit way more metal5 in...
+
+
+[2026-12-18 12:06 a.m.] jorropo
+I'm not sure what you mean
+
+
+[2026-12-18 12:06 a.m.] jorropo
+like to reduce resistance on the inner row of pads ?
+
+
+[2026-12-18 12:07 a.m.] namibj
+And PDN
+
+
+[2026-12-18 12:07 a.m.] jorropo
+PDN ?
+
+
+[2026-12-18 12:07 a.m.] namibj
+What's the pad pitch here (for scale)?
+
+
+[2026-12-18 12:07 a.m.] jorropo
+500µm
+
+
+[2026-12-18 12:07 a.m.] jorropo
+My CPU is running a 350µm one, might be finished tomorrow morning
+
+
+[2026-12-18 12:08 a.m.] jorropo
+This is a 0.5x0.5 tile
+
+
+[2026-12-18 12:09 a.m.] jorropo
+@namibj what's metal5 used for anyhow ?
+this is created I'm not sure why
+
+{Attachments}
+2026-12_media/image-59AE4.png
+
+
 ==============================================================
-Exported 365 message(s)
+Exported 394 message(s)
 ==============================================================
