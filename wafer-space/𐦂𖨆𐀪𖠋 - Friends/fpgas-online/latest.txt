@@ -1828,6 +1828,256 @@ Perfect, thank you! Let's say 23:00 your time, 06:00 mine. CH2 on the clock pin,
 {Reactions}
 👍
 
+[2026-12-18 4:44 a.m.] lip09287
+Good morning. I’m out of bed
+
+
+[2026-12-18 5:04 a.m.] lip09287
+Hi @carlfk 
+ Are you still at PS1? I just ran it and i don't see the clock on CH2 yet. Could you check that the CH2 probe is hooked on J9 pin 3, set to x10, with its ground clip on GND? Ping me when you've checked and I'll try again right away.
+
+
+[2026-12-18 5:05 a.m.] carlfk
+hang oh, we are playing
+
+
+[2026-12-18 5:06 a.m.] carlfk
+I did get probes hooked up and go tthis
+
+
+[2026-12-18 5:06 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/NewFile0-D8F14.bmp
+
+
+[2026-12-18 5:07 a.m.] carlfk
+ok that was dumb.
+
+
+[2026-12-18 5:08 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/image-11958.png
+
+
+[2026-12-18 5:09 a.m.] carlfk
+ta da
+
+
+[2026-12-18 5:09 a.m.] carlfk
+and then we poked the buttons and have other stuff now
+
+
+[2026-12-18 5:09 a.m.] carlfk
+are you able to control the settings over usb?
+
+
+[2026-12-18 5:10 a.m.] carlfk
+I was able to lock all the front panel buttons by running a script that crashed and didn't unlock the buttons :p
+
+
+[2026-12-18 5:12 a.m.] carlfk
+and yes, I am still at PS1 6 of us are hanging around playing on our laptops
+
+
+[2026-12-18 5:15 a.m.] lip09287
+Ha, have fun! And nice capture, thanks for hooking up the probes.
+Yes, i can control the settings over USB. My script reads whatever is set now, sets what it needs, and puts your settings back at the end. It unlocks the front panel too. If yours is still locked, sending :KEY:LOCK DISABLE fixes it.
+When you have 10 minutes, this is all I need:
+1. The scope's USB cable back in jaguar (it's not showing up there right now).
+2. mpremote closed on the TT FPGA board, with tt_um_wokwi_479633362230032385 loaded.
+3. CH2 on the clock (J9 pin 3), CH1 on OUT2.
+Sometime in the next half hour would be perfect for me, then it's all yours again. Just ping me!
+
+
+[2026-12-18 5:18 a.m.] carlfk
+now is fine - we were just playing .. mostly trying to get a bmp over usb
+
+
+[2026-12-18 5:18 a.m.] carlfk
+usb is still in jaguar
+
+
+[2026-12-18 5:19 a.m.] carlfk
+just a sec.. let me reboot - I have a lot of shells open
+
+
+[2026-12-18 5:19 a.m.] carlfk
+don't bother putting back the scope settings, it will be fun watching the display change
+
+
+[2026-12-18 5:20 a.m.] carlfk
+this is the first time we have done anything with the scope like this, not even locally
+
+
+[2026-12-18 5:25 a.m.] carlfk
+I did add this:
+
+
+[2026-12-18 5:25 a.m.] carlfk
+(labsmore) videoteam@jaguar:~$ cat /etc/udev/rules.d/99-rigol.rules 
+SUBSYSTEM=="usb", ACTION=="add", ATTRS{idVendor}=="1ab1", ATTRS{idProduct}=="0588", GROUP="plugdev", MODE="0660"
+KERNEL=="usbtmc[0-9]*", GROUP="plugdev", MODE="0660"
+
+
+[2026-12-18 5:25 a.m.] carlfk
+crw-rw---- 1 root plugdev 180, 0 Dec 18 00:19 /dev/usbtmc0
+
+
+[2026-12-18 5:34 a.m.] carlfk
+
+
+{Attachments}
+2026-12_media/rn_image_picker_lib_temp_6c750412-7d23-4a8-C4535.jpg
+
+
+[2026-12-18 5:45 a.m.] carlfk
+@Lip can you check everything is setup ?
+
+
+[2026-12-18 5:46 a.m.] lip09287
+Im out eith my dog give me 5 minutes, i’m going at home
+
+
+[2026-12-18 5:47 a.m.] carlfk
+no problem - take your time
+
+
+[2026-12-18 5:52 a.m.] lip09287
+Almost there! The scope is back on jaguar and I can see signals on both channels.
+
+Just one thing left: mpremote is still open on the TT FPGA board (pts/6, PID 3722), so I can't talk to it. Could you exit it with Ctrl-] or Ctrl-x? Tell me when it's closed and I'll start right away.
+
+
+[2026-12-18 5:57 a.m.] carlfk
+you know tmux?
+
+
+[2026-12-18 5:57 a.m.] carlfk
+tmux a
+
+
+[2026-12-18 5:58 a.m.] carlfk
+that will get you the shell where mpremote is on
+
+
+[2026-12-18 5:58 a.m.] carlfk
+and then we can see who is doing what
+
+
+[2026-12-18 5:59 a.m.] lip09287
+Yes, thanks! I'm attaching now. If nobody is using the board, is it OK if I exit mpremote there with Ctrl-x? My script needs the board's serial port for about 10 minutes. After that you can reopen mpremote and it's all yours again.Yes, thanks! I'm attaching now. If nobody is using the board, is it OK if I exit mpremote there with Ctrl-x? My script needs the board's serial port for about 10 minutes. After that you can reopen mpremote and it's all yours again.
+
+
+[2026-12-18 6:00 a.m.] lip09287
+
+
+{Attachments}
+2026-12_media/Screenshot_2026-12-18_alle_06.59.53-4BF7A.png
+
+
+[2026-12-18 6:02 a.m.] carlfk
+all yours
+
+
+[2026-12-18 6:02 a.m.] carlfk
+no one here is doing anything real with it
+
+
+[2026-12-18 6:03 a.m.] carlfk
+if you don't need me for anything I'm going off for midnight dinner
+
+
+[2026-12-18 6:04 a.m.] lip09287
+Please hang on 2 more minutes before dinner, it's running right now! I need just one quick probe move: when I say GO, move CH1 to the same CLK pin as CH2. Then tell me it's done. Thank you!
+
+
+[2026-12-18 6:05 a.m.] lip09287
+GO! Please move CH1 to the CLK pin now, the same one as CH2. Tell me when it's done.
+
+
+[2026-12-18 6:05 a.m.] carlfk
+probe 2 is already on the clock pin - see the picture above
+
+
+[2026-12-18 6:05 a.m.] carlfk
+oh.. probe 1..
+
+
+[2026-12-18 6:05 a.m.] lip09287
+Right, probe 2 stays there. Please move probe 1, the one on o2, to the CLK pin too. I need both probes on the same pin for a few seconds, to measure the delay between them.
+
+
+[2026-12-18 6:05 a.m.] lip09287
+exactly
+
+
+[2026-12-18 6:05 a.m.] carlfk
+ah
+
+
+[2026-12-18 6:06 a.m.] carlfk
+moved
+
+
+[2026-12-18 6:07 a.m.] lip09287
+One last move, then you're free: please put probe 1 on o1, the pin right next to where it was before. Probe 2 stays on CLK. Tell me when it's done.
+
+
+[2026-12-18 6:07 a.m.] carlfk
+moving
+
+
+[2026-12-18 6:08 a.m.] carlfk
+moved
+
+
+[2026-12-18 6:08 a.m.] lip09287
+Carl, before you go: thank you for everything. What ive managed to do over these last few days is thanks to you. You opened up your lab to us, hooked up the probes, and you're still helping us after midnight. I really appreciate it.
+Thank you, Jessica, too. We've been using your scope grabber the whole way through.
+And thank you, namibj. I hope to hear from you and your manager very soon, so I can get going with the bench.
+Enjoy your midnight dinner!
+
+
+[2026-12-18 6:08 a.m.] lip09287
+Seriously guys i realy apprecate it...
+
+
+[2026-12-18 6:09 a.m.] lip09287
+really
+
+
+[2026-12-18 6:10 a.m.] lip09287
+i finished
+
+
+[2026-12-18 6:26 a.m.] carlfk
+this was super fun
+
+
+[2026-12-18 6:27 a.m.] carlfk
+both the arty and TT FPGA board are still hooked up, I may not be back till Mondy
+
+
+[2026-12-18 6:43 a.m.] carlfk
+hmm.. that long I guess I should put the scope and probes away.
+
+
+[2026-12-18 6:43 a.m.] carlfk
+boring.
+
+
+[2026-12-18 7:06 a.m.] carlfk
+TT FPGA and scoped put away.  the 2 Arty boards are still hooked to each other over ethernet
+
+
+[2026-12-18 7:08 a.m.] lip09287
+It was great for me too, thank you Carl! All the data is saved and checked, so there's nothing to set up again. The two Arty boards are fine as they are. Have a great weekend!
+
+
 ==============================================================
-Exported 359 message(s)
+Exported 415 message(s)
 ==============================================================

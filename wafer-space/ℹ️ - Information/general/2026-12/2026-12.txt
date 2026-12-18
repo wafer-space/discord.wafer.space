@@ -1947,6 +1947,452 @@ this is created I'm not sure why
 2026-12_media/image-59AE4.png
 
 
+[2026-12-18 1:34 a.m.] jorropo
+@namibj ah power distribution network
+
+
+[2026-12-18 1:34 a.m.] jorropo
+yeah it kinda sucks
+
+
+[2026-12-18 1:34 a.m.] jorropo
+I'm not happy about it
+
+
+[2026-12-18 2:11 a.m.] jorropo
+What do I need to know before playing with DRAM ?
+
+
+[2026-12-18 4:10 a.m.] namibj
+define "playing with DRAM"
+
+
+[2026-12-18 4:11 a.m.] jorropo
+The SRAM sizes for GF180MCU are extremely underwhelming
+
+
+[2026-12-18 4:11 a.m.] jorropo
+Some long time ago I've red a paper about using NMOS transistors to build DRAM without capacitors
+
+
+[2026-12-18 4:11 a.m.] jorropo
+And this allows to remove P to N DRC overhead
+
+
+[2026-12-18 4:13 a.m.] jorropo
+After a search it's called gain-cell eDRAM
+
+
+[2026-12-18 4:13 a.m.] jorropo
+there is a 2T and 3T per bit design
+
+
+[2026-12-18 4:14 a.m.] namibj
+did you check out the density of FlexMem?
+
+
+[2026-12-18 4:15 a.m.] jorropo
+no idea what flexmem is
+
+
+[2026-12-18 4:15 a.m.] jorropo
+I've found the official macros and some linked in wafer.space related projects
+
+
+[2026-12-18 4:15 a.m.] namibj
+check that.
+The foundry SRAM macros are indeed very poor density wise for chips like this.
+But the DRC allow far better than those foundry SRAM macros when it comes to density.
+
+
+[2026-12-18 4:16 a.m.] jorropo
+FWIW I started an agent to port openram to SRAM 1RW 1R1W and 2R1W to the logic DRC rules
+
+
+[2026-12-18 4:16 a.m.] jorropo
+will see the µm² per bit tomorrow if it's even worth entertaining
+
+
+[2026-12-18 4:19 a.m.] namibj
+See e.g. Page6: https://wiki.f-si.org/images/a/aa/20260707_FSiC_SRAMGenerator.pdf
+
+
+[2026-12-18 4:20 a.m.] jorropo
+ty I was looking for that
+
+
+[2026-12-18 4:20 a.m.] namibj
+There's been minor improvement in bitcell size since then; and the overhead for periphery is less intense when you use a larger block than 128x8
+
+
+[2026-12-18 4:21 a.m.] namibj
+FlexMem has 2RW bitcells that are decently golfed already on gf180mcuD for iirc both 5V and 3V3-sram-DRC's....
+
+
+[2026-12-18 4:22 a.m.] jorropo
+pretty cool altho I would expect a 3T or 2T eDRAM to be much smaller
+
+{Attachments}
+2026-12_media/image-C21D5.png
+
+
+[2026-12-18 4:22 a.m.] jorropo
+well idk because the bitcells have anoying interfacing requirements
+
+
+[2026-12-18 4:22 a.m.] jorropo
+particularly the 2T one
+
+
+[2026-12-18 4:22 a.m.] namibj
+tape your less-T memory out and demonstrate it working reliably 😄
+
+
+[2026-12-18 4:22 a.m.] jorropo
+*from a very naive game of "count the transistors"
+
+
+[2026-12-18 4:23 a.m.] jorropo
+I'm gonna do that on the next TT GF180 run
+
+
+[2026-12-18 4:23 a.m.] jorropo
+or my flipped-chip test IC if there is room
+
+
+[2026-12-18 4:25 a.m.] jorropo
+one good thing of eDRAM is that reads are non destructive
+the bad thing of eDRAM is that they need to be refreshed at khz rates or above
+
+
+[2026-12-18 4:26 a.m.] namibj
+isn't plian DRAM technically also non-destructive?
+
+
+[2026-12-18 4:26 a.m.] jorropo
+not with 1T1C from memory
+
+
+[2026-12-18 4:26 a.m.] jorropo
+well it depends how many joules you steal from the capacitor to feed into your amplifier
+
+
+[2026-12-18 4:27 a.m.] jorropo
+But there will always be a limited amount of reads, and if that number is really high you are arguably wasting space by having a cap too big ?
+(not sure about that but it sounds like it make sense)
+
+
+[2026-12-18 4:30 a.m.] namibj
+As the act of reading is already pulling the bitlines differentially via the sense amplifiers being positive feedback structures that directly and conveniently result in driving the bitlines full-tilt to the sensed state, which will then flow back into the storage caps as long as the row select is kept active for long enough after the sense amplifiers did their thing (due to parasitics the signal will clearly resolve at the amplifier long before the far end of the bitline is also near-full-amplitude).
+
+
+[2026-12-18 4:31 a.m.] jorropo
+that slide is ridiculous (in a flexmem is very cool way)
+am I correctly reading that GF has more supporting circuitry than memory ?
+
+{Attachments}
+2026-12_media/image-0302C.png
+
+
+[2026-12-18 4:33 a.m.] namibj
+Writing data into it is done by basically power gating the sense amplifiers responsible off and actively driving the bitline there open-loop (no feedback, especially not positive) with the new data for just the column that the column decoder selected, which would then be defined enough to safely re-activate the sense amplifier to further intensify and strengthen the newly written data's amplitude.
+
+
+[2026-12-18 4:33 a.m.] jorropo
+Ah what I mean is that with eDRAM you don't have to do that, since the charge is stored in the gate of a mosfet when you do a read you don't actually move any joules, it tests if the mosfet conducts or not (except through the NMOS's S & G and D & G leakage if there is any)
+alternativelly that means reads don't refresh the cell either so maybe not so much of an upside
+
+
+[2026-12-18 4:33 a.m.] namibj
+way more
+
+
+[2026-12-18 4:35 a.m.] namibj
+in the gf the light blue blocks left and right are the memory arrays; the center between them is the row decoder; the flexmem orange area is the bitcell arrray and the 3 left blocks of the 4 blocks left of it are the row decoder (the rightmost of the 4 blocks are the wordline drivers).
+
+
+[2026-12-18 4:35 a.m.] jorropo
+(also I didn't knew that 1T1C usually feeds back the amplifier's output into the capacitor during a read, AI told me GF180MCU's minimum cap size is huge and I gave up on it instantly, maybe I should have checked that fact but I need to go to sleep)
+
+
+[2026-12-18 4:35 a.m.] jorropo
+ty
+
+
+[2026-12-18 4:36 a.m.] namibj
+DRAM is built with trench capacitors
+
+
+[2026-12-18 4:36 a.m.] namibj
+you can't build decent DRAM without those
+
+
+[2026-12-18 4:36 a.m.] jorropo
+and GF180MCU has some ?
+
+
+[2026-12-18 4:36 a.m.] jorropo
+any reason the logic is just so big ?
+
+
+[2026-12-18 4:36 a.m.] jorropo
+did they built it out of standard cells or smth ?
+
+
+[2026-12-18 4:40 a.m.] namibj
+(that said, for situations that involve reliably rapid enough access to refresh, you can get away with some possibly much less nice alternatives, IMO, though it'll largely be mismatch-limited how long you can afford to make those DRAM bitlines.)
+(Like, imagine a ringbuffer that a DAC feeds from to generate an output waveform using a dynamic clock to accomplish varied output pitch/frequency.... while maybe less for for acoustic frequencies, if you'd have it for much faster stuff that starts to push the DAC speed limits in gf180mcuD, you might have a refresh rate of a Megahertz.... leakage starts to not be a concern with those speeds.)
+
+
+[2026-12-18 4:41 a.m.] jorropo
+wait until I add a freertos task that copies the whole memory over itself
+
+
+[2026-12-18 4:42 a.m.] namibj
+I heard it's designed to work for/target FAR larger sram macros.
+Think several square millimeters sized.
+
+
+[2026-12-18 4:42 a.m.] jorropo
+I think some early sun workstations actually worked that way
+
+
+[2026-12-18 4:42 a.m.] jorropo
+So like it has extra strong drivers ?
+
+
+[2026-12-18 4:43 a.m.] jorropo
+I mean like a decoder is a decoder, I'm not sure why gf's needs to be like over 2x the space
+
+
+[2026-12-18 4:44 a.m.] namibj
+It's not needed to copy, it's about DRAM refresh thinking becoming irrelevant once your memory depth is small enough and you access it in a loop or something close enough (think, less than 10x) to a loop in maximum delay between two accesses to the same row.
+Because then you just used it and it just works because you're just casually not giving the memory contents time to dissipate before you fetch them once again.
+
+
+[2026-12-18 4:45 a.m.] jorropo
+(what I mean is that I could refresh the dram using the CPU)
+
+
+[2026-12-18 4:45 a.m.] jorropo
+if you're gonna use it with a CPU rather than a peripheral with a known access pattern I don't your trick would work
+
+
+[2026-12-18 4:45 a.m.] jorropo
+but yeah the circular buffer running at Mhz would be an excellent candidate for no refreshes
+
+
+[2026-12-18 4:46 a.m.] namibj
+what's sad is that FlexMem on IHP (not yet implmeneted for gf180mcu, and not currently planned to happen AFAIK) can pull of triple modular redundancy of the entire row decoder part and still not be wider wordline periphery than the foundry SRAM
+
+
+[2026-12-18 4:47 a.m.] jorropo
+ok dumb question, on the slides triple modular redundancy comes after radiation slides
+
+
+[2026-12-18 4:47 a.m.] jorropo
+wouldn't you want to have 3 copies of your ram ?
+
+
+[2026-12-18 4:47 a.m.] namibj
+no
+
+
+[2026-12-18 4:47 a.m.] namibj
+don't need thast
+
+
+[2026-12-18 4:47 a.m.] jorropo
+why do you need 3 row decoders ?
+
+
+[2026-12-18 4:47 a.m.] namibj
+just need to tank a single event upset
+
+
+[2026-12-18 4:47 a.m.] jorropo
+but what if that happens in the ram ?
+
+
+[2026-12-18 4:47 a.m.] namibj
+which a DICE bitcell already handles
+
+
+[2026-12-18 4:48 a.m.] jorropo
+you do ECC ?
+
+
+[2026-12-18 4:48 a.m.] namibj
+no, DICE bitcell
+
+
+[2026-12-18 4:48 a.m.] jorropo
+oh so your bitcell is radiation harden ?
+
+
+[2026-12-18 4:48 a.m.] namibj
+just read the pdf
+
+
+[2026-12-18 4:48 a.m.] namibj
+and don't believe the AI so much
+
+
+[2026-12-18 4:48 a.m.] jorropo
+yeah I did but radiation hardening isn't reaally something I care
+and I've got limit bandwidth myself
+
+
+[2026-12-18 4:48 a.m.] jorropo
+where did I believe the AI too much ?
+
+
+[2026-12-18 4:51 a.m.] jorropo
+@namibj actually one thing I have no idea I would like help with, what's good PDN Ohms range ?
+Like 3 Ohms at worst ?
+
+
+[2026-12-18 4:51 a.m.] jorropo
+with the BGA layout I'm unhappy about how the metal5 is layed out
+
+
+[2026-12-18 4:52 a.m.] jorropo
+that
+
+
+[2026-12-18 4:52 a.m.] namibj
+the situation about the arrangement of PDN and resistance to opposite corners being a problem and such; like, that's something you spend metal on to get the PDN good enough basically
+
+
+[2026-12-18 4:52 a.m.] jorropo
+what's a good benchmark ?
+
+
+[2026-12-18 4:53 a.m.] jorropo
+also is it like a PCB where I want a plane for extremely low inductance ?
+
+
+[2026-12-18 4:53 a.m.] jorropo
+like why isn't metal5 all VSS and metal6 all VDD (I know there isn't a metal6 but let's assume there is)
+why do you folk use the street approach ?
+
+
+[2026-12-18 4:54 a.m.] jorropo
+I'm completely lost there
+
+
+[2026-12-18 4:54 a.m.] namibj
+I dunno how you'd end up doing things, but using m5 in one direction for PDN and pad signals (those can be decently high resistance often! Even helps against ESD!), and using plenty of m4 orthogonal to it to also share/balance PDN somewhat, sounds like a good base to go off of.
+
+
+[2026-12-18 4:54 a.m.] jorropo
+*all, I mean like a PCB's fill
+
+
+[2026-12-18 4:54 a.m.] jorropo
+this is what I ended up with from the template I've got
+
+
+[2026-12-18 4:55 a.m.] namibj
+ASIC vias are free
+
+
+[2026-12-18 4:55 a.m.] namibj
+PCB vias are $$$$ (drill bit)
+
+
+[2026-12-18 4:55 a.m.] jorropo
+Tbh I'm not sure that really that true.
+I literally place one to three via per GND pad on my boards and I don't get charged more
+
+
+[2026-12-18 4:56 a.m.] jorropo
+they're all the 0.3mm standard size
+
+
+[2026-12-18 4:56 a.m.] namibj
+this does NOT run pad-to-driver-m5 and PDN-m5 parallel!
+
+
+[2026-12-18 4:56 a.m.] jorropo
+AH
+
+
+[2026-12-18 4:56 a.m.] jorropo
+smart
+
+
+[2026-12-18 4:56 a.m.] jorropo
+hum
+
+
+[2026-12-18 4:56 a.m.] jorropo
+metal4 has worst ohms
+
+
+[2026-12-18 4:56 a.m.] namibj
+You'd get charged more if you're anywhere near the via density of an IC
+
+
+[2026-12-18 4:56 a.m.] jorropo
+I guess I could rotate metal4 and metal5
+
+
+[2026-12-18 4:57 a.m.] jorropo
+true I guess, each pad has apparently tens of thousands of vias
+
+
+[2026-12-18 4:57 a.m.] namibj
+(scaled to trace min width/spacing)
+
+
+[2026-12-18 4:57 a.m.] jorropo
+aren't vias like 3D ? I mean there isn't a hole with void right ?
+it's a hole in the passivation layer filled in with metal ?
+
+
+[2026-12-18 4:57 a.m.] namibj
+I gotta sleep though
+
+
+[2026-12-18 4:57 a.m.] jorropo
+(in an ASIC ?)
+
+
+[2026-12-18 4:57 a.m.] jorropo
+me too
+
+
+[2026-12-18 4:58 a.m.] jorropo
+nice chat ++
+
+
+[2026-12-18 4:58 a.m.] jorropo
+I'll keep in mind, try rotating M5 and M4 and sticking with horizontal / vertical
+I guess it'll be prettier
+
+
+[2026-12-18 4:59 a.m.] namibj
+asic vias are holes in the inter-layer dielectric that have metal plated into them and then the result is polished flat again to create the next metal layer on top
+
+
+[2026-12-18 4:59 a.m.] jorropo
+ok sure but I have no idea how that answers my question
+
+
+[2026-12-18 4:59 a.m.] jorropo
+maybe an other way, are asic vias like classic pcb vias or copper paste filled vias ?
+
+
+[2026-12-18 5:00 a.m.] jorropo
+or like an array of tens of thousands of classic pcb vias ?
+
+
+[2026-12-18 5:35 a.m.] namibj
+they are just different.
+In a way they're vaguely like HDI microvias, if those would be photolithographic instead of them being laser drilled
+
+
 ==============================================================
-Exported 394 message(s)
+Exported 500 message(s)
 ==============================================================

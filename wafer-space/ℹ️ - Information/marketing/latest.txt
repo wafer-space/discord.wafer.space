@@ -108,7 +108,7 @@ Watch this ad-free on Nebula: https://nebula.tv/videos/breakingtaps-theres-no-un
 2026-12_media/maxresdefault-92540.jpg
 
 {Reactions}
-💜 (2) waferspace (2) 💀
+💜 (4) waferspace (2) 💀
 
 [2026-12-17 10:59 p.m.] anfroholic
 Woo!! Thanks @BreakingTaps!!
@@ -127,6 +127,81 @@ all the open positions for "validation engineer" / "verification engineer" leads
 FWIW except timing I think you could have caught most of the issues with an HDL level simulation that would run pretty fast on a GPU / CPU with a good simulator
 
 
+[2026-12-18 1:14 a.m.] polyfractal
+yeah agreed, more time/testing would have caught a lot of these. And a few actually _were_ caught by tests but I was just confused and a newbie, so thought I was doing something wrong with the tests or the sram macros
+
+
+[2026-12-18 1:14 a.m.] polyfractal
+the two-cycle delay on start for example is baked into a lot of tests 🙃
+
+
+[2026-12-18 1:16 a.m.] 7ska
+at least now you can rename your channel BreakingMemoryTaps
+
+{Reactions}
+😁 (2)
+
+[2026-12-18 1:17 a.m.] tholin
+I generally recommend spending more time writing the tests than the implementation
+
+
+[2026-12-18 1:17 a.m.] tholin
+If your verification scripts directory looks like this, that’s still not enough, I ran out of time to make more.
+
+{Attachments}
+2026-12_media/image-0BBC1.png
+
+{Reactions}
+🤣
+
+[2026-12-18 1:18 a.m.] jorropo
+if you're OP you go for mutation testing.
+You have a test that iterates over all the nets and all the gates in your synth remove each one then run your full test suite on with that gate or net removed
+then it MUST fail
+
+
+[2026-12-18 1:18 a.m.] tholin
+(this was during GFMPW-1)
+
+
+[2026-12-18 1:19 a.m.] jorropo
+if it doesn't that means that you are lacking coverage
+
+
+[2026-12-18 1:19 a.m.] jorropo
+(this still doesn't get you true 100% coverage even if on the surface every gate and every net is tested since you might have bugs that only shows up when a particular combination of things are wrong)
+
+
+[2026-12-18 1:20 a.m.] jorropo
+also that sometime annoying because it force you to write code in a way that there is no dead code (or all the dead code is optimized away)
+
+
+[2026-12-18 1:20 a.m.] jorropo
+well no not sometime, this is always pita
+
+
+[2026-12-18 1:20 a.m.] 7ska
+so test testing ?
+
+
+[2026-12-18 1:20 a.m.] jorropo
+Yeah that the point
+
+
+[2026-12-18 3:35 a.m.] essen__
+Don't worry @BreakingTaps, as a lot of us can tell you, even giant semiconductor companies barely have any A0s to speak of. 🫡
+
+{Reactions}
+❤️
+
+[2026-12-18 3:36 a.m.] essen__
+Exactly, and even then it is still a leap of faith that you didn't forget something or worst didn't even know it: the unknown unknowns.
+
+
+[2026-12-18 3:37 a.m.] essen__
+Personally I spend about 80%+ of my time on testing and validation. 😅
+
+
 ==============================================================
-Exported 15 message(s)
+Exported 31 message(s)
 ==============================================================

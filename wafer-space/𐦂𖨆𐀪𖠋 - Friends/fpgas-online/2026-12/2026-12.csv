@@ -598,3 +598,73 @@ If that's too late for you, there's an easier way. Whenever you get there tonigh
 "443147704126668801","carlfk","2026-12-17T20:39:59.5360000+00:00","Ill have things setup by then.","",""
 "443147704126668801","carlfk","2026-12-17T20:40:41.0560000+00:00","likely I will still be there at 23:00 too (lets use 24 hour time.. I'm comfy enough)","",""
 "1582315611235688552","lip09287","2026-12-17T20:41:51.0670000+00:00","Perfect, thank you! Let's say 23:00 your time, 06:00 mine. CH2 on the clock pin, CH1 on OUT2. I'll ping you here when I'm up and tell you when to move CH1. Have fun","","👍 (1)"
+"1582315611235688552","lip09287","2026-12-18T04:44:01.6340000+00:00","Good morning. I’m out of bed","",""
+"1582315611235688552","lip09287","2026-12-18T05:04:31.8480000+00:00","Hi @carlfk 
+ Are you still at PS1? I just ran it and i don't see the clock on CH2 yet. Could you check that the CH2 probe is hooked on J9 pin 3, set to x10, with its ground clip on GND? Ping me when you've checked and I'll try again right away.","",""
+"443147704126668801","carlfk","2026-12-18T05:05:43.7290000+00:00","hang oh, we are playing","",""
+"443147704126668801","carlfk","2026-12-18T05:06:10.6620000+00:00","I did get probes hooked up and go tthis","",""
+"443147704126668801","carlfk","2026-12-18T05:06:54.1510000+00:00","","2026-12_media/NewFile0-D8F14.bmp",""
+"443147704126668801","carlfk","2026-12-18T05:07:04.8940000+00:00","ok that was dumb.","",""
+"443147704126668801","carlfk","2026-12-18T05:08:54.8700000+00:00","","2026-12_media/image-11958.png",""
+"443147704126668801","carlfk","2026-12-18T05:09:02.3820000+00:00","ta da","",""
+"443147704126668801","carlfk","2026-12-18T05:09:11.9750000+00:00","and then we poked the buttons and have other stuff now","",""
+"443147704126668801","carlfk","2026-12-18T05:09:21.9680000+00:00","are you able to control the settings over usb?","",""
+"443147704126668801","carlfk","2026-12-18T05:10:01.4350000+00:00","I was able to lock all the front panel buttons by running a script that crashed and didn't unlock the buttons :p","",""
+"443147704126668801","carlfk","2026-12-18T05:12:33.2980000+00:00","and yes, I am still at PS1 6 of us are hanging around playing on our laptops","",""
+"1582315611235688552","lip09287","2026-12-18T05:15:50.0590000+00:00","Ha, have fun! And nice capture, thanks for hooking up the probes.
+Yes, i can control the settings over USB. My script reads whatever is set now, sets what it needs, and puts your settings back at the end. It unlocks the front panel too. If yours is still locked, sending :KEY:LOCK DISABLE fixes it.
+When you have 10 minutes, this is all I need:
+1. The scope's USB cable back in jaguar (it's not showing up there right now).
+2. mpremote closed on the TT FPGA board, with tt_um_wokwi_479633362230032385 loaded.
+3. CH2 on the clock (J9 pin 3), CH1 on OUT2.
+Sometime in the next half hour would be perfect for me, then it's all yours again. Just ping me!","",""
+"443147704126668801","carlfk","2026-12-18T05:18:21.7240000+00:00","now is fine - we were just playing .. mostly trying to get a bmp over usb","",""
+"443147704126668801","carlfk","2026-12-18T05:18:44.5760000+00:00","usb is still in jaguar","",""
+"443147704126668801","carlfk","2026-12-18T05:19:04.7990000+00:00","just a sec.. let me reboot - I have a lot of shells open","",""
+"443147704126668801","carlfk","2026-12-18T05:19:50.5520000+00:00","don't bother putting back the scope settings, it will be fun watching the display change","",""
+"443147704126668801","carlfk","2026-12-18T05:20:13.5660000+00:00","this is the first time we have done anything with the scope like this, not even locally","",""
+"443147704126668801","carlfk","2026-12-18T05:25:07.4260000+00:00","I did add this:","",""
+"443147704126668801","carlfk","2026-12-18T05:25:09.6570000+00:00","(labsmore) videoteam@jaguar:~$ cat /etc/udev/rules.d/99-rigol.rules 
+SUBSYSTEM==""usb"", ACTION==""add"", ATTRS{idVendor}==""1ab1"", ATTRS{idProduct}==""0588"", GROUP=""plugdev"", MODE=""0660""
+KERNEL==""usbtmc[0-9]*"", GROUP=""plugdev"", MODE=""0660""","",""
+"443147704126668801","carlfk","2026-12-18T05:25:29.8930000+00:00","crw-rw---- 1 root plugdev 180, 0 Dec 18 00:19 /dev/usbtmc0","",""
+"443147704126668801","carlfk","2026-12-18T05:34:12.1260000+00:00","","2026-12_media/rn_image_picker_lib_temp_6c750412-7d23-4a8-C4535.jpg",""
+"443147704126668801","carlfk","2026-12-18T05:45:51.2800000+00:00","@Lip can you check everything is setup ?","",""
+"1582315611235688552","lip09287","2026-12-18T05:46:51.7910000+00:00","Im out eith my dog give me 5 minutes, i’m going at home","",""
+"443147704126668801","carlfk","2026-12-18T05:47:36.1880000+00:00","no problem - take your time","",""
+"1582315611235688552","lip09287","2026-12-18T05:52:04.0550000+00:00","Almost there! The scope is back on jaguar and I can see signals on both channels.
+
+Just one thing left: mpremote is still open on the TT FPGA board (pts/6, PID 3722), so I can't talk to it. Could you exit it with Ctrl-] or Ctrl-x? Tell me when it's closed and I'll start right away.","",""
+"443147704126668801","carlfk","2026-12-18T05:57:51.9400000+00:00","you know tmux?","",""
+"443147704126668801","carlfk","2026-12-18T05:57:55.2100000+00:00","tmux a","",""
+"443147704126668801","carlfk","2026-12-18T05:58:05.9860000+00:00","that will get you the shell where mpremote is on","",""
+"443147704126668801","carlfk","2026-12-18T05:58:17.7510000+00:00","and then we can see who is doing what","",""
+"1582315611235688552","lip09287","2026-12-18T05:59:27.8420000+00:00","Yes, thanks! I'm attaching now. If nobody is using the board, is it OK if I exit mpremote there with Ctrl-x? My script needs the board's serial port for about 10 minutes. After that you can reopen mpremote and it's all yours again.Yes, thanks! I'm attaching now. If nobody is using the board, is it OK if I exit mpremote there with Ctrl-x? My script needs the board's serial port for about 10 minutes. After that you can reopen mpremote and it's all yours again.","",""
+"1582315611235688552","lip09287","2026-12-18T06:00:12.3640000+00:00","","2026-12_media/Screenshot_2026-12-18_alle_06.59.53-4BF7A.png",""
+"443147704126668801","carlfk","2026-12-18T06:02:15.5670000+00:00","all yours","",""
+"443147704126668801","carlfk","2026-12-18T06:02:29.6470000+00:00","no one here is doing anything real with it","",""
+"443147704126668801","carlfk","2026-12-18T06:03:31.0130000+00:00","if you don't need me for anything I'm going off for midnight dinner","",""
+"1582315611235688552","lip09287","2026-12-18T06:04:29.4210000+00:00","Please hang on 2 more minutes before dinner, it's running right now! I need just one quick probe move: when I say GO, move CH1 to the same CLK pin as CH2. Then tell me it's done. Thank you!","",""
+"1582315611235688552","lip09287","2026-12-18T06:05:00.9750000+00:00","GO! Please move CH1 to the CLK pin now, the same one as CH2. Tell me when it's done.","",""
+"443147704126668801","carlfk","2026-12-18T06:05:22.0910000+00:00","probe 2 is already on the clock pin - see the picture above","",""
+"443147704126668801","carlfk","2026-12-18T06:05:35.1680000+00:00","oh.. probe 1..","",""
+"1582315611235688552","lip09287","2026-12-18T06:05:41.3550000+00:00","Right, probe 2 stays there. Please move probe 1, the one on o2, to the CLK pin too. I need both probes on the same pin for a few seconds, to measure the delay between them.","",""
+"1582315611235688552","lip09287","2026-12-18T06:05:44.0740000+00:00","exactly","",""
+"443147704126668801","carlfk","2026-12-18T06:05:55.0510000+00:00","ah","",""
+"443147704126668801","carlfk","2026-12-18T06:06:22.4800000+00:00","moved","",""
+"1582315611235688552","lip09287","2026-12-18T06:07:32.8050000+00:00","One last move, then you're free: please put probe 1 on o1, the pin right next to where it was before. Probe 2 stays on CLK. Tell me when it's done.","",""
+"443147704126668801","carlfk","2026-12-18T06:07:54.6180000+00:00","moving","",""
+"443147704126668801","carlfk","2026-12-18T06:08:25.0580000+00:00","moved","",""
+"1582315611235688552","lip09287","2026-12-18T06:08:28.6870000+00:00","Carl, before you go: thank you for everything. What ive managed to do over these last few days is thanks to you. You opened up your lab to us, hooked up the probes, and you're still helping us after midnight. I really appreciate it.
+Thank you, Jessica, too. We've been using your scope grabber the whole way through.
+And thank you, namibj. I hope to hear from you and your manager very soon, so I can get going with the bench.
+Enjoy your midnight dinner!","",""
+"1582315611235688552","lip09287","2026-12-18T06:08:43.5150000+00:00","Seriously guys i realy apprecate it...","",""
+"1582315611235688552","lip09287","2026-12-18T06:09:01.8690000+00:00","really","",""
+"1582315611235688552","lip09287","2026-12-18T06:10:09.0430000+00:00","i finished","",""
+"443147704126668801","carlfk","2026-12-18T06:26:14.7650000+00:00","this was super fun","",""
+"443147704126668801","carlfk","2026-12-18T06:27:00.5330000+00:00","both the arty and TT FPGA board are still hooked up, I may not be back till Mondy","",""
+"443147704126668801","carlfk","2026-12-18T06:43:12.8640000+00:00","hmm.. that long I guess I should put the scope and probes away.","",""
+"443147704126668801","carlfk","2026-12-18T06:43:15.1770000+00:00","boring.","",""
+"443147704126668801","carlfk","2026-12-18T07:06:13.8280000+00:00","TT FPGA and scoped put away.  the 2 Arty boards are still hooked to each other over ethernet","",""
+"1582315611235688552","lip09287","2026-12-18T07:08:34.1870000+00:00","It was great for me too, thank you Carl! All the data is saved and checked, so there's nothing to set up again. The two Arty boards are fine as they are. Have a great weekend!","",""
