@@ -16,7 +16,7 @@
     "after": "2026-11-30T23:59:59.999+00:00",
     "before": "2027-01-01T00:00:00+00:00"
   },
-  "exportedAt": "2026-12-19T13:04:23.3670354+00:00",
+  "exportedAt": "2026-12-19T17:55:26.626432+00:00",
   "messages": [
     {
       "id": "1577392671536840715",
@@ -19907,7 +19907,73 @@
           "imageUrl": "2026-12_media/1f4aa-2FD27.svg"
         }
       ]
+    },
+    {
+      "id": "1583889225940738174",
+      "type": "Reply",
+      "timestamp": "2026-12-19T16:50:18.703+00:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yeah, e.g. the single cell lithium ion family battery charger LDO I've used on my \"imagine if airtag hardware wasn't power constrained and could just run continuous RX, what you could do in terms of L2/MAC schemes/protocols instead, and with the clock staying continuos that could give substantial benefits to compensating crystal drift/wander in software\" boards does it's current limiting set resistor in an analog fashion; it basically hits it with some sort of current mirror until it hits a 1.2-ish V internal reference comparator and then throttles output current to that.\nBut charge end voltage it does +-0.5% over normal temperature and iirc +-1% over the entire range.... without asking for a set resistor better than 1%.... it does this by reading the voltage set resistor on every chip reset condition with an ADC, and then uses an internal digitally-compensated and presumably factory-OTP-calibrated DAC for the charge end voltage output.\nI recycle it under conditions where I can sense a full charge to be floating, to regularly background-calibrate the SAR ADC in the nRF52833 microcontroller to maintain a good understanding of what ADC raw output value actually means the pretty-much-very-beginning of the discharge kink of the LiFePO4 (aka LFP) cell it's using, and also to hit reliable \"full\" charge of the cell (needs like 3.40~3.42 (ish) V minimum) without exceeding the allowed operating voltage of the nRF and the UWB transceiver and the 3-axis accelerometer (||iirc the buck converter for feeding the hungry digital demodulator core in the UWB chip that digests the 499.2 MSPS of I/Q bandwidth from the ADCs and first accumulates it into a channel-impulse-response (CIR) estimate during the preamble and then IIUC applies that CIR estimate as a matched filter during the data payload that's running a 16 or 64 MHz PRF (it's an impulse based transmission scheme) along with a viterbi decoder of the \"BurstPositionModulation\" and BPSK hybrid modulation of each (already-FEC-coded) data bit||).....\n\nI have it set to 3.5V btw, which even with full tolerances is still far enough below the 3.6V maximum operating ratings of the chips, for me to be comfortable with that.",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1170784850874220707",
+          "name": "fossify_37988",
+          "discriminator": "0000",
+          "nickname": "Christopher",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "2026-12_media/3-FB033.png"
+        }
+      ],
+      "reference": {
+        "messageId": "1583580798760788070",
+        "channelId": "1361349523724570941",
+        "guildId": "1361349522684510449"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1583892844521725994",
+      "type": "Default",
+      "timestamp": "2026-12-19T17:04:41.44+00:00",
+      "timestampEdited": "2026-12-19T17:10:30.216+00:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "(I expect to calibrate the crystal drift across VT in software; there's HW support of calibrating the process/manufacturing variance away with banks of tuning caps that can be connected to the XI+XO pins of the transceiver.\nIt's relying on timing precision and a narrower operating frequency outright allows the preamble hunter to be tuned to narrower TX/RX doppler/frequency-difference tolerance, which gives higher sensitivity. I assume specifically/especially in situations that are multipath-heavy and where thus the payload could benefit enough from the CIR matched filter to be understood.)\n\n(Oh, and yes, I just use mesh bidirectional packet flow that is casually timestamps with the full accuracy of the timestamping to keep good enough track of low-frequency crystal drift. In fact, the 10~100 (possibly up to 1000) Hz range of phase noise has so far been the dominant limiting factor to how good I could get two nodes in the same room to agree on a timebase they could use to timestamp incoming packets from a third node... the bidirectional packet flow just has some amount of measurement noise even if using the CIR hot section to perform matched filter tactics on it instead of just looking at the first path timing in isolation, and crystal wander then poses a limit to the time horizon over which I can afford to apply smoothing/interpolation/averaging of timing packets before it begins to hurt more than the measurement noise itself.\n\nThere are some...._things_ that I'm quite curious to try that'll involve needing to agree on time amongst the receivers to no worse than +-30 ps for the higher frequency channel and thankfully \"only\" +-35 ps for the lower frequency channel...\nTalk to me at 40C3 if you wanna try as well and/or know what kinda stuff it's about.) PS: I'll try to remember to not forget the helium blimp parts for letting one battery-powered node operate on a \"leash\" above head height and with conveniently isolated forces vs. the \"handler\" that should therefore result in a good amount of movement smoothing for/to it, certainly helped by the accelerometer noticing any sudden spontaneous jerks applied via the \"leash\". I'm not gonna get my hands on the actual helium itself before securing the rest of it all to function first, though.... damn helium had to be \"expensive\" and [redacted]",
+      "author": {
+        "id": "262706220073222144",
+        "name": "namibj",
+        "discriminator": "0000",
+        "nickname": "namibj",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "2026-12_media/f885abc0dddd0a33e4d4991b3c99091d-7ACD2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
     }
   ],
-  "messageCount": 597
+  "messageCount": 599
 }
