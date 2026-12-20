@@ -64,3 +64,13 @@ Two of my friends help me with the physical side - PCB, testing, old hardware. W
 "732347216412278825","urish","2026-12-20T09:53:39.2730000+00:00","@tnt is also attending","","🚀 (1)"
 "596068704471482370","246tnt","2026-12-20T09:56:18.5740000+00:00","You can still submit lightning talks, but AFAIK those don't get you a ticket ... and finding a ticket now might be problematic 😅","",""
 "732347216412278825","urish","2026-12-20T10:10:28.5870000+00:00","IDK about this one, but conferences usually grant tickets to sponsors","",""
+"220639106915368960","tholin","2026-12-20T14:00:48.3410000+00:00","","",""
+"220639106915368960","tholin","2026-12-20T14:00:57.2230000+00:00","","",""
+"220639106915368960","tholin","2026-12-20T14:01:31.3450000+00:00","Essentially the C64 shares the bus between the CPU and video chip and the CPU has a pin called AEC that tri-states the bus lines when low, for this purpose.
+And you can see it actively multiplex the bus there","",""
+"220639106915368960","tholin","2026-12-20T14:02:07.8600000+00:00","It also tri-states the R/Wn line which indicates the type of a memory transaction
+It turns out that AEC often goes low just as the CPU starts a read and so R/Wn is commanded low internally at the same time as its commanded to be tri-stated by the board logic.
+Which results in a brief pull-down before its tri-stated and floats back up (I think there's a pull-up somewhere)","",""
+"220639106915368960","tholin","2026-12-20T14:02:43.5400000+00:00","But the best part is that with the original CPU from the 80s, this is completely fine! It doesn't have the output slew rate to drive the line down far in that time.
+And so that dip does not drop below the logic one voltage level
+But put my clone in and its bigger output drivers take the line all the way down to 0V, occasionally triggering a glitched write.","","😲 (1)"
