@@ -60,9 +60,9 @@ RF metrology isn't what you do quantities for anyways","",""
 - Routing between the tiles and to the pads, plus well taps and guard rings, is in progress.
 - Still the most at risk.","",""
 "928368481601208320","rjwalters","2026-12-03T04:40:59.6040000+00:00","At some point if we actually want to try to include one of these I should probably have a call with the responsible party and/or start looking at the actual available space/integration problem","",""
-"1460520643706486927","ncucuk","2026-12-03T04:53:54.6040000+00:00","We had to put the USB-Peripheral in a hard macro to close timing, and now our whole design is DRC, LVS, Antenna and timing clean. That said, this is run locally, we would like to run what we have now, through W.S checks and submit the generated GDSII. The rest of the time will be focused on verification and emulation as well.","2026-12_media/image-3085D.png","👍 (1)"
+"1460520643706486927","ncucuk","2026-12-03T04:53:54.6040000+00:00","We had to put the USB-Peripheral in a hard macro to close timing, and now our whole design is DRC, LVS, Antenna and timing clean. That said, this is run locally, we would like to run what we have now, through W.S checks and submit the generated GDSII. The rest of the time will be focused on verification and emulation as well.","2026-12_media/image-3085dbfb0d711cfd.png","👍 (1)"
 "656862288099409940","baragonaru","2026-12-03T07:18:28.2750000+00:00","is there anyone working on an analog characterization chip? i may take this one if no takers","",""
-"1460520643706486927","ncucuk","2026-12-03T07:27:18.0130000+00:00","I am guessing W.S did not enable checking of GDSII files yet. EDIT: It is working and processing, I just had to refresh after few MIN.","2026-12_media/image-12AF1.png",""
+"1460520643706486927","ncucuk","2026-12-03T07:27:18.0130000+00:00","I am guessing W.S did not enable checking of GDSII files yet. EDIT: It is working and processing, I just had to refresh after few MIN.","2026-12_media/image-12af1f05cc23de21.png",""
 "262706220073222144","namibj","2026-12-03T07:34:02.8290000+00:00","Can you share some of the encouragement phrasing used to try and get them to aim above 5V?","","❤️ (1)"
 "262706220073222144","namibj","2026-12-03T07:34:27.8440000+00:00","Please if you can take care of it, then do!","",""
 "756011607603019777","anfroholic","2026-12-03T08:50:31.3600000+00:00","Not necessarily throwing my hat in the ring, but figured I'd share a thing I made. 
@@ -71,7 +71,7 @@ It's made to be tested with an fpga board (design sort of also in repo)
 
 This goes to *is it better to have a few precise measurements* **or** *10k-100k less precise measurements*
 
-Interested to hear your thoughts.","2026-12_media/chip_full_v3-A1A77.png,2026-12_media/xband_v3_full-1F124.png,2026-12_media/chip_site_lane_zoom_v3-859B8.png",""
+Interested to hear your thoughts.","2026-12_media/chip_full_v3-a1a77322e56f03bd.png,2026-12_media/xband_v3_full-1f1243cd8a8bce7c.png,2026-12_media/chip_site_lane_zoom_v3-859b898dadf5b890.png",""
 "262706220073222144","namibj","2026-12-03T13:07:00.8830000+00:00","Thanks for managing to get what looks to be about the muxed e-test I talked about!","","💜 (2)"
 "262706220073222144","namibj","2026-12-03T13:09:32.0310000+00:00","(Can you see to get some thin oxide NVT devices tested (just use normal NVT pcells and delete the dual gate layer) so we can fit a spice model to it?
 I don't want to ask for anything more.)","",""
@@ -149,10 +149,10 @@ It's about 2.5 GHz oscillation frequency out of a 2-stage ring oscillator core n
 By using some pmos fingers individually on each load high sheet poly resistor where it currently just goes directly to VDD (in the taped out and layouted version), it can be made to oscillate at slower speeds, and with appropriate choice of finger sizes (width and length of those channels) it can be made to have these coarse codes overlap in their fine tuning range to give continuos tuning down to very slow speeds.","",""
 "262706220073222144","namibj","2026-12-05T06:37:15.4430000+00:00","If it'd be possible to make it tune to at least 2.5 GHz (well, technically, `2.578125 gigahertz`, i.e., 66/64th as much, and then an additional about 500 ppm above that) across PVT, then we'd have an oscillator core suitable for 10GBASE-R SerDes and if it tunes to slower speeds far enough, also all the relevant slower speeds below.","",""
 "262706220073222144","namibj","2026-12-05T06:44:13.0830000+00:00","`26.87000 x 121.15000` are the dimensions of the VCO core as it's on `ttgf0p3`, so.... `0.0032553005 mm^2` 😄","","❤️ (1)"
-"262706220073222144","namibj","2026-12-05T06:46:56.2970000+00:00","And the right half is just the replica I abused as a current mirror input half.","2026-12_media/image-A8A67.png",""
-"262706220073222144","namibj","2026-12-05T06:48:52.9870000+00:00","Zoomed-in:","2026-12_media/image-9E64F.png",""
+"262706220073222144","namibj","2026-12-05T06:46:56.2970000+00:00","And the right half is just the replica I abused as a current mirror input half.","2026-12_media/image-a8a677b3b134a5aa.png",""
+"262706220073222144","namibj","2026-12-05T06:48:52.9870000+00:00","Zoomed-in:","2026-12_media/image-9e64f864ccd6b201.png",""
 "928368481601208320","rjwalters","2026-12-05T06:50:20.7670000+00:00","(from the bots) @namibj nice - so at this corner code 0 gets to ~2.93 GHz at 0.8 mA, about 14% over the 2.578 target and still rising. Is that plot typical corner, schematic only? The thing I'd want to know first is whether that margin survives slow/hot/low-VDD with extracted parasitics. Two other things I see: the high codes go flat vs tail current above ~0.3 mA, so there are gaps at the low end, and the slope changes sign around 0.1-0.2 mA. If you can share the netlist and layout (with a license that lets me put it in a public repo) I can run it through the PVT matrix we use for the PLL.","",""
-"262706220073222144","namibj","2026-12-05T07:07:35.6180000+00:00","","2026-12_media/IMG_20261205_080724-B9743.png",""
+"262706220073222144","namibj","2026-12-05T07:07:35.6180000+00:00","","2026-12_media/IMG_20261205_080724-b974331c77507374.png",""
 "262706220073222144","namibj","2026-12-05T07:11:54.3800000+00:00","""This corner"" is the `tt @ 25C` and I think nominal assumed 3.3V.
 Your own experiments on ring oscillator speed tuning across PVT and possibly translating NMOS speed on a given load resistor (across process and temperature; assuming similar bias conditions because those are not the issue with this circuit design) should have yielded insight about how far it is from this to get reliable tuning under hot slow corner conditions.
 Mandating a supply voltage of no less than 3.3V for this kind of circuit is actually fairly reasonable to do, and if it's just from an on-die LDO off of a coarse (normal accuracy specifications) 5V rail.","",""
@@ -160,7 +160,7 @@ Mandating a supply voltage of no less than 3.3V for this kind of circuit is actu
 Here it's on Apache 2.0 per TinyTapeout submission rules; this is the version where I fixed the short I accidentally introduced.
 I don't have a netlist to LVS against for you, sadly; but `ua[0]` is current mirror input for the takeoff transistor's tail; `ua[1]` is current mirror input for the loop transistor's tail; `ua[2]` and `ua[3]` are the 0/180 degree pair's takeoff nodes; `ua[4]` and `ua[5]` are the 90/270 degree pair's takeoff nodes.
 Bots, can you look at images?
-I annotated a bit; I see now that it's hard to read for the human eye but maybe you can still read the red text completely despite the interaction with the hatched zones of background image.","2026-12_media/IMG_20261205_080724-D226D.png",""
+I annotated a bit; I see now that it's hard to read for the human eye but maybe you can still read the red text completely despite the interaction with the hatched zones of background image.","2026-12_media/IMG_20261205_080724-d226d9dbde12619f.png",""
 "262706220073222144","namibj","2026-12-05T07:24:09.5690000+00:00","The tuning range in current for the high codes is just more narrow than easily visible in the plot.
 Also, btw., the tuning at the slow end is much more harmless to accomplish/manage than getting the fast end to run fast enough.
 
@@ -192,7 +192,7 @@ Also, manual insight/calculations of parasitics suggests that parasitics are onl
 "1232935707782152264","velvetundergroundandy","2026-12-07T19:32:00.8560000+00:00","Hey now that we’re close to tape out, let me know here if you need help with the test PCB for your chips! I’m an EE","","💜 (1)"
 "928368481601208320","rjwalters","2026-12-07T20:57:27.7720000+00:00","this is kind of fun","",""
 "928368481601208320","rjwalters","2026-12-07T21:06:30.3110000+00:00","https://github.com/2AMLogic/gf180-chip-art","",""
-"928368481601208320","rjwalters","2026-12-07T21:17:39.4520000+00:00","","2026-12_media/gf180_chip_art__wafer_space_140.preview-1-8F753.png","🔥 (2),waferspace (1)"
+"928368481601208320","rjwalters","2026-12-07T21:17:39.4520000+00:00","","2026-12_media/gf180_chip_art__wafer_space_140.preview-1-8f753eb21c7bff38.png","🔥 (2),waferspace (1)"
 "928368481601208320","rjwalters","2026-12-08T10:26:34.1910000+00:00","https://github.com/2AMLogic/gf180-ws-run3/releases/tag/layout-latest","",""
 "928368481601208320","rjwalters","2026-12-08T10:28:49.7090000+00:00","https://github.com/2AMLogic/gf180-ws-run3","",""
 "928368481601208320","rjwalters","2026-12-08T19:45:44.3030000+00:00","## Pre-Tapeout Silicon Bugs Caught So Far
@@ -270,9 +270,9 @@ reserves if a slot opens Robb chip B","","🎉 (2)"
 "1232935707782152264","velvetundergroundandy","2026-12-13T15:58:21.6560000+00:00","@baragonaru @Andrew Wingate","",""
 "756011607603019777","anfroholic","2026-12-13T15:59:19.9910000+00:00","Awesome!! Congrats!","","❤️ (1)"
 "928368481601208320","rjwalters","2026-12-13T17:29:52.5590000+00:00","Strong line up! Standing offer for a final bot review check for any one who wants one. Tholin and I made some progress on a few stubborn featherlane bugs over the last few days. All that is needed is a public repo and your approval. 🙂","",""
-"220639106915368960","tholin","2026-12-13T17:33:44.7660000+00:00","I do not believe I have ever crammed so much stuo a single die","2026-12_media/image-6038B.png","🔥 (4)"
+"220639106915368960","tholin","2026-12-13T17:33:44.7660000+00:00","I do not believe I have ever crammed so much stuo a single die","2026-12_media/image-6038b3aa62af1f52.png","🔥 (4)"
 "1161210755169919007","sudonet","2026-12-13T20:44:37.3070000+00:00","Yeah, that's fine. 🙂","",""
-"1460520643706486927","ncucuk","2026-12-13T23:06:33.7150000+00:00","Second candidate with updated PDK submitted.","2026-12_media/image-D7C17.png",""
+"1460520643706486927","ncucuk","2026-12-13T23:06:33.7150000+00:00","Second candidate with updated PDK submitted.","2026-12_media/image-d7c17e548adb923d.png",""
 "1386929896323944612","thorben_61995","2026-12-14T09:15:40.8350000+00:00","The Sureshot Labs designs have IDs ""G803PTLC"" and ""G803CLON"" on the platform, just for matching designs to orders.","",""
 "262706220073222144","namibj","2026-12-14T11:35:53.0090000+00:00","If we're (sufficiently) willing to risk yield on one of them, we may want to use the KLayout sealring generator to make a correct-size sealring in ""flip chip"" mode; assuming that the flip chip packaging efforts continue to avoid photolithographic masking of the exposed metal seal ring (very close to the bond pads!), having a ""normal"" 4-sided COB-targeted die with the sealring passivated (already (by-)passed DRC on `FC01` on Run2; though the KLayout DRC deck literally has a flag/switch for this, and the readthedocs manual even mandates exposed for ""wire bonding"" and passivated for ""flip chip"", and I see no reason why it has to be exposed other than possibly minor yield by blocking crack propagation from reaching the pads) would let us demonstrate (so far expected to be low-cost) flip chip packaging on a regular die.
 
@@ -280,7 +280,7 @@ And at the very least, a regular die (even if it's just getting COB-wire-bonded!
 "1232935707782152264","velvetundergroundandy","2026-12-14T11:37:37.3180000+00:00","@Leo Moser (mole99) Would you be willing to do the honors","",""
 "262706220073222144","namibj","2026-12-14T11:47:16.3230000+00:00","@Robb can you share what your ""characterization die A"" is doing?","",""
 "323371864074485771","mole99","2026-12-14T11:52:47.7830000+00:00","What do you mean, Paul?","",""
-"1161210755169919007","sudonet","2026-12-14T11:57:36.2970000+00:00","Oh yeah, i noticed i forgot to even attach the OASIS file on my message. My apologies, everyone.","2026-12_media/as16x-C9488.oas",""
+"1161210755169919007","sudonet","2026-12-14T11:57:36.2970000+00:00","Oh yeah, i noticed i forgot to even attach the OASIS file on my message. My apologies, everyone.","2026-12_media/as16x-c9488b284b19d602.oas",""
 "1232935707782152264","velvetundergroundandy","2026-12-14T12:04:15.4740000+00:00","the flip chip option @namibj suggested needs testing","",""
 "262706220073222144","namibj","2026-12-14T12:08:58.8040000+00:00","@Leo Moser (mole99) the KLayout sealring generator set to the right dimensions creates a seal ring that will pass the sizing precheck on platform.wafer.space and is clean on KLayout DRC if the flag for ""flip chip rules"" is checked.
 
@@ -317,7 +317,7 @@ However, we need to submit the reticle quickly this time and don't have time to 
 But yeah, no need to rush this on Run3.","",""
 "220639106915368960","tholin","2026-12-14T12:46:41.7090000+00:00","I currently have LibreLane flows running on my laptop, my server and an expensive AWS instance","","❤️ (1)"
 "220639106915368960","tholin","2026-12-14T12:46:50.4690000+00:00","I just need one of them to give me a GDSII","",""
-"220639106915368960","tholin","2026-12-14T13:07:15.5130000+00:00",":angryavali:","2026-12_media/image-18723.png",""
+"220639106915368960","tholin","2026-12-14T13:07:15.5130000+00:00",":angryavali:","2026-12_media/image-18723bf816a88ff0.png",""
 "1170784850874220707","fossify_37988","2026-12-14T13:56:01.4430000+00:00","I have a computer sitting idle if its just a matter of running a container or something","",""
 "928368481601208320","rjwalters","2026-12-14T14:13:43.8960000+00:00","gm @namibj I can go into detail at various levels but I think the best starting point is the experiments the characterization chips support https://github.com/2AMLogic/gf180-ws-run3/blob/main/docs/scientific-goals.md","",""
 "262706220073222144","namibj","2026-12-14T15:31:43.2950000+00:00","If it's not inherently too late, did/can you ask the agent to at least check if it:
@@ -365,11 +365,11 @@ But without LVS coverage of the DUT they'll have issues signing the flow interme
 "220639106915368960","tholin","2026-12-15T15:10:40.2830000+00:00","It started routing on Metal5 at one point","",""
 "262706220073222144","namibj","2026-12-15T18:09:00.4490000+00:00","~~tbf, SG13G2 is a 5 thin + 2 thick metal process~~","",""
 "262706220073222144","namibj","2026-12-15T18:09:36.6830000+00:00","And iirc gf180mcu comes with at least one more metal layer flavor?","",""
-"1161210755169919007","sudonet","2026-12-16T04:21:09.9970000+00:00","Our Hack Club ASIC has been submitted for manufacturing!","2026-12_media/image0-9CA23.png","⛴️ (3),💜 (1)"
-"220639106915368960","tholin","2026-12-16T09:35:09.2860000+00:00","I submitted","2026-12_media/chip_top-78B71.png","🎉 (5)"
+"1161210755169919007","sudonet","2026-12-16T04:21:09.9970000+00:00","Our Hack Club ASIC has been submitted for manufacturing!","2026-12_media/image0-9ca2333562bd15d0.png","⛴️ (3),💜 (1)"
+"220639106915368960","tholin","2026-12-16T09:35:09.2860000+00:00","I submitted","2026-12_media/chip_top-78b71693304b8b5d.png","🎉 (5)"
 "220639106915368960","tholin","2026-12-16T09:35:18.1840000+00:00","Probably the most logic dense thing I ever made","",""
 "220639106915368960","tholin","2026-12-16T09:35:25.1190000+00:00","Lets never do this again, this was hard","","💜 (3)"
-"220639106915368960","tholin","2026-12-16T14:53:12.2810000+00:00","😎","2026-12_media/image-423C3.png","🔥 (2)"
+"220639106915368960","tholin","2026-12-16T14:53:12.2810000+00:00","😎","2026-12_media/image-423c37c54a065f96.png","🔥 (2)"
 "1232935707782152264","velvetundergroundandy","2026-12-17T08:57:50.3540000+00:00","hooray!","",""
 "1232935707782152264","velvetundergroundandy","2026-12-17T09:05:21.6530000+00:00","we did it everyone!","",""
 "1232935707782152264","velvetundergroundandy","2026-12-17T09:06:30.8760000+00:00","congrats to everyone in kevin’s club","","❤️ (1)"
@@ -384,9 +384,9 @@ The people at Hack Club are desperate for an ""ASIC V2"" 😆","","❤️ (1)"
 "1232935707782152264","velvetundergroundandy","2026-12-17T23:04:21.8840000+00:00","and thanks @baragonaru for calling Thorben at the last min and making sure his submissions got made @Thorben","",""
 "1232935707782152264","velvetundergroundandy","2026-12-17T23:04:33.4180000+00:00","and thanks to @Thorben for taking the call at 1am","",""
 "1232935707782152264","velvetundergroundandy","2026-12-17T23:04:56.6400000+00:00","thanks to @Tim 'mithro' Ansell and @Andrew Wingate for wafer space and coordinating with us. 10/10 slots were completed and submitted!","","💜 (1),waferspace (6),❤️ (3),👍 (1)"
-"1232935707782152264","velvetundergroundandy","2026-12-18T03:01:08.5100000+00:00","cool easter egg on the hack club design","2026-12_media/IMG_1575-09234.png",""
+"1232935707782152264","velvetundergroundandy","2026-12-18T03:01:08.5100000+00:00","cool easter egg on the hack club design","2026-12_media/IMG_1575-09234fc6ad894595.png",""
 "819764690430459964","fungikai","2026-12-18T04:40:10.1750000+00:00","Had a couple tiles conveniently left over at the top that were just begging to become some art :-)","",""
 "819764690430459964","fungikai","2026-12-18T04:40:59.9850000+00:00","Thanks again Paul and Kevin, this was absolutely incredible and I really hope we can do it again for the next run!","","❤️ (1)"
 "1161210755169919007","sudonet","2026-12-18T05:01:47.4860000+00:00","http://github.com/sud0net/hackclub-asic if anyone wants to see it for themselves, along with the projects and stuff","",""
-"1386929896323944612","thorben_61995","2026-12-18T19:36:18.1020000+00:00","Submitting 3 designs to one deadline was certainly a challenge. One that I'm not going to repeat 😅 But it sure was exciting!","2026-12_media/wafer_space_run3_20261218202327-49CE0.png","🚀 (2)"
+"1386929896323944612","thorben_61995","2026-12-18T19:36:18.1020000+00:00","Submitting 3 designs to one deadline was certainly a challenge. One that I'm not going to repeat 😅 But it sure was exciting!","2026-12_media/wafer_space_run3_20261218202327-49ce055bcd030030.png","🚀 (2)"
 "1386929896323944612","thorben_61995","2026-12-18T19:37:19.6130000+00:00","(only the two big ones are part of Kevin's Club, the half one is mainly @Gijs's work)","",""
