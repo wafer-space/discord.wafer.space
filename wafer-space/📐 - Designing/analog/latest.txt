@@ -178,6 +178,123 @@ to prevent magic reporting a short.
 likely not ideal, but works.
 
 
+[2026-12-20 11:06 p.m.] yukidamayaki
+https://x.com/thelithcore/status/2134780001786490982
+
+{Embed}
+Yukidama✾ (@thelithcore)
+https://twitter.com/thelithcore/status/2134780001786490982
+Announcing reASITIC: an open\-source implementation of the original 1995 ASITIC planar inductor generation and analysis algorithm\. It leverages a 2D expansion of the quasi\-static Green's function for multilayer substrates, enabling extremely fast electromagnetic analysis compared to conventional FEM…
+2026-12_media/kT6HNMiUiZzZNAZb-3183B
+X
+
+
+[2026-12-20 11:06 p.m.] yukidamayaki
+In case anyone is interested in doing planar inductors
+
+
+[2026-12-20 11:19 p.m.] rjwalters
+"  reASITIC switched today to an "MIT + NO CLAUDE License (MITNC-1.0)".
+  - Who is excluded: Anthropic and any system it operates, with Claude Code named
+    explicitly, for any access, copying or use."
+
+
+[2026-12-20 11:20 p.m.] rjwalters
+why do people make up their own weird license BS
+
+
+[2026-12-20 11:25 p.m.] 246tnt
+lol ... for something obviously vibe-coded that's ironic ...
+
+{Reactions}
+👍
+
+[2026-12-20 11:29 p.m.] yukidamayaki
+Well MITNC is specifically anti-anthropic for <reasons inserted here>, not against other vendors
+
+
+[2026-12-20 11:31 p.m.] rjwalters
+it's actually even worse on further inspection... 
+
+  reASITIC  explicitly describes kernel/asitic/ as "the recovered ASITIC C++ solver" — 
+  a binary decompilation/recovery of Prof. Ali Niknejad's closed-source 32-  
+  bit Linux executable (asitic.linux.2.2, UC Berkeley, free for non-         
+  commercial academic use only, never open-sourced), verified bit-for-bit    
+  against GDB memory/register captures using emulated x87 80-bit SoftFloat   
+  and glibc 2.36 libm. Just like original MIT FastHenry/FastCap, the upstream
+  binary cannot be relicensed to MIT by a reverse engineer.
+
+
+[2026-12-20 11:35 p.m.] rjwalters
+I was just surprised because claude hit your license and decided it couldn't read any of the code. I switched to agy for the deeper look... I think we're actually aligned on the goal (better open source tools) and I apologize for being snarky about the license. I'm sure you have reasons for not liking antrhopic
+
+
+[2026-12-20 11:36 p.m.] rjwalters
+but overall I think we need cleanroom reimplementation with MIT licenses to make tools that are portable
+
+
+[2026-12-20 11:38 p.m.] yukidamayaki
+Yeah... I agreed. This started as a clean room implementation, but have problems dealing with FP corner cases. That's where the GDB memory capture came from.
+
+{Reactions}
+👍
+
+[2026-12-20 11:39 p.m.] rjwalters
+I have been trying a clean room ritual where one bot reads the licensed code and writes a specification, and another bot reads the spec and implements
+
+
+[2026-12-20 11:39 p.m.] rjwalters
+that was the approach for https://github.com/2AMLogic/fasterhenry
+
+
+[2026-12-20 11:40 p.m.] rjwalters
+I do think your visualizer is cool
+
+
+[2026-12-20 11:43 p.m.] yukidamayaki
+Thanks!
+
+
+[2026-12-20 11:47 p.m.] yukidamayaki
+I'm planning to rewrite the kernel/asitic part soon, such that it nolonger rely on some weird x87 corner cases to work. For now we're dog breakfasting it in tapeouts, with Momentum as the golden reference
+
+
+[2026-12-20 11:50 p.m.] yukidamayaki
+Next is my fork of ngspice: https://x.com/thelithcore/status/2134798302529159260
+
+{Embed}
+Yukidama✾ (@thelithcore)
+https://twitter.com/thelithcore/status/2134798302529159260
+Announcing ngspice\-fast\. This is a custom fork of ngspice with a lot of advanced multi\-core / NUMA acceleration and caching features\. https://t.co/BOhwDGqA2S
+
+The fork achieves >100x speed up in test cases, scales to a 64\-core processor, and validated bit\-exact compared to the original work\.https:/…
+2026-12_media/HaBTu83WwAAe5MU-093E4
+X
+
+{Reactions}
+🤔
+
+[2026-12-20 11:52 p.m.] yukidamayaki
+This fork implements advanced sparse matrix integration techniques, such as mutli-rate, prediction, and better multi-core optimization. It achieves >50x speed up in most test cases, with >26x improvement in multi-core performance. Making it possible to run transient simulation on a netlist with more than 1M devices
+
+{Reactions}
+❤️
+
+[2026-12-21 12:03 a.m.] rjwalters
+maybe we should look into using Rattle too
+
+
+[2026-12-21 12:41 a.m.] yukidamayaki
+Added this, just to make sure people don't blindly use the GDS for tapeouts
+
+{Attachments}
+2026-12_media/image-858E7.png
+
+
+[2026-12-21 12:41 a.m.] yukidamayaki
+The intended use case is more like design space exploration
+
+
 ==============================================================
-Exported 27 message(s)
+Exported 47 message(s)
 ==============================================================
