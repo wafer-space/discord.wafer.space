@@ -71,7 +71,7 @@ I have the linter disabled. That shit always gets in the way and I know what I'm
   - analog_shim```
 to prevent magic reporting a short.","","👌 (1)"
 "1537695219812663387","baal86","2026-12-14T07:25:24.3980000+00:00","likely not ideal, but works.","",""
-"244317540849942529","yukidamayaki","2026-12-20T23:06:31.4490000+00:00","https://x.com/thelithcore/status/2134780001786490982","",""
+"244317540849942529","yukidamayaki","2026-12-20T23:06:31.4490000+00:00","https://x.com/thelithcore/status/2134780001786490982","","🔥 (1)"
 "244317540849942529","yukidamayaki","2026-12-20T23:06:43.4200000+00:00","In case anyone is interested in doing planar inductors","",""
 "928368481601208320","rjwalters","2026-12-20T23:19:45.1690000+00:00","""  reASITIC switched today to an ""MIT + NO CLAUDE License (MITNC-1.0)"".
   - Who is excluded: Anthropic and any system it operates, with Claude Code named
@@ -101,3 +101,14 @@ to prevent magic reporting a short.","","👌 (1)"
 "928368481601208320","rjwalters","2026-12-21T00:03:52.6770000+00:00","maybe we should look into using Rattle too","",""
 "244317540849942529","yukidamayaki","2026-12-21T00:41:41.5230000+00:00","Added this, just to make sure people don't blindly use the GDS for tapeouts","2026-12_media/image-858e7321c5474ed8.png",""
 "244317540849942529","yukidamayaki","2026-12-21T00:41:59.2970000+00:00","The intended use case is more like design space exploration","",""
+"1537695219812663387","baal86","2026-12-21T14:41:48.0440000+00:00","What is the actual clearance rule for M5 to unrelated M5 for structures 10um and larger? I interpret the rules as 0.6um. Magic agrees but Klayout passes!","2026-12_media/image-d06683f492524d02.png",""
+"596068704471482370","246tnt","2026-12-21T14:43:17.9610000+00:00","Is it 10um in both dimensions ?","",""
+"1537695219812663387","baal86","2026-12-21T14:44:21.2650000+00:00","The big plane is MUCH larger. Magic complaint about the clearance of the small antenna-bridge inside the cut-out","",""
+"596068704471482370","246tnt","2026-12-21T14:44:23.2210000+00:00","I sure read the rule as 0.6u in the design manual.","",""
+"1537695219812663387","baal86","2026-12-21T14:45:23.9460000+00:00","I'll do it to be sure but it is an inconsistency between Klayout and Magic (and it's Klayout thats likely wrong which is weird)","",""
+"323371864074485771","mole99","2026-12-21T14:46:09.0820000+00:00","Yes, it should be 0.6u for 11kA. The rule has been difficult to implement in KLayout. Do you have a violator you can share at https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/issues ?","",""
+"596068704471482370","246tnt","2026-12-21T14:47:44.3630000+00:00","`wide_top_metal = top_metal.not_interacting(top_metal.edges.with_length(nil, 10.005.um))`
+I think that doesn't work for his case because it's a small metal inside a large plane.","",""
+"596068704471482370","246tnt","2026-12-21T14:48:08.0890000+00:00","So for all those 4 edges forming the hole, there is an interacting edge within 10um ...","",""
+"1537695219812663387","baal86","2026-12-21T14:49:10.8500000+00:00","I need to run for the bus now but I'll see if I can make something tomorrow.","","👍 (1)"
+"323371864074485771","mole99","2026-12-21T14:50:46.1640000+00:00","Yes, the rule breaks down in one way or another. There are ways to improve it, but then it also shouldn't slow down too much, which was the issue so far.","",""

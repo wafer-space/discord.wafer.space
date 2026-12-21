@@ -188,6 +188,8 @@ Announcing reASITIC: an open\-source implementation of the original 1995 ASITIC 
 2026-12_media/kT6HNMiUiZzZNAZb-3183b0f57402d7e1
 X
 
+{Reactions}
+🔥
 
 [2026-12-20 11:06 p.m.] yukidamayaki
 In case anyone is interested in doing planar inductors
@@ -295,6 +297,52 @@ Added this, just to make sure people don't blindly use the GDS for tapeouts
 The intended use case is more like design space exploration
 
 
+[2026-12-21 2:41 p.m.] baal86
+What is the actual clearance rule for M5 to unrelated M5 for structures 10um and larger? I interpret the rules as 0.6um. Magic agrees but Klayout passes!
+
+{Attachments}
+2026-12_media/image-d06683f492524d02.png
+
+
+[2026-12-21 2:43 p.m.] 246tnt
+Is it 10um in both dimensions ?
+
+
+[2026-12-21 2:44 p.m.] baal86
+The big plane is MUCH larger. Magic complaint about the clearance of the small antenna-bridge inside the cut-out
+
+
+[2026-12-21 2:44 p.m.] 246tnt
+I sure read the rule as 0.6u in the design manual.
+
+
+[2026-12-21 2:45 p.m.] baal86
+I'll do it to be sure but it is an inconsistency between Klayout and Magic (and it's Klayout thats likely wrong which is weird)
+
+
+[2026-12-21 2:46 p.m.] mole99
+Yes, it should be 0.6u for 11kA. The rule has been difficult to implement in KLayout. Do you have a violator you can share at https://github.com/fossi-foundation/globalfoundries-pdk-libs-gf180mcu_fd_pv/issues ?
+
+
+[2026-12-21 2:47 p.m.] 246tnt
+`wide_top_metal = top_metal.not_interacting(top_metal.edges.with_length(nil, 10.005.um))`
+I think that doesn't work for his case because it's a small metal inside a large plane.
+
+
+[2026-12-21 2:48 p.m.] 246tnt
+So for all those 4 edges forming the hole, there is an interacting edge within 10um ...
+
+
+[2026-12-21 2:49 p.m.] baal86
+I need to run for the bus now but I'll see if I can make something tomorrow.
+
+{Reactions}
+👍
+
+[2026-12-21 2:50 p.m.] mole99
+Yes, the rule breaks down in one way or another. There are ways to improve it, but then it also shouldn't slow down too much, which was the issue so far.
+
+
 ==============================================================
-Exported 47 message(s)
+Exported 57 message(s)
 ==============================================================
