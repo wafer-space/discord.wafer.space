@@ -2988,6 +2988,48 @@ Oh I missred what you've said as flexmem doesn't work on gf180mcu but that just 
 "RE"-ed from the GDS.
 
 
+[2026-12-22 10:27 a.m.] namibj
+If you want dual-port, cheeck their density on FS02
+
+
+[2026-12-22 10:30 a.m.] jorropo
+I had AI try an eDRAM and you know that moment where someone tells you two things, one on a topic you don't know much about and another on one you know some things about.
+And the information on the subject you know things about is very wrong so your like why should I trust you on the other topic ?
+
+
+[2026-12-22 10:30 a.m.] jorropo
+Well that me about digital and analog.
+
+
+[2026-12-22 10:30 a.m.] jorropo
+It had a ridiculous PSRAM interface that was 70% of the whole eDRAM block surface.
+
+
+[2026-12-22 10:32 a.m.] jorropo
+Even taking the AI at it's word the results are tied with flexmem's 1R1W but they look way more dubious and include refresh stalls as well as complex background writes and variable latency stalling logic.
+
+
+[2026-12-22 10:34 a.m.] jorropo
+At 1KiB the actual bitcell is 3.06µm² but the completed block is 8.8µm² per bit so I don't even know if that worth persuing.
+At least without spending the time to build the PSRAM interface "by hand" rather than out of standard cells.
+
+
+[2026-12-22 10:34 a.m.] jorropo
+The total is worst at lower sizes.
+
+
+[2026-12-22 10:35 a.m.] jorropo
+flexmem at an identical config is 9.07µm² with better performance.
+
+
+[2026-12-22 10:35 a.m.] jorropo
+||except on one edge case where you only do infrequent writes||
+
+
+[2026-12-22 10:37 a.m.] jorropo
+Also the retention time sucks (260ms average, ~ms range worst case), even tho many parasitic that make it worst (like gate leakage) aren't accounted in the simulation
+
+
 ==============================================================
-Exported 628 message(s)
+Exported 638 message(s)
 ==============================================================

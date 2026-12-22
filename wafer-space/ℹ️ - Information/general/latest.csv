@@ -789,3 +789,15 @@ Oh I missred what you've said as flexmem doesn't work on gf180mcu but that just 
 └─────────────────────────────┴────────────────┴───────────────────┴───────────────────────┘
 ```
 ""RE""-ed from the GDS.","",""
+"262706220073222144","namibj","2026-12-22T10:27:14.3480000+00:00","If you want dual-port, cheeck their density on FS02","",""
+"183309006767521792","jorropo","2026-12-22T10:30:13.6440000+00:00","I had AI try an eDRAM and you know that moment where someone tells you two things, one on a topic you don't know much about and another on one you know some things about.
+And the information on the subject you know things about is very wrong so your like why should I trust you on the other topic ?","",""
+"183309006767521792","jorropo","2026-12-22T10:30:31.4800000+00:00","Well that me about digital and analog.","",""
+"183309006767521792","jorropo","2026-12-22T10:30:47.9300000+00:00","It had a ridiculous PSRAM interface that was 70% of the whole eDRAM block surface.","",""
+"183309006767521792","jorropo","2026-12-22T10:32:11.4030000+00:00","Even taking the AI at it's word the results are tied with flexmem's 1R1W but they look way more dubious and include refresh stalls as well as complex background writes and variable latency stalling logic.","",""
+"183309006767521792","jorropo","2026-12-22T10:34:23.6180000+00:00","At 1KiB the actual bitcell is 3.06µm² but the completed block is 8.8µm² per bit so I don't even know if that worth persuing.
+At least without spending the time to build the PSRAM interface ""by hand"" rather than out of standard cells.","",""
+"183309006767521792","jorropo","2026-12-22T10:34:35.6680000+00:00","The total is worst at lower sizes.","",""
+"183309006767521792","jorropo","2026-12-22T10:35:32.7290000+00:00","flexmem at an identical config is 9.07µm² with better performance.","",""
+"183309006767521792","jorropo","2026-12-22T10:35:48.0180000+00:00","||except on one edge case where you only do infrequent writes||","",""
+"183309006767521792","jorropo","2026-12-22T10:37:00.3640000+00:00","Also the retention time sucks (260ms average, ~ms range worst case), even tho many parasitic that make it worst (like gate leakage) aren't accounted in the simulation","",""
