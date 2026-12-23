@@ -246,7 +246,47 @@ anton is in the discord so he might be able to answer
 [2026-12-23 1:37 p.m.] algofoogle
 Oh hi @carlfk 🙂 Christopher is right: that’s PEX of just my design tile, sorry. From memory it doesn’t really try to model anything outside the TT user ports. I expect the ring oscillator timing is probably somewhat accurate, but I usually haven’t paid much attention to anything outside the tile for digital-only designs (which this design is). I guess you COULD maybe attempt a full-chip extraction that excludes all other tiles, but I wonder if it would still be pretty big and slow. From memory I didn’t simulate more than about 150us of this design because it took days
 
+{Reactions}
+❤️
+
+[2026-12-23 8:07 p.m.] fossify_37988
+I know it used ngspice, are you comfortable saying what machine you ran the sim on?
+
+
+[2026-12-23 8:30 p.m.] carlfk
+Im less interested in the data and more the process.  I want to sim many TT projects (the 'easy' ones) so I want to know if there is anything in place or it was done as a one off
+
+
+[2026-12-23 8:55 p.m.] fossify_37988
+The problem is that to get meaningful sims for the projects you kinda need to sim a lot of the chip. This is why the analog tiles are probably easier, the connection is much more direct
+
+
+[2026-12-23 8:56 p.m.] fossify_37988
+getting a test chip from one of the WS runs would be even easier
+
+
+[2026-12-23 9:07 p.m.] 246tnt
+Yeah, to do such characterization work in TT I have special harness in the tile itself to abstract myself from the IO path and be able to calibrate them out. Not something you can do with random projects, they need to be designed for it.
+
+
+[2026-12-23 9:08 p.m.] 246tnt
+For a ring-osc you don't need anything because everything critical is intra-tile but anything more complex ...
+
+
+[2026-12-23 9:40 p.m.] algofoogle
+It was run on my laptop which is a Lenovo Legion Pro 7 Gen 8 (2023), Intel Core i9-13900HX (24 cores: 8P + 16E, 32 threads, up to 5.4 GHz, 36 MB L3 cache, AVX2), 64 GB dual-channel DDR5-5200 RAM, NVMe SSD storage, running Ubuntu 24.04 LTS natively.
+
+{Reactions}
+👍
+
+[2026-12-23 9:54 p.m.] fossify_37988
+Ive yet to try running Xyce on rented EPYCs but that should be an affordable way to cut down on sim time and costs
+
+
+[2026-12-23 9:55 p.m.] fossify_37988
+Even running ngspice on fly.io sprites has been a substantial improvement than running sims locally, though I haven't compared against my desktop yet
+
 
 ==============================================================
-Exported 47 message(s)
+Exported 56 message(s)
 ==============================================================
