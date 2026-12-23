@@ -42,6 +42,72 @@ Lipsi seems appropriate, I'm considering implementing a tiny avr as well just be
 https://github.com/2AMLogic/gf180-tiny10-mcu maybe something like this
 
 
+[2026-12-23 10:46 a.m.] jorropo
+I have used SerV in an FPGA project once in the past
+
+
+[2026-12-23 10:46 a.m.] jorropo
+It's a serial RISCV implementation
+
+
+[2026-12-23 10:46 a.m.] jorropo
+FWIW I don't use RISCV because it's powerful because it's not, I use RISCV because the toolchain is standardized and I dont need to dig out a poorly maintained compiler
+
+
+[2026-12-23 10:49 a.m.] jorropo
+*RV32IC isn't powerful
+
+
+[2026-12-23 10:50 a.m.] jorropo
+There is also QERV which is like SERV but process 4 bits at a time rather than one
+
+
+[2026-12-23 11:29 a.m.] 246tnt
+The issue with riscv is that 32x32 registers is a lot of storage ... while for some basic control task you can do with much less ... you can do rv32e but that's still 16x32 while avr is only 32x8, half of that. ( and 8051 is even less 😅   probably one of the reason it's still around ).
+
+
+[2026-12-23 11:31 a.m.] jorropo
+SERV has a proposed RISCV extension that let you store registers in ram
+
+
+[2026-12-23 11:31 a.m.] jorropo
+altho idk if it's implemented
+
+
+[2026-12-23 12:20 p.m.] rebelmike
+TinyQV just has 13 32-bit registers, so not strictly RISC-V compliant but the C ABI doesn’t use tp or gp so it’s still fully compatible with the RV32EC toolchain.
+
+
+[2026-12-23 12:20 p.m.] sudonet
+Yep. 8051's 8x8b
+
+
+[2026-12-23 12:24 p.m.] rebelmike
+Presumably you could tweak SERV along the same lines to minimise the size. But yeah, 8051 is going to be a good shout if small is your priority
+
+
+[2026-12-23 12:28 p.m.] sudonet
+yeah... idk about avr. i'm sure you mean an avr-compatible core, since the actual avr ip is heavily gated by microchip nowadays
+
+
+[2026-12-23 12:29 p.m.] sudonet
+you could get them from OpenCores before, but they're archived on Github now
+
+
+[2026-12-23 1:04 p.m.] jorropo
+I have found a "bug" with `gf180mcu_as_sc_mcu7t3v3` if you have a mux4 with one input set to a constant it gets "optimized" to a set of gates that are just plain worst.
+Then theses might get optimized further hopefully, sometime they aren't.
+
+
+[2026-12-23 1:05 p.m.] jorropo
+not sure what would be a fix, should there be a something like `mux4_a1cd` × 8 (all the permutations) ?
+
+
+[2026-12-23 2:04 p.m.] greg.hashtag.9468
+Not a RISCV extension, just an implementation detail that SERV can do because the extra latency of reading register from an SRAM doesn't impact it's low IPC numbers. 
+This is implemented. The servile wrapper handles storing of registers, and optionally CSRs into the top of a single port SRAM block. The rest of the SRAM can be used for instruction and/or data storage. It does shrink the size down a fair bit.
+
+
 ==============================================================
-Exported 6 message(s)
+Exported 22 message(s)
 ==============================================================
