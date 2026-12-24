@@ -1,0 +1,126 @@
+>>> %Run -c $EDITOR_CONTENT
+BIO180 bring-up | CLK 9615385 Hz (PWM actual), SCLK ~961538 Hz, CS guard 2 us
+
+[pins]
+  ok   MISO in reset              0
+  ok   IRQ0 in reset              0
+  ok   IRQ1 in reset              0
+  -> PASS (14 ms)
+
+[id]
+  ok   CHIP_ID (1st read)         0x0B100002
+  ok   CHIP_ID (2nd read)         0x0B100002
+  ok   CONFIG                     0x08000208
+  -> PASS (3 ms)
+
+[reset]
+  ok   CTRL                       0x00000000
+  ok   FIFO_LEVEL                 0x00000000
+  ok   EVENTS                     0x00000000
+  ok   GPIO_O                     0x00000000
+  ok   GPIO_D                     0x00000000
+  ok   QDIV0                      0x00000000
+  ok   QDIV1                      0x00000000
+  ok   SYNC_BYPASS                0x00000000
+  ok   OE_INV                     0x00000000
+  ok   OUT_INV                    0x00000000
+  ok   IN_INV                     0x00000000
+  ok   IRQMASK0                   0x00000000
+  ok   IRQMASK1                   0x00000000
+  -> PASS (14 ms)
+
+[regs]
+  ok   QDIV0 (alias check)        0x5A000050
+  ok   QDIV1 (alias check)        0x5A010054
+  ok   SYNC_BYPASS (alias check)  0x5A020060
+  ok   IN_INV (alias check)       0x5A03006C
+        70 patterns x 4 regs, 0 mismatches
+  -> PASS (249 ms)
+
+[fifo]
+  ok   levels after FIFO_CLR      0x00000000
+  ok   FIFO0 pop 0                0xF1F00000
+  ok   FIFO0 pop 1                0xA4A5AAAB
+  ok   FIFO0 pop 2                0xF1F00002
+  ok   FIFO0 pop 3                0xA4A5AAA9
+  ok   FIFO0 level after pops     0
+  ok   FIFO1 pop 0                0xF1F01000
+  ok   FIFO1 pop 1                0xA4A5BAAB
+  ok   FIFO1 pop 2                0xF1F01002
+  ok   FIFO1 pop 3                0xA4A5BAA9
+  ok   FIFO1 level after pops     0
+  ok   FIFO2 pop 0                0xF1F02000
+  ok   FIFO2 pop 1                0xA4A58AAB
+  ok   FIFO2 pop 2                0xF1F02002
+  ok   FIFO2 pop 3                0xA4A58AA9
+  ok   FIFO2 level after pops     0
+  ok   FIFO3 pop 0                0xF1F03000
+  ok   FIFO3 pop 1                0xA4A59AAB
+  ok   FIFO3 pop 2                0xF1F03002
+  ok   FIFO3 pop 3                0xA4A59AA9
+  ok   FIFO3 level after pops     0
+  -> PASS (46 ms)
+
+[irq]
+  ok   EVENTS after set           0x00000001
+  ok   IRQ0 pin (mask0=1)         1
+  ok   IRQ1 pin (mask1=0)         0
+  ok   IRQ1 pin (mask1=1)         1
+  ok   EVENTS after clr           0x00000000
+  ok   IRQ0 pin (event clr)       0
+  ok   IRQ1 pin (event clr)       0
+  -> PASS (10 ms)
+
+[imem]
+  ok   core0 IMEM[0] single       0xB6F23E7A
+  ok   core0 IMEM[1] single       0x142AB035
+  ok   core0 IMEM[255] single     0x093C768B
+  ok   core0 IMEM[256] single     0xEF74E97A
+  ok   core0 IMEM[257] single     0x4CAD6335
+  ok   core0 IMEM[510] single     0xE079AFD8
+  ok   core0 IMEM[511] single     0x41B6218B
+  ok   core1 IMEM[0] single       0x3707B251
+  ok   core1 IMEM[1] single       0x957C3400
+  ok   core1 IMEM[255] single     0x8E41EAE6
+  ok   core1 IMEM[256] single     0x6FBE6D51
+  ok   core1 IMEM[257] single     0xCDF6E700
+  ok   core1 IMEM[510] single     0x60832337
+  ok   core1 IMEM[511] single     0xC6FBA5E6
+  ok   core0 burst pat            512 words
+  ok   core1 burst pat            512 words
+  ok   core0 burst ~pat           512 words
+  ok   core1 burst ~pat           512 words
+  -> PASS (1676 ms)
+
+[cores]
+  ok   core0 prog[0]              0x00080793
+  ok   core0 prog[1]              0x00078893
+  ok   core0 prog[2]              0xFF9FF06F
+  ok   core0 CTRL readback        0x00000001
+  ok   core0 idle levels          0x00000000
+  ok   core0 echo                 0xDEADBEEF
+  ok   core0 echo                 0x00000000
+  ok   core0 echo                 0xFFFFFFFF
+  ok   core0 echo                 0x0B100002
+  ok   core0 echo                 0x12345678
+  ok   core0 echo                 0xCAFEBABE
+  ok   core1 prog[0]              0x00080793
+  ok   core1 prog[1]              0x00078893
+  ok   core1 prog[2]              0xFF9FF06F
+  ok   core1 CTRL readback        0x00000002
+  ok   core1 idle levels          0x00000000
+  ok   core1 echo                 0xDEADBEEF
+  ok   core1 echo                 0x00000000
+  ok   core1 echo                 0xFFFFFFFF
+  ok   core1 echo                 0x0B100002
+  ok   core1 echo                 0x12345678
+  ok   core1 echo                 0xCAFEBABE
+  -> PASS (81 ms)
+
+[gpio]
+  skip (GPIO_PROBE = None)
+  -> PASS (1 ms)
+
+SUMMARY: pins:ok  id:ok  reset:ok  regs:ok  fifo:ok  irq:ok  imem:ok  cores:ok  gpio:ok
+All stages passed. The chip is alive.
+>>> 
