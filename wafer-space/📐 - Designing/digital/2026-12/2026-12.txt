@@ -108,6 +108,46 @@ Not a RISCV extension, just an implementation detail that SERV can do because th
 This is implemented. The servile wrapper handles storing of registers, and optionally CSRs into the top of a single port SRAM block. The rest of the SRAM can be used for instruction and/or data storage. It does shrink the size down a fair bit.
 
 
+[2026-12-24 11:29 p.m.] fossify_37988
+AVRrc has some plausible advantages over 8051 for housekeeping. It should be easier to verify, the ISA is simpler, instructions are all fixed-length, it's mostly focused on I/O and does away with multi-cycle ops like multiplication or division.
+
+The major disadvantages imo are code density and bus width
+
+
+[2026-12-24 11:32 p.m.] fossify_37988
+Maybe 8051 and not implementing the annoying opcodes is a better solution, I'm not familiar enough with it to say though
+
+
+[2026-12-24 11:42 p.m.] tholin
+If you want absolutely minimal register file, it'd have to be an accumulator machine. My real go-to is rolling my own CPU arch with whatever instructions I know I'll need, but second place would be a 6502 softcore with the BCD functionality removed to save space.
+
+{Reactions}
+👍
+
+[2026-12-24 11:43 p.m.] fossify_37988
+I'm more familiar with 6502, I think that's reasonable
+
+
+[2026-12-24 11:43 p.m.] sudonet
+I've been writing an Amsterdam Compiler Kit (ACK) port for my 16-bit CPU "AS16" (http://github.com/sud0net/as16) , so you can already write ANSI-C, Pascal, BASIC, and Modula-2 code for it. There's also an emulator of the toolchain and a target for an MCU "as16m". If anyone's interested to write programs or look at the source, DM me for more details.
+
+{Embed}
+http://github.com/sud0net/as16
+GitHub - SUD0NET/as16: 16-bit RISC CPU designed by Adnan Saad.
+16-bit RISC CPU designed by Adnan Saad. Contribute to SUD0NET/as16 development by creating an account on GitHub.
+2026-12_media/as16-5df5334d1561d687
+
+
+[2026-12-24 11:45 p.m.] sudonet
+A 65832 on silicon would be cool
+
+{Reactions}
+👍
+
+[2026-12-24 11:49 p.m.] fossify_37988
+I've wondered if there's a way to do something similar to "perfect hashing" for cpus. It's one thing doing it on an FPGA where you can just fix an oops though. Synopsys apparently has a designer software that does something like this
+
+
 ==============================================================
-Exported 22 message(s)
+Exported 29 message(s)
 ==============================================================
