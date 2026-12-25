@@ -287,6 +287,82 @@ Ive yet to try running Xyce on rented EPYCs but that should be an affordable way
 Even running ngspice on fly.io sprites has been a substantial improvement than running sims locally, though I haven't compared against my desktop yet
 
 
+[2026-12-25 8:56 p.m.] namibj
+Time to digital converter based on HW special-routing carry chain propagation gets you pretty far AFAIK.
+
+
+[2026-12-25 8:59 p.m.] 246tnt
+I use the programmable io delay blocks for fine measurements.
+
+
+[2026-12-25 8:59 p.m.] namibj
+Yeah but you're not interactive, you only transmit, right? 
+If so, then the full PEX shouldn't matter too much.
+
+Just need to extract the gates that actually experience transitions on the path of an output edge from your tile to the IO pads.
+
+
+[2026-12-25 9:02 p.m.] namibj
+Xyce is written to eat an ENTIRE rack for lunch (on a full chip sim) if you have Infiniband/Omnipath/RoCE connectivity or otherwise have set up performant MPI between them.
+
+{Reactions}
+👍
+
+[2026-12-25 9:04 p.m.] fossify_37988
+Yeah im not sure how doable that is on most cloud platforms, but having TiB of ram and 192 cores or w/e on one machine is a big step up over 64 GB and 12 cores on mine
+
+
+[2026-12-25 9:04 p.m.] namibj
+There's infrastructure around for Xyce to fit a stochastic model to reference data/measurements (solve for the "random variables" that you'd random-sample if you'd run a monte-carlo sim from the PEX).
+
+{Reactions}
+👍
+
+[2026-12-25 9:07 p.m.] namibj
+But AFAIK nothing vaguely efficient to use gradient descent to solve for the random variables there if you're dealing with a transient sim, because transient adjoint is not yet able to fuse with the required "compare to measurement waveform" after the forward sim and before doing just one backwards sim (doing back propagation).
+
+
+[2026-12-25 9:08 p.m.] namibj
+There are some that give you basically-RoCE and Microsoft at least had Infiniband clusters for rent a few years ago.
+
+
+[2026-12-25 9:09 p.m.] carlfk
+I have a 10 year old box with 256g ram.  I could plug it in and give someone a shell if they want to play
+
+
+[2026-12-25 9:10 p.m.] fossify_37988
+You dont want to use gradient descent on its own anyway, and not as implemented for parallel processors. Dakota has  a bunch of algorithms that work better but its quite challenging to tame
+
+
+[2026-12-25 9:13 p.m.] namibj
+For digital simulations we'll probably first have to implement an all-at-once batch back propagation "transient adjoint sensitivities" that _accumulates_ all time steps for us (using some ideal substraction of the measured reference tabulated data/voltage-source and the DUT and then e.g. integrating the squared difference across the entire simulation; then do the transient adjoint sensitivity.... Actually this might already work if you can express this in Xyce like I just phrased it? 
+I have to get going rn but I can get an agent to clear that up and fact-check that thought in an hour or two or so...)
+
+
+[2026-12-25 9:15 p.m.] namibj
+Well, I thought you want gradients first and then math from there while respecting the expected PDF's of the random variables that you're solving for.
+
+
+[2026-12-25 9:16 p.m.] fossify_37988
+Problem is that the landscape is routinely pretty spikey, especially relative to the range of values you can expect in a simulation
+
+
+[2026-12-25 9:17 p.m.] fossify_37988
+I think sensitivity analysis is more likely to be fruitful because you're already starting with the assumption that you're in a flat-ish region
+
+
+[2026-12-25 9:25 p.m.] namibj
+What landscape/how?
+
+
+[2026-12-25 9:27 p.m.] namibj
+I was always implying to use sensitivity w.r.t. the value inhabiting each involved "random variable" and then to do gradient descent _using those sensitivities which are, technically speaking, gradients_ ...
+
+
+[2026-12-25 9:28 p.m.] fossify_37988
+If you're just trying to "train a circuit" in the way we train an ML model
+
+
 ==============================================================
-Exported 56 message(s)
+Exported 73 message(s)
 ==============================================================
