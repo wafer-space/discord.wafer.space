@@ -364,6 +364,51 @@ before I go and make a JLC order, does anyone happen to have one of the breadboa
 2026-12_media/AP1GczOVgWCtU-Z1aVqCFOIBSpIb8XIMhUY-2tsaEW-084a0b42f7eef231.png
 
 
+[2026-12-30 3:56 a.m.] geonzee
+we’re having trouble testing RLCM https://wafer.space/ws-run2/projects/RLCM.html with our standard chip-on-board setup. What would be a good way to check the wire bonds and measure the on-chip passives on this design?
+
+{Embed}
+https://wafer.space/ws-run2/projects/RLCM.html
+RLCM RLCM: Test Passives For GF180MCUD — wafer.space Run 2
+This TO aims to have a kind of test passives to verify the automated openEMS flow used to simulate passives on GF180MCUD.
+2026-12_media/reticle-81ec285e1a994d46.webp
+
+
+[2026-12-30 6:52 a.m.] sudonet
+LGA and castellated, anyone? 😉
+
+{Attachments}
+2026-12_media/image-a7a1f57f795414ac.png
+2026-12_media/image-cf4bf45af28ebefc.png
+
+
+[2026-12-30 7:32 a.m.] mole99
+@Ghaith Al Sabagh should be able to tell you.
+
+
+[2026-12-30 8:04 a.m.] jtemplet
+Had a look at the repo. The thing that jumps out is this is really a probe station design. Every structure sits on a GSSG or GSSSG launch with the pads repeated at several probe pitches, and it ships its own open, joined and thru de embed structures.
+
+That's the core problem on CoB. The inductors are 1.3 and 2.1 nH and the symmetric one is around 1.3 nH, and bond wire runs about 1 nH per mm, so your bonds are the same order as the device and the provided de embed structures don't capture them. The 20 pF MIM cap and the DC resistances will come through bonds fine, it's the inductors, the transformer coupling, and anything touching Q or self resonance that the fixture swamps.
+
+If you can get on an RF probe station the pad rows are laid out for it and that's the best route I know of. If you're committed to CoB, you have to de embed the whole bond plus board fixture yourself by bonding out the open and joined launch copies (11 and 12 for two port, 6 and 7 for three port) and subtracting, keep the bonds as short and repeatable as you can, and treat the small L and Q numbers as ballpark.
+
+From the readme the intended de embedding procedure isn't actually documented, and the joined launches aren't shorts to ground, so a straight Koolen open short won't apply, you're looking at open plus thru or a series based de embed. And the layout has no pin labels, S1 is just the lowest coordinate pad, so nail down the mapping before you bond.
+
+For the bonds themselves, the open and joined launches double as your references. A joined launch is a near known low impedance path and an open launch a known open, so bond those out first and they tell you whether your fixture is sane before you trust any DUT. Kelvin continuity per net from the frame row on top of that. Hope this helps!
+
+
+[2026-12-30 9:09 a.m.] ghaithalsabagh
+Hi!
+One single problem is that in the normal CoB shipped by ws, some ports are tied directly to gnd.
+Anyway, the Coils (or in general the flow used) still can be validated. (Using one port vs dual port measurement)
+
+And there are some standards to "shift" the reference plane of the measurement too 🙂
+May you contact me dm please, I am wishing really to collaborate
+
+{Reactions}
+👆
+
 ==============================================================
-Exported 52 message(s)
+Exported 57 message(s)
 ==============================================================
